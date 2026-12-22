@@ -74,6 +74,15 @@ const SITIO = {
       id: "1medio", seccion: "Educación Media", nombre: "I° Medio", asignatura: "Matemática",
       unidades: [
         {
+          nombre: "Unidad 0 · Repaso",
+          materiales: [
+            { tipo: "guia", titulo: "Repaso: números enteros y ecuaciones", url: "materiales/1medio/u0-numeros-enteros.pdf", fecha: "2026-12-22", descripcion: "Operatoria con enteros, orden de las operaciones y ecuaciones lineales." },
+            { tipo: "guia", titulo: "Repaso: fracciones y decimales", url: "materiales/1medio/u0-fracciones-decimales.pdf", fecha: "2026-12-22", descripcion: "Transformación, orden, números mixtos y operatoria combinada con fracciones y decimales." },
+            { tipo: "guia", titulo: "Repaso: potencias", url: "materiales/1medio/u0-potencias.pdf", fecha: "2026-12-22", descripcion: "Multiplicación y división de potencias, potencias de base 10 y notación científica." },
+            { tipo: "guia", titulo: "Repaso: álgebra", url: "materiales/1medio/u0-algebra.pdf", fecha: "2026-12-22", descripcion: "Lenguaje algebraico, valorización de expresiones, términos semejantes y multiplicación de monomios." }
+          ]
+        },
+        {
           nombre: "Unidad 1 · Números y álgebra",
           materiales: [
             { tipo: "guia", titulo: "Repaso: operatoria con números decimales", url: "materiales/1medio/u1-operatoria-decimales-repaso.pdf", fecha: "2026-11-08", descripcion: "Adición, sustracción, multiplicación y división de decimales. OA 1." },
