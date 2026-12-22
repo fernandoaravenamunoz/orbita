@@ -414,6 +414,9 @@
       <path d="M160 34 L150 143" stroke="#E2571E" stroke-width="2"/>
       <circle cx="262" cy="134" r="2.6" fill="#2C395C"/><circle cx="160" cy="34" r="2.6" fill="#2C395C"/>
     </svg>`,
+    productos: `<svg viewBox="0 0 320 180" aria-hidden="true">
+      <g stroke-width="2.5"><rect x="98" y="26" width="80" height="80" fill="#2C395C" fill-opacity=".22" stroke="#2C395C"/><rect x="186" y="26" width="44" height="80" fill="#E2571E" fill-opacity=".32" stroke="#E2571E"/><rect x="98" y="114" width="80" height="44" fill="#E2571E" fill-opacity=".32" stroke="#E2571E"/><rect x="186" y="114" width="44" height="44" fill="#B9A727" fill-opacity=".35" stroke="#B9A727"/></g>
+      <g fill="#2C395C" font-family="Lexend, sans-serif" font-weight="600" text-anchor="middle"><text x="138" y="74" font-size="24">a²</text><text x="208" y="73" font-size="18">ab</text><text x="138" y="142" font-size="18">ab</text><text x="208" y="142" font-size="18">b²</text></g></svg>`,
     fracciones: `<svg viewBox="0 0 320 180" aria-hidden="true">
       <rect x="40" y="26" width="128" height="128" fill="#ECE8DC"/>
       <rect x="40" y="26" width="85.3" height="128" fill="#B9A727" fill-opacity=".35"/>

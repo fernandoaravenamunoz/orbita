@@ -301,6 +301,14 @@ const SITIO = {
      --------------------------------------------------------------- */
   simulaciones: [
     {
+      nombre: "Productos notables con áreas",
+      descripcion: "Elige o arma una expresión y descubre con áreas por qué se cumple cada producto notable: divide la figura en secciones, calcula el área de cada una, suma y reduce términos semejantes. La diferencia de cubos incluye bloques 3D.",
+      temas: ["Cuadrado de binomio", "Suma por diferencia", "Término común", "Diferencia de cubos", "Modelo de área"],
+      url: "simulaciones/productos-notables.html",
+      dibujo: "productos",
+      fecha: "2026-12-22"
+    },
+    {
       nombre: "Operando con fracciones",
       descripcion: "Multiplica fracciones cruzando columnas y filas en el modelo de área, y divide fracciones de dos maneras: contando cuántas veces cabe el divisor o repartiendo en partes iguales. Paso a paso y con modo predecir.",
       temas: ["Multiplicación", "Modelo de área", "División: cubrir", "División: repartir", "Decimales"],
