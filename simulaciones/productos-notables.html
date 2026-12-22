@@ -77,7 +77,7 @@ details summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
 #sv .asa{cursor:ew-resize;touch-action:none}#sv .toca{cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fig{height:clamp(480px,72vh,680px)}.stepTxt{min-height:76px;position:relative}
-@media(max-width:600px){.fig{height:500px}}
+@media(max-width:600px){.fig{height:630px}}
 </style>
 </head>
 <body>
@@ -141,7 +141,7 @@ function marcas(ts){const col=[TX.cor,TX.teal],used=[];return ts.map((t,i)=>{con
 // los dos pasos finales, iguales para todos los productos: la figura no se mueve
 function cierre(base,E,gs,t1){const ts=todos(gs),R=red(ts),z=ts.some(t=>!ts.filter(q=>lit(q)===lit(t)).reduce((a,q)=>a+q.c,0)),v=ts.some(t=>{const q=ts.filter(q=>lit(q)===lit(t));return q.length>1&&q.reduce((a,q)=>a+q.c,0);});
  return[{...base,alg:{gs,E,n:1},t:t1,e:`${E} = ${sumaSec(gs)}`},
- {...base,alg:{gs,E,n:2},t:`${gs.some(g=>g.s<0)?'Al quitar los paréntesis cambian los signos de lo que se resta. Luego reducimos':'Reducimos'} los términos semejantes${v?': los subrayados del mismo color se juntan':''}${z?`${v?' y':':'} los tachados se anulan`:''}.`,e:`${E}<br>= ${marcas(ts)}<br>= ${suma(R)}`}];}
+ {...base,alg:{gs,E,n:2},t:`${gs.some(g=>g.s<0)?'Al quitar los paréntesis cambian los signos de lo que se resta. Luego reducimos':'Reducimos'} los términos semejantes${v?': los subrayados del mismo color se juntan':''}${z?`${v?' y':':'} los tachados se anulan`:''}. Al final, compara con la <b>estructura</b> del producto notable: ${estr().d}.`,e:`${E}<br>= ${marcas(ts)}<br>= ${suma(R)}`}];}
 const Rz=x=>`<b class="r">${x}</b>`;               // resultado que se oculta en modo predecir
 
 /* ---------- estado ---------- */
@@ -230,7 +230,24 @@ function scene(){const t=S.t[S.tab],E=prod(S.tab,t),k=S.k;
 let POS={};                                                    // centro en pantalla de cada pieza
 const mc=document.createElement('canvas').getContext('2d');
 const paso=(t,a,d)=>ease(clamp((t-a)/d,0,1));
-function planAlg(al,W){const fs=W<480?15:W<620?18:20,lh=fs*1.62,gap=fs*.3,max=W-(W<480?36:64),wd=t=>{mc.font=`600 ${fs}px Lexend, system-ui, sans-serif`;return mc.measureText(t).width;};
+const ancho=(t,fs)=>{mc.font=`600 ${fs}px Lexend, system-ui, sans-serif`;return mc.measureText(t).width;};
+/* estructura del producto notable: fórmula, fórmula con los términos elegidos y resultado, alineados por columna */
+function estr(){const t=S.t[S.tab],sg=(z,x)=>({s:z,t:x});
+ if(S.tab==='tc'){const X=mono(t.c,t.v),a=t.s1*t.n1,b=t.s2*t.n2,m=z=>z<0?`−${-z}`:`${z}`,pa=z=>z<0?`(−${-z})`:`${z}`,XX=mul(X,X),M=mul(X,mono(a+b));
+  return{f:'(x + a)(x + b)',c:['azul','cor','vio'],k:[lit(XX),lit(X),''],R:[[sg('','x²'),sg('+','(a + b) · x'),sg('+','ab')],[sg('',cuad(X)),sg('+',`(${m(a)} ${sgn(b)} ${Math.abs(b)}) · ${F(X)}`),sg('+',`${pa(a)} · ${pa(b)}`)],[sg('',F(XX)),a+b?sg(sgn(a+b),F(M)):null,sg(sgn(a*b),`${Math.abs(a*b)}`)]],
+   d:`el término común es <b>${F(X)}</b> y los números son <b>${m(a)}</b> y <b>${m(b)}</b>`};}
+ const A=mono(t.c1,t.v1),B=mono(t.c2,t.v2),a=F(A),b=F(B),AA=mul(A,A),BB=mul(B,B),AB=mul(mono(2),A,B),d=`el primer término es <b>${a}</b> y el segundo es <b>${b}</b>`;
+ if(S.tab==='cu'){const g=sgn(t.sg);return{f:`(a ${g} b)²`,c:['azul','cor','vio'],k:[lit(AA),lit(AB),lit(BB)],d,R:[[sg('','a²'),sg(g,'2ab'),sg('+','b²')],[sg('',cuad(A)),sg(g,`2 · ${a} · ${b}`),sg('+',cuad(B))],[sg('',F(AA)),sg(g,F(AB)),sg('+',F(BB))]]};}
+ if(S.tab==='sd')return{f:'(a + b)(a − b)',c:['azul','vio'],k:[lit(AA),lit(BB)],d,R:[[sg('','a²'),sg('−','b²')],[sg('',cuad(A)),sg('−',cuad(B))],[sg('',F(AA)),sg('−',F(BB))]]};
+ const A3=mul(AA,A),B3=mul(BB,B);return{f:'(a − b)(a² + ab + b²)',c:['azul','vio'],k:[lit(A3),lit(B3)],d,R:[[sg('','a³'),sg('−','b³')],[sg('',cubo(A)),sg('−',cubo(B))],[sg('',F(A3)),sg('−',F(B3))]]};}
+function planEst(fs){const E=estr(),lh=fs*1.62,g=fs*.34,o=[{t:E.f,c:TX.ink,x:0,y:0,r:0}];let x=ancho('=',fs)+g;for(let r=1;r<4;r++)o.push({t:'=',c:TX.ink,x:0,y:r*lh,r});
+ E.c.forEach((c,j)=>{const sw=j?ancho('+',fs)+g:0,w=Math.max(...E.R.map(R=>R[j]?ancho(R[j].t,fs):0));
+  E.R.forEach((R,i)=>{const q=R[j];if(!q)return;if(j)o.push({t:q.s,c:TX[c],x,y:(i+1)*lh,r:i+1});o.push({t:q.t,c:TX[c],x:x+sw+(w-ancho(q.t,fs))/2,y:(i+1)*lh,r:i+1});});x+=sw+w+g;});
+ return{E,o,w:Math.max(x-g,ancho(E.f,fs)),h:4*lh+14};}
+// al lado del desarrollo si cabe; en pantallas angostas, debajo
+function planAlg(al,W){if(W>=540)for(let fs=20;fs>=14.5;fs-=.5){const A=planDes(al,W,fs,1e4),C=planEst(fs),tot=A.mw+C.w+66;if(tot<=W-12){const l=(W-tot)/2;return{...A,C,hb:A.h,lado:1,x1:l+14,xc:l+A.mw+52};}}
+ const fs=W<480?15:W<620?17:19,A=planDes(al,W,fs,W-(W<480?36:64)),C=planEst(fs);return{...A,C,hb:A.h,h:A.h+C.h+18,lado:0,x1:A.x0,xc:(W-C.w)/2};}
+function planDes(al,W,fs,max){const lh=fs*1.62,gap=fs*.3,wd=t=>ancho(t,fs);
  const ts=[],r1=[[{t:'='}]],r2=[[{t:'='}]],r3=[[{t:'='}]];   // cada fila es una lista de bloques que no se cortan
  al.gs.forEach((g,i)=>{const b=[],c=TX[g.c],pr=g.t.length>1;if(i)b.push({t:sgn(g.s),c:TX.ink,g:i});
   g.t.forEach((m,j)=>{const T={m:g.s<0?neg(m):m};ts.push(T);if(!j&&pr)b.push({t:'(',c,g:i,pg:1});if(j)b.push({t:sgn(m.c),c,g:i});T.a={t:F(m),c,g:i,pg:pr&&j===g.t.length-1};b.push(T.a);});
@@ -242,23 +259,32 @@ function planAlg(al,W){const fs=W<480?15:W<620?18:20,lh=fs*1.62,gap=fs*.3,max=W-
  const E={t:al.E,c:TX.ink},rows=[[[E]],r1,r2,r3],ind=wd('=')+gap;let y=0,mw=0;const end=[];
  rows.forEach((R,ri)=>{let x=0;R.forEach((b,bi)=>{let w=0;b.forEach(k=>{k.w=wd(k.t);w+=k.w+(k.pg?0:gap);});if(bi>1&&x+w-gap>max){x=ind;y+=lh;}b.forEach(k=>{k.x=x;k.y=y;x+=k.w+(k.pg?0:gap);});mw=Math.max(mw,x-gap);});y+=lh;end.push(y);});
  return{fs,lh,ts,res,E,r1,r2,r3,h:y+14,x0:(W-mw)/2,mw};}
-const durAlg=(al,prev)=>{const n=al.gs.length,k=al.gs.reduce((a,g)=>a+g.t.length,0);return al.n===1?700+(n-1)*380+900:(prev?0:900)+750+(k-1)*130+500+800+1100;};
-function drawAlg(A,al,prev,t,vis,W,H,e){if(vis<=.01)return'';const{fs}=A,Y=H-A.h-6+A.lh/2+7,X=A.x0,oc=S.hide&&!S.all;
+const T_CMP=3500;                                             // tiempo de la comparación con la estructura
+const durAlg=(al,prev)=>{const n=al.gs.length,k=al.gs.reduce((a,g)=>a+g.t.length,0);return al.n===1?700+(n-1)*380+900:(prev?0:900)+750+(k-1)*130+500+800+1100+T_CMP;};
+function drawAlg(A,al,prev,t,vis,W,H,e){if(vis<=.01)return'';const{fs,C}=A,oc=S.hide&&!S.all,two=al.n===2,t2=t-(prev?0:900),n=A.ts.length,m0=750+(n-1)*130,j0=m0+500+800,c0=j0+1500,
+  lug=two&&!oc?paso(t2,c0-600,600):0,top=H-A.h-6+(A.lado?0:(A.h-A.hb)/2*(1-lug)),Y=top+A.lh/2+7,X=mix(A.x0,A.x1,lug),luz=two&&!oc?paso(t2,c0+2300,600):0;
  const tk=(k,dx=0,dy=0,op=1)=>op<=.01?'':tx(X+k.x+dx,Y+k.y+dy,k.t,k.c||TX.ink,fs,{a:'start',op:op*vis});
- let o=`<rect x="${f1(Math.max(4,X-16))}" y="${f1(H-A.h-6)}" width="${f1(Math.min(W-8,A.mw+32))}" height="${f1(A.h)}" rx="12" fill="#fff" stroke="#c9d8ea" stroke-width="1.2" opacity="${(.96*vis).toFixed(2)}"/>`+tk(A.E);
+ let o=`<rect x="${f1(Math.max(4,X-(A.lado?14:16)))}" y="${f1(top)}" width="${f1(Math.min(W-8,A.mw+(A.lado?28:32)))}" height="${f1(A.hb)}" rx="12" fill="#fff" stroke="#c9d8ea" stroke-width="1.2" opacity="${(.96*vis).toFixed(2)}"/>`;
+ const marco=(x,y,w,op)=>`<rect x="${f1(x-7)}" y="${f1(y-A.lh*.46)}" width="${f1(w+14)}" height="${f1(A.lh*.92)}" rx="7" fill="#fff3c9" stroke="#e0b93a" stroke-width="1.4" opacity="${(op*vis).toFixed(2)}"/>`;
+ if(luz>0){const u=A.res[A.res.length-1];o+=marco(X,Y+A.r3[0][0].y,u.x+u.w,luz);}
+ o+=tk(A.E);
  if(oc)return o+tx(X,Y+A.r1[0][0].y,'= ?',TX.ink,fs,{a:'start',op:vis});
- const two=al.n===2,o1=two&&!prev?e:1,fl=A.r1.slice(1);
+ const o1=two&&!prev?e:1,fl=A.r1.slice(1);
  o+=tk(A.r1[0][0],0,0,two?o1:paso(t,500,300));
  fl.forEach((b,i)=>{const q=two?1:paso(t,700+i*380,900),x0=b[0].x,x1=b[b.length-1].x+b[b.length-1].w,P0=POS[al.gs[i].id]||POS.todo,ini=i?1:0;   // el signo aparece al llegar
   const dx=(P0[0]-X-(x0+x1)/2)*(1-q),dy=(P0[1]-Y-b[0].y)*(1-q);b.forEach((k,j)=>{o+=j<ini?tk(k,0,0,two?o1:clamp(q*4-3,0,1)):tk(k,dx,dy,two?o1:clamp(q*6,0,1));});});
  if(!two)return o;
- const t2=t-(prev?0:900),n=A.ts.length,m0=750+(n-1)*130,j0=m0+500+800;
  o+=tk(A.r2[0][0],0,0,paso(t2,0,300));
  const jq=paso(t2,j0,900),mq=paso(t2,m0+100,600);let ab='';
  A.ts.forEach((T,i)=>{const q=paso(t2,i*130,750),B=T.b,off=B.w-T.a.w;o+=tk(B,(T.a.x-B.x-off)*(1-q),(T.a.y-B.y)*(1-q),clamp(q*5,0,1));
   const x=X+B.x,y=Y+B.y;if(T.mk&&mq>0){const yy=T.mk===1?y+fs*.68:y;ab+=`<line x1="${f1(x-1)}" y1="${f1(yy)}" x2="${f1(x-1+(B.w+2)*mq)}" y2="${f1(yy)}" stroke="${T.mk===1?T.col:'#c0392b'}" stroke-width="${T.mk===1?3:2.4}" stroke-linecap="round" opacity="${vis.toFixed(2)}"/>`;}
   if(!T.cero&&jq>0&&jq<1){const R=A.res.find(z=>z.k===T.k);ab+=tk(B,(R.x+R.w/2-B.x-B.w/2)*jq,(R.y-B.y)*jq,1-clamp(jq*4-3,0,1));}});
- o+=ab+tk(A.r3[0][0],0,0,paso(t2,j0,300));A.res.forEach(k=>{o+=tk(k,0,0,clamp(jq*4-3,0,1));});
+ o+=ab+tk(A.r3[0][0],0,0,paso(t2,j0,300));A.res.forEach(k=>{const j=C.E.k.indexOf(k.k);o+=tk(luz>.4&&j>=0?{...k,c:TX[C.E.c[j]]}:k,0,0,clamp(jq*4-3,0,1));});
+ const cq=paso(t2,c0,500)*vis;if(cq>.01){const cx=A.xc,ct=A.lado?top:top+A.hb+18,cy=ct+A.lh/2+7;
+  o+=`<rect x="${f1(cx-14)}" y="${f1(ct)}" width="${f1(C.w+28)}" height="${f1(C.h)}" rx="12" fill="#eef5fd" stroke="#378ADD" stroke-width="1.6" opacity="${cq.toFixed(2)}"/>`;
+  if(luz>0)o+=marco(cx,cy+3*A.lh,C.w,luz);
+  o+=tx(cx+C.w/2,ct-1,'Estructura','#1c62ad',13,{op:cq,sw:6});
+  C.o.forEach(k=>{const q=paso(t2,c0+(k.r?200+(k.r-1)*700:0),500);o+=q>.01?tx(cx+k.x,cy+k.y-(1-q)*10,k.t,k.c,fs,{a:'start',op:q*vis,sw:luz>0&&k.r===3?0:4}):'';});}
  return o;}
 // cuánto espacio de la figura ocupa el desarrollo en el paso actual (0 a 1) y su tiempo de animación
 const visAlg=(st,e)=>mix(st[Math.min(S.old,st.length-1)].alg?1:0,st[S.step].alg?1:0,e);
@@ -388,7 +414,8 @@ function upd(){const st=scene(),t=S.t[S.tab],cur=st[S.step],h=S.hide&&!S.all,I=i
  $('prev').disabled=S.step===0;$('next').disabled=fin;$('all').disabled=fin;$('rev').hidden=!h;$('rep').hidden=!cur.alg||h||reduce;
  $('hint').textContent=is3()?cur.alg?'':'Arrastra para girar la figura':h&&S.step>1&&!cur.alg?'Toca una parte para comprobar su resultado':cur.h&&!cur.alg?'Arrastra el punto azul: cambia la forma, no la expresión':'';
  const tt=h?cur.t.replace(/<b class="r">.*?<\/b>/g,'<b>?</b>'):cur.t,vis=cur.e===E;
- $('step').innerHTML=`<span style="color:var(--mut)">Paso ${S.step+1} de ${st.length} · </span>`+tt+`<span class="expr${cur.alg&&!h?' sr':''}">${h&&!vis?'¿Qué expresión representa esta figura?':cur.e}</span>`;
+ const es=cur.alg&&cur.alg.n===2&&!h?estr():null,jn=R=>R.filter(Boolean).map(q=>`${q.s} ${q.t}`.trim()).join(' ');
+ $('step').innerHTML=(es?`<span class="sr">Estructura: ${es.f} = ${es.R.map(jn).join(' = ')}</span>`:'')+`<span style="color:var(--mut)">Paso ${S.step+1} de ${st.length} · </span>`+tt+`<span class="expr${cur.alg&&!h?' sr':''}">${h&&!vis?'¿Qué expresión representa esta figura?':cur.e}</span>`;
  $('fm').innerHTML=h?'<div>Escribe tu desarrollo y presiona <b>Revelar todo</b> para compararlo.</div>':I.f.map(x=>`<div>${x}</div>`).join('');
  $('warn').innerHTML=I.w;$('warn').hidden=h;$('sv').classList.toggle('d3',is3());go();}
 const stp=(k,l)=>`<span class="stp"><button data-k="${k}" data-d="-1" aria-label="Disminuir ${l}">−</button><output data-o="${k}"></output><button data-k="${k}" data-d="1" aria-label="Aumentar ${l}">+</button></span>`;
