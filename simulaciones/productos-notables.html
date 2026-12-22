@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Productos notables con áreas · Órbita Matemática</title>
+<meta name="description" content="Simulación interactiva: cuadrado de binomio, suma por diferencia, binomios con término común y diferencia de cubos, demostrados dividiendo figuras y sumando sus áreas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#16202b;--mut:#5b6675;--line:#dde4ec;--grid:#edf1f6;--band:#163a5f;--card:#f2f6fb;--sel:#378ADD;--coral:#D85A30;--teal:#1D9E75;--vio:#7F77DD;--amb:#BA7517;--pink:#D4537E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--mut)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+button.on{border-color:var(--sel);color:var(--sel);background:color-mix(in srgb,var(--sel) 10%,transparent)}
+button.pri{background:var(--band);color:#fff;border-color:var(--band)}
+
+input[type=checkbox]{accent-color:var(--sel);width:18px;height:18px}
+.top{background:#EAF2FB;color:#163a5f;border-bottom:3px solid #378ADD;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;flex-wrap:wrap}
+.volver{color:#163a5f;text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border:1px solid rgba(22,58,95,.35);border-radius:999px;background:#fff}.volver:hover{border-color:#163a5f}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{color:#163a5f;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;opacity:.82}
+.tabs a:hover{opacity:1;background:rgba(22,58,95,.08)}.tabs a.on{opacity:1;background:#163a5f;color:#fff}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px)}
+.work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:24px;max-width:1400px;margin:0 auto}
+.stagehead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:8px}
+.stagehead h1{font-size:clamp(26px,3vw,36px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:16px;height:10px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.fig{position:relative;height:clamp(340px,58vh,600px);border-radius:16px;border:1px solid var(--line);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:12px;bottom:8px;margin:0;font-size:13px;color:var(--mut);pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.stepTxt{font-size:15px;color:var(--ink);flex:1 1 100%;background:var(--card);border-radius:12px;padding:10px 14px;margin:0}
+.panel{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--card);border-radius:14px;padding:14px 16px}
+.box h2{font-size:17px;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:36px;padding:4px 12px;font-size:14px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.row button{min-height:34px;padding:3px 10px;font-size:14px}
+.mets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.met{background:var(--card);border-radius:12px;padding:10px 14px}.met p{margin:0}.met .l{font-size:13px;color:var(--mut)}.met .v{font-size:clamp(19px,2vw,23px);font-weight:600}.met .s{font-size:13px;color:var(--mut)}
+.fm div{font-size:15px;line-height:1.7;padding:4px 0;border-bottom:1px dashed var(--line)}.fm div:last-child{border:0}.fm b{font-weight:600}
+details summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
+.concept{border-left:4px solid var(--vio);background:color-mix(in srgb,var(--vio) 9%,transparent);padding:10px 14px;font-size:15px;margin:0}
+.concept b{color:var(--coral);font-weight:600}
+.note{font-size:13px;color:var(--mut);margin:0}
+.warn{border-left:4px solid var(--amb);background:color-mix(in srgb,var(--amb) 10%,transparent);padding:8px 12px;font-size:14px;margin:0}
+[hidden]{display:none!important}
+.fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-size:.92em}
+.fx>span{padding:0 .2em}.fx>span:first-child{border-bottom:1.6px solid currentColor}
+.frin{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px;border-radius:12px;background:var(--bg)}
+.fr .bar{width:100%;border-top:3px solid currentColor}
+.fr.t{color:var(--teal)}.fr.c{color:var(--coral)}
+.stp{display:inline-flex;align-items:center;gap:4px}
+.stp button{min-height:34px;width:34px;padding:0;font-size:18px;line-height:1;color:var(--ink)}
+.stp output{min-width:2.4ch;text-align:center;font-weight:600;font-size:22px}
+.op{font-size:30px;font-weight:600;color:var(--mut)}
+.lbl{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{height:360px}.tabs a{padding:6px 9px;font-size:14px}}
+.tools button:disabled{opacity:.45;cursor:not-allowed}
+.prod{font-size:clamp(19px,2.3vw,26px);font-weight:600;color:var(--band)}
+.ter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}.ter:last-child{border:0;padding-bottom:0}
+.ter .n{flex:1 1 110px;font-size:14px;color:var(--mut)}
+.ter select{font:inherit;font-weight:600;min-height:36px;padding:3px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ter select:focus-visible{outline:3px solid var(--sel);outline-offset:2px}.ter .seg button{min-width:38px;font-weight:600}
+.expr{display:block;font-size:clamp(17px,2vw,21px);font-weight:600;margin-top:6px;color:var(--band)}
+.expr s{color:var(--mut);font-weight:400}.expr u{text-decoration-thickness:3px;text-underline-offset:5px}.expr{line-height:1.6}
+.stepTxt{min-height:104px}
+#sv.d3{cursor:grab;touch-action:none}#sv.d3:active{cursor:grabbing}
+#sv .asa{cursor:ew-resize;touch-action:none}#sv .toca{cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fig{height:clamp(480px,72vh,680px)}.stepTxt{min-height:76px;position:relative}
+@media(max-width:600px){.fig{height:500px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#163a5f" stroke-width="3" aria-hidden="true"><rect x="8" y="8" width="48" height="48"/><path d="M8 38 H56 M38 8 V56"/></svg><span>Productos notables con áreas</span><a class="volver" href="../index.html#simulaciones" target="_top">← Órbita Matemática</a></div>
+<nav class="tabs" id="tabs"><a href="#cuadrado-de-binomio" data-r="cu">Cuadrado de binomio</a><a href="#suma-por-diferencia" data-r="sd">Suma por diferencia</a><a href="#termino-comun" data-r="tc">Término común</a><a href="#diferencia-de-cubos" data-r="cb">Diferencia de cubos</a></nav>
+</header>
+<main>
+<section class="band">
+<div class="work">
+<div>
+<div class="stagehead"><h1 id="tit"></h1><span class="prod" id="prod"></span></div>
+<div class="fig"><svg id="sv" role="img" aria-label="Figura que se corta en partes para mostrar el producto notable"></svg><p class="hint" id="hint"></p></div>
+<div class="tools"><button id="prev">◀ Paso anterior</button><button id="next" class="pri">Paso siguiente ▶</button><button id="all">Ver final</button><button id="nuevo">↻ Nuevo ejemplo</button><button id="rep" hidden>↺ Repetir animación</button><button id="rev" class="pri" hidden>Revelar todo</button><p class="stepTxt" id="step" aria-live="polite"></p></div>
+</div>
+<aside class="panel">
+<p class="concept" id="concept"></p>
+<div class="box"><h2>Elige una expresión</h2>
+<div class="row" id="pre" style="margin-top:0"></div>
+<h2 style="margin-top:18px">O arma la tuya</h2>
+<div id="arma"></div>
+</div>
+<div class="box"><div id="vistaB"><h2>Representación</h2><div class="seg" id="vars" style="margin-bottom:10px"></div></div>
+<label class="chk" style="margin-top:0"><input type="checkbox" id="hide"> Predecir: ocultar los resultados hasta revelarlos</label>
+</div>
+<div class="box"><details open><summary>Desarrollo</summary><div class="fm" id="fm"></div></details></div>
+<p class="warn" id="warn"></p>
+</aside>
+</div>
+</section>
+</main>
+<footer class="pie-sim" style="background:#EAF2FB;color:#163a5f;border-top:3px solid #378ADD;padding:18px max(4vw,16px);font:400 14px/1.55 Lexend,system-ui,sans-serif;margin-top:24px"><strong style="font-weight:600;font-size:15.5px">Fernando J. Aravena Muñoz</strong><br>Licenciado en ciencias exactas<br>Profesor de matemáticas y física<br><span style="color:#5b6675">Temuco, Chile</span></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const K={azul:'#378ADD',cor:'#D85A30',teal:'#1D9E75',vio:'#7F77DD',amb:'#BA7517'};
+const f1=x=>x.toFixed(1),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+/* ---------- álgebra: monomios {c: coeficiente, e: {letra: exponente}} ---------- */
+const mono=(c,v)=>({c,e:v?{[v]:1}:{}});
+const mul=(...ms)=>ms.reduce((A,B)=>{const e={...A.e};for(const k in B.e)e[k]=(e[k]||0)+B.e[k];return{c:A.c*B.c,e};},{c:1,e:{}});
+const lit=m=>Object.keys(m.e).sort().map(k=>k+(m.e[k]===2?'²':m.e[k]===3?'³':'')).join('');
+const F=m=>{const l=lit(m),c=Math.abs(m.c);return l?(c===1?'':c)+l:`${c}`;};
+const neg=m=>({...m,c:-m.c});
+const suma=ts=>ts.map((t,i)=>i?` ${t.c<0?'−':'+'} ${F(t)}`:(t.c<0?'−':'')+F(t)).join('');
+function red(ts){const o=[];for(const t of ts){const q=o.find(z=>lit(z)===lit(t));q?q.c+=t.c:o.push({...t});}return o.filter(t=>t.c);}
+const cuad=m=>F(m).length>1&&!(m.c>1&&!lit(m))?`(${F(m)})²`:`${F(m)}²`;
+const cubo=m=>cuad(m).slice(0,-1)+'³';
+const por=(A,B)=>`${F(A)} · ${F(B)}`;
+const bin=(f,s)=>`${f} · (${s})`;                       // base por altura cuando un lado es un binomio
+/* suma de áreas: cada grupo es una sección {t: términos, c: color, s: signo} */
+const TX={azul:'#1c62ad',cor:'#b3431c',teal:'#11734f',vio:'#5a50c4',ink:'#163a5f'};
+const sec=(c,t,s=1,id='')=>({c,t,s,id});   // id: pieza de la que sale el área
+const sumaSec=gs=>gs.map((g,i)=>(i?` ${sgn(g.s)} `:'')+`<span style="color:${TX[g.c]}">${g.t.length>1?`(${suma(g.t)})`:F(g.t[0])}</span>`).join('');
+const todos=gs=>gs.flatMap(g=>g.t.map(t=>g.s<0?neg(t):t));
+// marca los términos semejantes: tachados si se anulan, subrayados si se reducen
+function marcas(ts){const col=[TX.cor,TX.teal],used=[];return ts.map((t,i)=>{const k=lit(t),q=ts.filter(z=>lit(z)===k),x=(i?` ${sgn(t.c)} `:t.c<0?'−':'')+F(t);if(q.length<2)return x;
+ const y=x.trim();if(!q.reduce((a,z)=>a+z.c,0))return` <s>${y}</s>`;if(!used.includes(k))used.push(k);return` <u style="text-decoration-color:${col[used.indexOf(k)%2]}">${y}</u>`;}).join('').trim();}
+// los dos pasos finales, iguales para todos los productos: la figura no se mueve
+function cierre(base,E,gs,t1){const ts=todos(gs),R=red(ts),z=ts.some(t=>!ts.filter(q=>lit(q)===lit(t)).reduce((a,q)=>a+q.c,0)),v=ts.some(t=>{const q=ts.filter(q=>lit(q)===lit(t));return q.length>1&&q.reduce((a,q)=>a+q.c,0);});
+ return[{...base,alg:{gs,E,n:1},t:t1,e:`${E} = ${sumaSec(gs)}`},
+ {...base,alg:{gs,E,n:2},t:`${gs.some(g=>g.s<0)?'Al quitar los paréntesis cambian los signos de lo que se resta. Luego reducimos':'Reducimos'} los términos semejantes${v?': los subrayados del mismo color se juntan':''}${z?`${v?' y':':'} los tachados se anulan`:''}.`,e:`${E}<br>= ${marcas(ts)}<br>= ${suma(R)}`}];}
+const Rz=x=>`<b class="r">${x}</b>`;               // resultado que se oculta en modo predecir
+
+/* ---------- estado ---------- */
+const two=(c1,v1,c2,v2,sg)=>({c1,v1,c2,v2,sg});
+const S={tab:'cu',vista:'vol',t:{cu:two(1,'a',1,'b',1),sd:two(1,'a',1,'b'),tc:{c:1,v:'x',s1:1,n1:5,s2:1,n2:2},cb:two(1,'a',1,'b')},
+ k:.42,step:0,old:0,t0:-1e9,hide:false,seen:{},all:false,az:.62,el:.5};
+const PRE={
+ cu:[two(1,'a',1,'b',1),two(1,'a',1,'b',-1),two(1,'x',1,'y',1),two(1,'x',5,'',1),two(1,'m',6,'',-1),two(2,'x',3,'',1),two(5,'x',4,'y',-1),two(3,'a',2,'b',1),two(4,'y',1,'',-1)],
+ sd:[two(1,'a',1,'b'),two(1,'x',1,'y'),two(1,'x',7,''),two(2,'x',3,''),two(5,'x',4,'y'),two(3,'m',2,'n'),two(6,'a',1,'')],
+ tc:[[1,'x',1,5,1,2],[1,'x',1,7,-1,3],[1,'a',-1,6,1,4],[1,'m',-1,4,-1,1],[2,'x',1,3,1,5],[3,'x',1,4,-1,2],[5,'y',-1,1,-1,3],[4,'b',-1,5,1,3]].map(([c,v,s1,n1,s2,n2])=>({c,v,s1,n1,s2,n2})),
+ cb:[two(1,'a',1,'b'),two(1,'x',1,'y'),two(1,'x',2,''),two(2,'x',1,''),two(2,'x',3,''),two(3,'a',2,'b'),two(5,'m',1,'n')]};
+const LET=['a','b','m','n','p','x','y'];
+const ROUTE={'cuadrado-de-binomio':'cu','suma-por-diferencia':'sd','termino-comun':'tc','diferencia-de-cubos':'cb'};
+const TIT={cu:'Cuadrado de binomio',sd:'Suma por diferencia',tc:'Binomios con término común',cb:'Diferencia de cubos'};
+const is3=()=>S.tab==='cb'&&S.vista==='vol';
+const sgn=x=>x<0?'−':'+';
+// expresión original de cada producto
+function prod(tab,t){if(tab==='tc'){const X=F(mono(t.c,t.v));return`(${X} ${sgn(t.s1)} ${t.n1})(${X} ${sgn(t.s2)} ${t.n2})`;}
+ const A=mono(t.c1,t.v1),B=mono(t.c2,t.v2),a=F(A),b=F(B);
+ return tab==='cu'?`(${a} ${sgn(t.sg)} ${b})²`:tab==='sd'?`(${a} + ${b})(${a} − ${b})`:`(${a} − ${b})(${suma([mul(A,A),mul(A,B),mul(B,B)])})`;}
+
+/* ---------- figuras: cada paso es una lista de piezas ----------
+   Las medidas solo dan forma al dibujo: nunca se muestran, porque las letras no tienen un valor asignado.
+   pieza: caja x,y,w,h · c color · l área · s cómo se obtiene · r giro de 90° · m 0 = aún sin cortar */
+const pc=(id,x,y,w,h,c,l,s,o={})=>({id,cx:x+w/2,cy:y+h/2,w:o.r?h:w,h:o.r?w:h,rot:o.r?90:0,c,l,s,m:o.m??1,op:o.op??1,nol:o.nol,dash:o.dash,sg:o.sg});
+const gr=(x,y,w,h,l,o={})=>({x,y,w,h,l,...o});
+const dm=(s,x,y,len,l)=>({s,x,y,len,l});   // s: t,b,l,r (lado donde va la medida)
+const mudo=ps=>ps.map(p=>({...p,nol:1}));
+const DIV='Todavía no calculamos: solo mira qué medidas tiene cada parte.';
+
+// (X + A)(X + B), con A = B en el cuadrado de binomio
+function sSuma(p,q,r,X,A,B,E,sq){const g=.14*(p+Math.max(q,r)),W=p+q,H=p+r,x=F(X),a=F(A),b=F(B),XX=mul(X,X),XA=mul(X,A),XB=mul(X,B),AB=mul(A,B);
+ const four=(m,G,s)=>[pc('A',0,0,p,p,K.azul,F(XX),s&&por(X,X),{m}),pc('B',p+G,0,q,p,K.cor,F(XA),s&&por(A,X),{m}),pc('C',0,p+G,p,r,K.teal,F(XB),s&&por(X,B),{m}),pc('D',p+G,p+G,q,r,K.vio,F(AB),s&&por(A,B),{m})];
+ const d4=G=>[dm('t',0,0,p,x),dm('t',p+G,0,q,a),dm('l',0,0,p,x),dm('l',0,p+G,r,b)],h={x:p,W,f:'s'};
+ return[
+ {P:mudo(four(0,0)),G:[gr(0,0,W,H,'')],D:[dm('t',0,0,W,`${x} + ${a}`),dm('l',0,0,H,`${x} + ${b}`)],t:sq?`Un cuadrado de lado <b>${x} + ${a}</b>. Su área es <b>${E}</b>.`:`Un rectángulo de lados <b>${x} + ${a}</b> y <b>${x} + ${b}</b>. Su área es el producto de los dos binomios.`,e:E},
+ {P:mudo(four(1,0)),D:d4(0),h,t:`Dividimos cada lado donde termina <b>${x}</b>. Quedan cuatro cuadriláteros. ${DIV}`,e:E},
+ {P:four(1,g,1),D:d4(g),t:'Separamos las partes y calculamos el área de cada una: base por altura.',e:E},
+ ...cierre({P:four(1,g,1),D:d4(g)},E,[sec('azul',[XX],1,'A'),sec('cor',[XA],1,'B'),sec('teal',[XB],1,'C'),sec('vio',[AB],1,'D')],'Sumamos las áreas de todas las secciones, porque juntas forman la figura completa.')];}
+
+// (X − A)(X − B), con A = B en el cuadrado de binomio
+function sResta(p,q,r,X,A,B,E,sq){const a=p-q,b=p-r,x=F(X),fa=F(A),fb=F(B),XX=mul(X,X),XA=mul(X,A),XB=mul(X,B),AB=mul(A,B),xa=`${x} − ${fa}`,xb=`${x} − ${fb}`,h={x:a,W:p,f:'r'};
+ const gB=[XA,neg(AB)],gC=[XB,neg(AB)];
+ const base=(m,s)=>[pc('A',0,0,a,b,K.azul,E,'',{m}),pc('B',a,0,q,b,K.cor,suma(gB),bin(fa,xb),{m}),pc('C',0,b,a,r,K.teal,suma(gC),bin(fb,xa),{m}),pc('D',a,b,q,r,K.vio,F(AB),por(A,B),{m})];
+ const D=[dm('t',0,0,a,xa),dm('t',a,0,q,fa),dm('l',0,0,b,xb),dm('l',0,b,r,fb)];
+ return[
+ {P:mudo(base(0)),G:[gr(0,0,p,p,'')],D:[dm('t',0,0,p,x),dm('l',0,0,p,x)],t:`Buscamos el área de un ${sq?`cuadrado de lado <b>${xa}</b>`:`rectángulo de lados <b>${xa}</b> y <b>${xb}</b>`}. Partimos de un cuadrado más grande, de lado <b>${x}</b>.`,e:E},
+ {P:mudo(base(1)),D,h,t:`Dividimos el cuadrado marcando lo que sobra: <b>${fa}</b> a la derecha y <b>${fb}</b> abajo. La sección azul es la que buscamos. ${DIV}`,e:E},
+ {P:base(1),D,h,t:`Calculamos el área de cada sección que sobra: base por altura. El cuadrado grande completo mide ${Rz(`${por(X,X)} = ${F(XX)}`)}.`,e:E},
+ ...cierre({P:base(1),D,h},E,[sec('ink',[XX]),sec('cor',gB,-1,'B'),sec('teal',gC,-1,'C'),sec('vio',[AB],-1,'D')],'La sección azul es el cuadrado grande menos las áreas de las otras tres secciones.')];}
+
+// (X + A)(X − B)
+function sMixta(p,q,r,X,A,B,E){return sDos(p,q,p-r,F(X),F(A),`${F(X)} − ${F(B)}`,[mul(X,X),neg(mul(X,B))],[mul(X,A),neg(mul(A,B))],E);}
+// rectángulo de base (x + a) dividido en dos secciones de altura hh
+function sDos(p,q,h,x,a,hh,g1,g2,E){const H={x:p,W:p+q,f:'s'},P=m=>[pc('A',0,0,p,h,K.azul,suma(g1),bin(x,hh),{m}),pc('B',p,0,q,h,K.cor,suma(g2),bin(a,hh),{m})],D=[dm('t',0,0,p,x),dm('t',p,0,q,a),dm('l',0,0,h,hh)];
+ return[
+ {P:mudo(P(0)),G:[gr(0,0,p+q,h,'')],D:[dm('t',0,0,p+q,`${x} + ${a}`),dm('l',0,0,h,hh)],t:`Un rectángulo de base <b>${x} + ${a}</b> y altura <b>${hh}</b>. Su área es el producto de los dos binomios.`,e:E},
+ {P:mudo(P(1)),D,h:H,t:`Dividimos la base donde termina <b>${x}</b>. Quedan dos secciones de altura <b>${hh}</b>. ${DIV}`,e:E},
+ {P:P(1),D,h:H,t:'Calculamos el área de cada sección: base por altura. Multiplicamos la base por los dos términos de la altura.',e:E},
+ ...cierre({P:P(1),D,h:H},E,[sec('azul',g1,1,'A'),sec('cor',g2,1,'B')],'Sumamos las áreas de todas las secciones, porque juntas forman la figura completa.')];}
+
+function sDif(p,q,A,B,E){const AB=mul(A,B);return sDos(p,q,p-q,F(A),F(B),`${F(A)} − ${F(B)}`,[mul(A,A),neg(AB)],[AB,neg(mul(B,B))],E);}
+
+const cubos=(A,B)=>{const M=[mul(A,A),mul(A,B),mul(B,B)];return{M,G:M.map(m=>[mul(m,A),neg(mul(m,B))])};};
+const secCub=(G,ids)=>G.map((g,i)=>sec(['azul','cor','teal'][i],g,1,ids[i]));
+function sCubPla(p,q,A,B,E){const w=[p*p,p*q,q*q],x=[0,w[0],w[0]+w[1]],W=w[0]+w[1]+w[2],h=p-q,c=[K.azul,K.cor,K.teal],ab=`${F(A)} − ${F(B)}`,{M,G}=cubos(A,B),bs=M.map(F),tri=suma(M);
+ const T=m=>w.map((z,i)=>pc('T'+i,x[i],0,z,h,c[i],suma(G[i]),bin(bs[i],ab),{m})),dh=dm('l',0,0,h,ab),D=[...w.map((z,i)=>dm('t',x[i],0,z,bs[i])),dh];
+ return[
+ {P:mudo(T(0)),G:[gr(0,0,W,h,'')],D:[dm('t',0,0,W,tri),dh],t:`Un rectángulo de altura <b>${ab}</b> y base <b>${tri}</b>.`,e:E},
+ {P:mudo(T(1)),D,t:`Dividimos la base en sus tres términos. ${DIV}`,e:E},
+ {P:T(1),D,t:'Calculamos el área de cada sección: base por altura. Multiplicamos la base por los dos términos de la altura.',e:E},
+ ...cierre({P:T(1),D},E,secCub(G,['T0','T1','T2']),'Sumamos las áreas de todas las secciones, porque juntas forman la figura completa.')];}
+
+function scene(){const t=S.t[S.tab],E=prod(S.tab,t),k=S.k;
+ if(S.tab==='tc'){const X=mono(t.c,t.v),M=Math.max(t.n1,t.n2),z=n=>Math.max(.12,k*n/M),n1=mono(t.n1),n2=mono(t.n2),sq=t.n1===t.n2;
+  if(t.s1===t.s2)return(t.s1>0?sSuma:sResta)(1,z(t.n1),z(t.n2),X,n1,n2,E,sq);
+  return t.s1>0?sMixta(1,z(t.n1),z(t.n2),X,n1,n2,E):sMixta(1,z(t.n2),z(t.n1),X,n2,n1,E);}
+ const A=mono(t.c1,t.v1),B=mono(t.c2,t.v2);
+ if(S.tab==='cu')return(t.sg>0?sSuma:sResta)(1,k,k,A,B,B,E,true);
+ if(S.tab==='sd')return sDif(1,k,A,B,E);
+ return is3()?sVol(1,k,A,B,E):sCubPla(1,k,A,B,E);}
+
+/* ---------- suma y reducción dentro de la figura ----------
+   Fila 1: las áreas bajan desde su sección. Fila 2: sin paréntesis y con los semejantes marcados.
+   Fila 3: los semejantes se juntan en el resultado. */
+let POS={};                                                    // centro en pantalla de cada pieza
+const mc=document.createElement('canvas').getContext('2d');
+const paso=(t,a,d)=>ease(clamp((t-a)/d,0,1));
+function planAlg(al,W){const fs=W<480?15:W<620?18:20,lh=fs*1.62,gap=fs*.3,max=W-(W<480?36:64),wd=t=>{mc.font=`600 ${fs}px Lexend, system-ui, sans-serif`;return mc.measureText(t).width;};
+ const ts=[],r1=[[{t:'='}]],r2=[[{t:'='}]],r3=[[{t:'='}]];   // cada fila es una lista de bloques que no se cortan
+ al.gs.forEach((g,i)=>{const b=[],c=TX[g.c],pr=g.t.length>1;if(i)b.push({t:sgn(g.s),c:TX.ink,g:i});
+  g.t.forEach((m,j)=>{const T={m:g.s<0?neg(m):m};ts.push(T);if(!j&&pr)b.push({t:'(',c,g:i,pg:1});if(j)b.push({t:sgn(m.c),c,g:i});T.a={t:F(m),c,g:i,pg:pr&&j===g.t.length-1};b.push(T.a);});
+  if(pr)b.push({t:')',c,g:i});r1.push(b);});
+ const all=ts.map(T=>T.m),cl=[TX.cor,TX.teal],used=[];
+ ts.forEach((T,i)=>{const k=lit(T.m),q=all.filter(z=>lit(z)===k),sum=q.reduce((a,z)=>a+z.c,0);T.k=k;T.cero=!sum;if(q.length>1&&sum&&!used.includes(k))used.push(k);
+  T.mk=q.length<2?0:sum?1:2;T.col=T.mk===1?cl[used.indexOf(k)%2]:'';T.b={t:(i?sgn(T.m.c)+' ':T.m.c<0?'−':'')+F(T.m),c:T.mk===2?'#7a8594':TX.ink};r2.push([T.b]);});
+ const res=red(all).map((m,i)=>{const o={t:(i?sgn(m.c)+' ':m.c<0?'−':'')+F(m),c:TX.ink,k:lit(m)};r3.push([o]);return o;});
+ const E={t:al.E,c:TX.ink},rows=[[[E]],r1,r2,r3],ind=wd('=')+gap;let y=0,mw=0;const end=[];
+ rows.forEach((R,ri)=>{let x=0;R.forEach((b,bi)=>{let w=0;b.forEach(k=>{k.w=wd(k.t);w+=k.w+(k.pg?0:gap);});if(bi>1&&x+w-gap>max){x=ind;y+=lh;}b.forEach(k=>{k.x=x;k.y=y;x+=k.w+(k.pg?0:gap);});mw=Math.max(mw,x-gap);});y+=lh;end.push(y);});
+ return{fs,lh,ts,res,E,r1,r2,r3,h:y+14,x0:(W-mw)/2,mw};}
+const durAlg=(al,prev)=>{const n=al.gs.length,k=al.gs.reduce((a,g)=>a+g.t.length,0);return al.n===1?700+(n-1)*380+900:(prev?0:900)+750+(k-1)*130+500+800+1100;};
+function drawAlg(A,al,prev,t,vis,W,H,e){if(vis<=.01)return'';const{fs}=A,Y=H-A.h-6+A.lh/2+7,X=A.x0,oc=S.hide&&!S.all;
+ const tk=(k,dx=0,dy=0,op=1)=>op<=.01?'':tx(X+k.x+dx,Y+k.y+dy,k.t,k.c||TX.ink,fs,{a:'start',op:op*vis});
+ let o=`<rect x="${f1(Math.max(4,X-16))}" y="${f1(H-A.h-6)}" width="${f1(Math.min(W-8,A.mw+32))}" height="${f1(A.h)}" rx="12" fill="#fff" stroke="#c9d8ea" stroke-width="1.2" opacity="${(.96*vis).toFixed(2)}"/>`+tk(A.E);
+ if(oc)return o+tx(X,Y+A.r1[0][0].y,'= ?',TX.ink,fs,{a:'start',op:vis});
+ const two=al.n===2,o1=two&&!prev?e:1,fl=A.r1.slice(1);
+ o+=tk(A.r1[0][0],0,0,two?o1:paso(t,500,300));
+ fl.forEach((b,i)=>{const q=two?1:paso(t,700+i*380,900),x0=b[0].x,x1=b[b.length-1].x+b[b.length-1].w,P0=POS[al.gs[i].id]||POS.todo,ini=i?1:0;   // el signo aparece al llegar
+  const dx=(P0[0]-X-(x0+x1)/2)*(1-q),dy=(P0[1]-Y-b[0].y)*(1-q);b.forEach((k,j)=>{o+=j<ini?tk(k,0,0,two?o1:clamp(q*4-3,0,1)):tk(k,dx,dy,two?o1:clamp(q*6,0,1));});});
+ if(!two)return o;
+ const t2=t-(prev?0:900),n=A.ts.length,m0=750+(n-1)*130,j0=m0+500+800;
+ o+=tk(A.r2[0][0],0,0,paso(t2,0,300));
+ const jq=paso(t2,j0,900),mq=paso(t2,m0+100,600);let ab='';
+ A.ts.forEach((T,i)=>{const q=paso(t2,i*130,750),B=T.b,off=B.w-T.a.w;o+=tk(B,(T.a.x-B.x-off)*(1-q),(T.a.y-B.y)*(1-q),clamp(q*5,0,1));
+  const x=X+B.x,y=Y+B.y;if(T.mk&&mq>0){const yy=T.mk===1?y+fs*.68:y;ab+=`<line x1="${f1(x-1)}" y1="${f1(yy)}" x2="${f1(x-1+(B.w+2)*mq)}" y2="${f1(yy)}" stroke="${T.mk===1?T.col:'#c0392b'}" stroke-width="${T.mk===1?3:2.4}" stroke-linecap="round" opacity="${vis.toFixed(2)}"/>`;}
+  if(!T.cero&&jq>0&&jq<1){const R=A.res.find(z=>z.k===T.k);ab+=tk(B,(R.x+R.w/2-B.x-B.w/2)*jq,(R.y-B.y)*jq,1-clamp(jq*4-3,0,1));}});
+ o+=ab+tk(A.r3[0][0],0,0,paso(t2,j0,300));A.res.forEach(k=>{o+=tk(k,0,0,clamp(jq*4-3,0,1));});
+ return o;}
+// cuánto espacio de la figura ocupa el desarrollo en el paso actual (0 a 1) y su tiempo de animación
+const visAlg=(st,e)=>mix(st[Math.min(S.old,st.length-1)].alg?1:0,st[S.step].alg?1:0,e);
+const tAlg=()=>reduce||!S.fwd?1e9:performance.now()-S.t0;
+function capaAlg(st,e,W,H,A){const al=(st[S.step].alg||st[Math.min(S.old,st.length-1)].alg);return al?drawAlg(A,al,!!st[Math.min(S.old,st.length-1)].alg,tAlg(),visAlg(st,e),W,H,e):'';}
+
+/* ---------- dibujo en el plano ---------- */
+const hid=k=>S.hide&&!S.all&&!S.seen[k];
+const tx=(x,y,s,c,fs,o={})=>`<text x="${f1(x)}" y="${f1(y)}" fill="${c}" font-size="${f1(fs)}" font-weight="${o.w||600}" text-anchor="${o.a||'middle'}" dominant-baseline="central" opacity="${(o.op??1).toFixed(2)}" style="paint-order:stroke;stroke:#fff;stroke-width:${o.sw??4}px;stroke-linejoin:round;pointer-events:none">${s}</text>`;
+function areaTx(cx,cy,w,h,l,sub,sg,op,k,col){if(!l)return'';let L=hid(k)?['?']:[(sg||'')+l,...(sub?[sub]:[])];
+ const fit=()=>clamp(Math.min(w/(Math.max(...L.map(s=>s.length))*.62),h/(L.length*1.35)),0,24);let fs=fit();
+ if(fs<13&&L.length>1){L=[L[0]];fs=fit();}
+ if(fs<11.5){const s=L[0],z=clamp(Math.min(h/(s.length*.6),w/1.15),0,16);if(z<10)return''; // pieza angosta: texto vertical
+  return`<g transform="rotate(-90 ${f1(cx)} ${f1(cy)})">${tx(cx,cy,s,col||'#16202b',z,{op,sw:2})}</g>`;}
+ return L.map((s,i)=>tx(cx,cy+(i-(L.length-1)/2)*fs*1.2,s,i?'#4a5665':col||'#16202b',i?Math.max(12,fs*.72):fs,{op,w:i?500:600})).join('');}
+let view={};
+function draw2(st,e){const sv=$('sv'),W=sv.clientWidth||600;let H=sv.clientHeight||420;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let x1=0,y1=0;st.forEach(s=>s.P.forEach(p=>{const r=p.rot===90,w=r?p.h:p.w,h=r?p.w:p.h;x1=Math.max(x1,p.cx+w/2);y1=Math.max(y1,p.cy+h/2);}));
+ const mx=W<480?58:112,my=W<480?40:50,free=S.tab==='cb',ua=st.find(s=>s.alg&&s.alg.n===2),A=planAlg(ua.alg,W),va=visAlg(st,e),Ht=H;
+ const esc=h=>{const a=(W-2*mx)/x1,b=(h-2*my-14)/y1;return free?[a,b]:[Math.min(a,b),Math.min(a,b)];},s0=esc(H),s1=esc(H-A.h+22),sx=mix(s0[0],s1[0],va),sy=mix(s0[1],s1[1],va);H-=(A.h-8)*va;POS={};
+ const ext=s=>s.P.reduce((m,p)=>{const r=p.rot===90;return[Math.max(m[0],p.cx+(r?p.h:p.w)/2),Math.max(m[1],p.cy+(r?p.w:p.h)/2)];},[0,0]),Ea=ext(st[Math.min(S.old,st.length-1)]),Eb=ext(st[S.step]);
+ const ox=(W-mix(Ea[0],Eb[0],e)*sx)/2,oy=(H-14-mix(Ea[1],Eb[1],e)*sy)/2,X=x=>ox+x*sx,Y=y=>oy+y*sy;
+ const cur=st[S.step],old=st[Math.min(S.old,st.length-1)],ids=[...new Set([...old.P,...cur.P].map(p=>p.id))];let o='<defs><pattern id="ray" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#7F77DD" stroke-width="2"/></pattern></defs>',txs='';
+ for(const id of ids){const c=cur.P.find(p=>p.id===id),a=old.P.find(p=>p.id===id)||{...c,op:0},b=c||{...a,op:0};
+  const q={};for(const k of['cx','cy','rot','m','op'])q[k]=mix(a[k],b[k],e);
+  const w=b.w*sx,h=b.h*sy,cx=X(q.cx),cy=Y(q.cy),f=c||a,_=POS[id]=[cx,cy],key=S.tab+f.l,t=S.hide&&!S.all&&f.l&&!f.nol&&q.m>.5;
+  let g=`<rect x="${f1(-w/2)}" y="${f1(-h/2)}" width="${f1(w)}" height="${f1(h)}" `;
+  o+=`<g transform="translate(${f1(cx)} ${f1(cy)}) rotate(${f1(q.rot)})" opacity="${q.op.toFixed(2)}" ${t?`class="toca" data-k="${key}"`:''}>`;
+  if(f.dash)o+=g+`fill="url(#ray)" fill-opacity=".45" stroke="${f.c}" stroke-width="2.4" stroke-dasharray="7 5"/>`;
+  else{o+=g+`fill="#fff"/>`+g+`fill="${K.azul}" fill-opacity="${(.3*(1-q.m)).toFixed(3)}" stroke="none"/>`+g+`fill="${f.c}" fill-opacity="${(.32*q.m).toFixed(3)}" stroke="${f.c}" stroke-opacity="${q.m.toFixed(2)}" stroke-width="2.2"/>`;}
+  o+='</g>';
+  if(c&&!c.nol&&c.l&&q.m>.02){const r=Math.abs(q.rot-90)<45;txs+=areaTx(cx,cy,r?h:w,r?w:h,c.l,c.s,c.sg,q.m*q.op,key);}}
+ (cur.G||[]).forEach(g=>{const k=S.tab+g.l,w=g.w*sx,h=g.h*sy;
+  o+=`<rect x="${f1(X(g.x))}" y="${f1(Y(g.y))}" width="${f1(w)}" height="${f1(h)}" fill="transparent" stroke="#163a5f" stroke-width="2.6" opacity="${e.toFixed(2)}" ${S.hide&&!S.all&&g.l?`class="toca" data-k="${k}"`:'pointer-events="none"'}/>`;
+  txs+=areaTx(X(g.x)+w/2,Y(g.y)+h/2,w,h,g.l,'',g.sg,e,k,'#163a5f');});
+ o+=txs;
+ const eD=old.alg&&cur.alg?1:e;
+ cur.D.forEach(d=>{const v=d.s==='l'||d.s==='r',n=d.s==='t'||d.s==='l'?-1:1,s=d.l,c='#163a5f',px=v?d.len*sy:d.len*sx;let a,b,q;
+  if(v){const x=X(d.x)+n*14;a=[x,Y(d.y)+1.5];b=[x,Y(d.y+d.len)-1.5];q=[x+n*8,(a[1]+b[1])/2];}else{const y=Y(d.y)+n*14;a=[X(d.x)+1.5,y];b=[X(d.x+d.len)-1.5,y];q=[(a[0]+b[0])/2,y+n*14];}
+  const t=v?[4,0]:[0,4];o+=`<g opacity="${eD.toFixed(2)}" stroke="${c}" stroke-width="1.8"><line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/>${[a,b].map(z=>`<line x1="${f1(z[0]-t[0])}" y1="${f1(z[1]-t[1])}" x2="${f1(z[0]+t[0])}" y2="${f1(z[1]+t[1])}"/>`).join('')}</g>`;
+  const fs=W<480?14:16;
+  if(v&&s.length*fs*.6>mx-24)o+=`<g transform="rotate(-90 ${f1(q[0]+n*6)} ${f1(q[1])})">${tx(q[0]+n*6,q[1],s,c,fs,{op:eD})}</g>`;
+  else o+=tx(q[0],q[1],s,c,fs,{op:eD,a:v?(n<0?'end':'start'):'middle'});});
+ view=cur.h?{x0:X(0),w:cur.h.W*sx,f:cur.h.f}:null;
+ if(cur.h&&eD>=1){const x=X(cur.h.x),y=Y(y1Of(cur));o+=`<g class="asa"><circle cx="${f1(x)}" cy="${f1(y)}" r="22" fill="transparent"/><circle cx="${f1(x)}" cy="${f1(y)}" r="10" fill="#378ADD" stroke="#fff" stroke-width="3"/><path d="M${f1(x-3)} ${f1(y-3)}l-3 3 3 3M${f1(x+3)} ${f1(y-3)}l3 3 -3 3" stroke="#fff" stroke-width="1.6" fill="none"/></g>`;}
+ POS.todo=[X(Eb[0]/2),Y(Eb[1]/2)];sv.innerHTML=o+capaAlg(st,e,W,Ht,A);}
+const y1Of=s=>Math.max(...s.P.map(p=>p.cy+p.h/2));
+
+/* ---------- cubos: volumen ---------- */
+// caja: c centro, d dimensiones, ax eje de giro, g ángulo (grados)
+function sVol(a,b,A,B,E){const h=a-b,g=.2*a,fa=F(A),fb=F(B),ab=`${fa} − ${fb}`,A3=mul(A,A,A),B3=mul(B,B,B),dif=suma([A3,neg(B3)]);
+ const k=(id,x,y,z,dx,dy,dz,c,l,o={})=>({id,c:[x+dx/2,y+dy/2,z+dz/2],d:[dx,dy,dz],col:c,l,ax:o.ax??0,g:0,m:o.m??1,op:o.op??1,sg:o.sg||'',nol:o.nol}),CG=cubos(A,B).G,L=CG.map(suma);
+ const sl=(m,G,nol)=>[k('S',0,0,0,a,a,h,K.azul,L[0],{m,nol}),k('T',b+G,0,h+G,h,a,b,K.cor,L[1],{m,nol,ax:1}),k('U',-G,b+G,h+G,b,h,b,K.teal,L[2],{m,nol})];
+ const cu=(z,op=1,sg='',nol)=>k('Q',0,0,h+z,b,b,b,K.vio,F(B3),{op,sg,nol});
+ const ed=(p,q,l)=>({p,q,l}),big=[ed([0,0,0],[a,0,0],fa),ed([0,0,0],[0,a,0],fa),ed([a,0,0],[a,0,a],fa)],G=g,ct=[ed([0,0,0],[a,0,0],fa),ed([0,0,0],[0,a,0],fa),ed([a,0,0],[a,0,h],ab),ed([b+G,0,h+G],[a+G,0,h+G],ab),ed([a+G,0,h+G],[a+G,0,a+G],fb)];
+ const fin={P:sl(1,g).map((z,i)=>({...z,s:bin(F(cubos(A,B).M[i]),ab)})),D:ct};
+ return[
+ {P:[...sl(0,0,1),cu(0,1,'',1)],D:[...big,ed([0,0,a],[b,0,a],fb)],t:`Un cubo de arista <b>${fa}</b>, con un cubo pequeño de arista <b>${fb}</b> marcado en una esquina.`,e:E},
+ {P:[...sl(0,0,1),cu(a*.45,1,'−')],W:{at:[a/2,0,h/2],l:F(A3)},D:big,t:`Quitamos el cubo pequeño. Al volumen ${Rz(F(A3))} le restamos ${Rz(F(B3))}.`,e:dif},
+ {P:[...sl(1,g,1),cu(a*.45,0)],D:ct,t:`Dividimos lo que queda en tres bloques. Los tres tienen una arista que mide <b>${ab}</b>. Todavía no calculamos sus volúmenes.`,e:dif},
+ {...fin,t:`Calculamos el volumen de cada bloque: área de la base por la arista <b>${ab}</b>.`,e:dif},
+ ...cierre(fin,E,secCub(CG,['S','T','U']),'Sumamos los volúmenes de los tres bloques, porque juntos forman lo que quedó del cubo.')];}
+const FC=[[0,-1,[0,2,6,4]],[0,1,[1,5,7,3]],[1,-1,[0,4,5,1]],[1,1,[2,3,7,6]],[2,-1,[0,1,3,2]],[2,1,[4,6,7,5]]];
+function verts(b){const t=b.g*Math.PI/180,c=Math.cos(t),s=Math.sin(t),R=v=>{const[x,y,z]=v;return b.ax===0?[x,y*c-z*s,y*s+z*c]:[x*c+z*s,y,-x*s+z*c];};
+ const V=[];for(let i=0;i<8;i++)V.push(R([(i&1?.5:-.5)*b.d[0],(i&2?.5:-.5)*b.d[1],(i&4?.5:-.5)*b.d[2]]).map((q,j)=>q+b.c[j]));
+ return{V,N:FC.map(([ax,sg])=>R([0,1,2].map(j=>j===ax?sg:0)))};}
+function draw3(st,e){const sv=$('sv'),W=sv.clientWidth||600;let H=sv.clientHeight||420;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const ca=Math.cos(S.az),sa=Math.sin(S.az),ce=Math.cos(S.el),se=Math.sin(S.el);
+ const pr=([x,y,z])=>{const u=x*ca-y*sa,v=x*sa+y*ca;return[u,-(z*ce+v*se),v*ce-z*se];};
+ const bb=s=>{let q=[1e9,1e9,-1e9,-1e9];s.P.filter(b=>b.op).forEach(b=>verts(b).V.forEach(v=>{const p=pr(v);q=[Math.min(q[0],p[0]),Math.min(q[1],p[1]),Math.max(q[2],p[0]),Math.max(q[3],p[1])];}));return q;};
+ const Ht=H,A=planAlg(st.find(s=>s.alg&&s.alg.n===2).alg,W),va=visAlg(st,e),B=st.map(bb),esc=h=>Math.min(...B.map(q=>Math.min((W-(W<480?80:190))/(q[2]-q[0]),h/(q[3]-q[1])))),k=mix(esc(H-90),esc(H-A.h-52),va);H-=(A.h-6)*va;POS={todo:[W/2,H/2]};
+ const io=Math.min(S.old,st.length-1),mid=i=>mix((B[io][i]+B[io][i+2])/2,(B[S.step][i]+B[S.step][i+2])/2,e),mxx=mid(0),myy=mid(1);
+ const sc=v=>{const p=pr(v);return[W/2+(p[0]-mxx)*k,H/2-6+(p[1]-myy)*k,p[2]];};
+ const cur=st[S.step],old=st[io];
+ const bx=[...new Set([...old.P,...cur.P].map(p=>p.id))].map(id=>{const c=cur.P.find(p=>p.id===id),a=old.P.find(p=>p.id===id)||{...c,op:0},b=c||{...a,op:0};
+  const q={...(c||a),c:a.c.map((x,i)=>mix(x,b.c[i],e)),g:mix(a.g,b.g,e),m:mix(a.m,b.m,e),op:mix(a.op,b.op,e),ax:(b.g?b:a).ax};
+  const vv=verts(q);q.V=vv.V;q.N=vv.N;q.lo=[0,1,2].map(i=>Math.min(...q.V.map(v=>v[i])));q.hi=[0,1,2].map(i=>Math.max(...q.V.map(v=>v[i])));q.dep=pr(q.c)[2];return q;}).filter(q=>q.op>.01);
+ // orden del pintor: A va detrás de B si un plano los separa y A queda al otro lado
+ const dir=[sa*ce,ca*ce,-se],far=(A,B)=>{for(let i=0;i<3;i++){if(A.lo[i]>=B.hi[i]-1e-6&&Math.abs(dir[i])>1e-6)return dir[i]>0;if(B.lo[i]>=A.hi[i]-1e-6&&Math.abs(dir[i])>1e-6)return dir[i]<0;}return A.dep>B.dep;};
+ const rest=[...bx],ord=[];while(rest.length){let i=rest.findIndex(A=>rest.every(B=>B===A||far(A,B)));if(i<0)i=rest.reduce((m,q,j)=>q.dep>rest[m].dep?j:m,0);ord.push(rest.splice(i,1)[0]);}
+ let o='',txs='';const shade=[.62,.62,.78,.78,.92,.92];
+ const tint=(c,f)=>{const h=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return`rgb(${h.map(x=>Math.round(mix(255,x,1.22-f*.88))).join(',')})`;};
+ for(const b of ord){const key='cb'+b.l,t=S.hide&&!S.all&&!b.nol;let best=null;o+=`<g opacity="${b.op.toFixed(2)}" ${t?`class="toca" data-k="${key}"`:''}>`;
+  FC.forEach(([ax,sg,ix],i)=>{const n=b.N[i],vis=-(n[0]*dir[0]+n[1]*dir[1]+n[2]*dir[2]);if(vis<=1e-4)return;const q=ix.map(j=>sc(b.V[j])),col=b.m>.5||b.id==='Q'?b.col:K.azul;
+   const f=Math.abs(n[2])>.7?.92:Math.abs(n[1])>.7?.72:.56,area=Math.abs(q.reduce((s,z,j)=>{const w=q[(j+1)%4];return s+z[0]*w[1]-w[0]*z[1];},0));
+   const fc=tint(col,f);o+=`<polygon points="${q.map(z=>f1(z[0])+','+f1(z[1])).join(' ')}" fill="${fc}" stroke="${b.m>.5||b.id==='Q'?col:fc}" stroke-width="${b.m>.5||b.id==='Q'?1.8:1}" stroke-linejoin="round"/>`;
+   if(!best||area>best.a)best={a:area,p:[0,1].map(j=>q.reduce((s,z)=>s+z[j],0)/4)};});
+  o+='</g>';if(best)POS[b.id]=best.p;
+  if(!b.nol&&best&&cur.P.some(p=>p.id===b.id)){const L=hid(key)?['?']:[b.sg+b.l,...(b.s?[b.s]:[])],fs=W<480?13:16;L.forEach((s,i)=>txs+=tx(best.p[0],best.p[1]+(i-(L.length-1)/2)*fs*1.2,s,i?'#4a5665':'#16202b',i?fs*.82:fs,{op:b.op*(b.id==='Q'?1:b.m)}));}}
+ if(cur.W){const p=sc(cur.W.at),L=hid('cb'+cur.W.l)?['?']:[cur.W.l];L.forEach((s,i)=>txs+=tx(p[0],p[1],s,'#163a5f',20,{op:e}));}
+ const cen=[W/2,H/2];
+ cur.D.forEach(d=>{const a=sc(d.p),b=sc(d.q),mX=(a[0]+b[0])/2,mY=(a[1]+b[1])/2;let nx=-(b[1]-a[1]),ny=b[0]-a[0],l=Math.hypot(nx,ny);if(l<14)return;nx/=l;ny/=l;if(Math.abs(ny)>.35?ny<0:nx*(mX-cen[0])<0){nx=-nx;ny=-ny;}
+  const s=d.l;txs+=tx(clamp(mX+nx*(12+s.length*3.2*Math.abs(nx)),s.length*4+4,W-s.length*4-4),mY+ny*15,s,'#163a5f',W<480?13:15,{op:old.alg&&cur.alg?1:e});});
+ sv.innerHTML=o+txs+capaAlg(st,e,W,Ht,A);}
+
+/* ---------- panel ---------- */
+const con=t=>S.tab==='cu'?(t.sg>0?'El cuadrado de una suma es el área de un <b>cuadrado</b> cuyo lado es esa suma. Al dividirlo aparecen dos cuadrados y <b>dos rectángulos iguales</b>.':'El cuadrado de una resta es una sección de un cuadrado más grande. Su área es la del cuadrado completo <b>menos las otras tres secciones</b>.')
+ :S.tab==='sd'?'La suma por la diferencia de los mismos términos es el área de un rectángulo. Al sumar las áreas de sus dos secciones, <b>dos términos se anulan</b>.'
+ :S.tab==='tc'?(t.s1!==t.s2?'Los dos binomios comparten el primer término. Como uno suma y el otro resta, la figura se divide en <b>dos secciones</b> de igual altura.':t.s1>0?'Los dos binomios comparten el primer término. El producto es el área de un rectángulo formado por <b>un cuadrado y tres rectángulos</b>.':'Los dos binomios comparten el primer término y ambos restan. El producto es una sección de un cuadrado más grande: el cuadrado completo <b>menos las otras tres secciones</b>.')
+ :S.vista==='vol'?'Si a un cubo le quitamos otro más pequeño, lo que queda se divide en tres bloques con una <b>arista igual</b>. Esa arista es el binomio, y las tres bases forman el trinomio.':'El binomio es la altura del rectángulo y el trinomio es su base. Aquí la base es una <b>longitud</b>: el ancho y el alto usan escalas distintas.';
+function info(){const t=S.t[S.tab],E=prod(S.tab,t);
+ if(S.tab==='tc'){const X=mono(t.c,t.v),x=F(X),a=t.s1*t.n1,b=t.s2*t.n2,XX=mul(X,X),A=mono(a),B=mono(b),AX=mul(X,A),BX=mul(X,B),AB=mono(a*b),R=suma(red([XX,AX,BX,AB])),pa=z=>z<0?`(−${-z})`:z,sm=z=>z<0?`−${-z}`:`${z}`;
+  const eq=a===b?`Como los dos binomios son iguales, este producto también es un <b>cuadrado de binomio</b>.`:a===-b?'Como los números son opuestos, este producto también es una <b>suma por diferencia</b>.':'';
+  return{f:[`Cuadrado del término común: ${cuad(X)}${t.c>1?` = ${F(XX)}`:''}`,`Suma de los números por el término común: (${sm(a)} + ${pa(b)}) · ${x} = ${a+b?suma([mul(X,mono(a+b))]):'0'}`,`Producto de los números: ${pa(a)} · ${pa(b)} = ${sm(a*b)}`,`<b>${E} = ${R}</b>`,...(eq?[eq]:[])],
+  w:t.c>1?`<b>Error frecuente:</b> olvidar el coeficiente. El término común es ${x} completo: su cuadrado es ${F(XX)}, no ${t.c}${t.v}², y también multiplica a la suma de los números.`:`<b>Error frecuente:</b> confundir la suma con el producto. El coeficiente de ${t.v} es la <b>suma</b> de los números (${sm(a+b)}) y el último término es su <b>producto</b> (${sm(a*b)}), cada uno con su signo.`};}
+ const A=mono(t.c1,t.v1),B=mono(t.c2,t.v2),a=F(A),b=F(B),AA=mul(A,A),BB=mul(B,B),AB=mul(A,B),D2=mul(mono(2),AB),eqs=(l,r)=>l===r?l:`${l} = ${r}`;
+ if(S.tab==='cu'){const s=t.sg,g=sgn(s),R=suma([AA,s>0?D2:neg(D2),BB]);
+  return{f:[`Cuadrado del primer término: ${eqs(cuad(A),F(AA))}`,`Doble del producto: 2 · ${a} · ${b} = ${F(D2)}`,`Cuadrado del segundo término: ${eqs(cuad(B),F(BB))}`,`<b>${E} = ${R}</b>`],
+  w:`<b>Error frecuente:</b> escribir ${E} = ${suma([AA,s>0?BB:neg(BB)])}. ${s>0?`Faltan los dos rectángulos: ${F(D2)}.`:`Falta el doble del producto, −${F(D2)}, y el último término es positivo: +${F(BB)}.`}`+(t.c1>1?` Además, ${cuad(A)} es ${F(AA)}, no ${t.c1}${t.v1}².`:'')};}
+ if(S.tab==='sd')return{f:[`Cuadrado del primer término: ${eqs(cuad(A),F(AA))}`,`Cuadrado del segundo término: ${eqs(cuad(B),F(BB))}`,`Los productos cruzados se cancelan: −${F(AB)} + ${F(AB)} = 0`,`<b>${E} = ${suma([AA,neg(BB)])}</b>`],
+  w:`<b>Error frecuente:</b> confundirlo con el cuadrado de una resta. (${a} − ${b})² es ${suma([AA,neg(D2),BB])}, que tiene tres términos; aquí quedan solo dos.`};
+ const A3=mul(A,A,A),B3=mul(B,B,B);return{f:[`Trinomio: ${eqs(cuad(A),F(AA))}; ${a} · ${b} = ${F(AB)}; ${eqs(cuad(B),F(BB))}`,`Al multiplicar por ${a}: ${suma([A3,mul(AA,B),mul(A,BB)])}`,`Al multiplicar por −${b}: ${suma([neg(mul(AA,B)),neg(mul(A,BB)),neg(B3)])}`,`Los términos del medio se cancelan.`,`<b>${E} = ${suma([A3,neg(B3)])}</b>`],
+  w:`<b>Error frecuente:</b> escribir ${F(D2)} en el centro del trinomio, como en un cuadrado de binomio. Aquí el término central es ${F(AB)}, sin duplicar.`+(t.c1>1?` Además, ${cubo(A)} es ${F(A3)}, no ${t.c1}${t.v1}³.`:'')};}
+
+function draw(){const st=scene(),e=reduce?1:ease(clamp((performance.now()-S.t0)/1100,0,1));is3()?draw3(st,e):draw2(st,e);const al=st[S.step].alg;return e<1||(al&&tAlg()<durAlg(al,!!st[Math.min(S.old,st.length-1)].alg)+100);}
+let raf=0;const loop=()=>{raf=draw()?requestAnimationFrame(loop):0;};
+const go=()=>{if(!raf)loop();};
+const on=(b,v)=>{b.classList.toggle('on',v);b.setAttribute('aria-pressed',v);};
+function upd(){const st=scene(),t=S.t[S.tab],cur=st[S.step],h=S.hide&&!S.all,I=info(),fin=S.step===st.length-1,E=prod(S.tab,t);
+ $('tit').textContent=TIT[S.tab];$('prod').textContent=E;
+ document.querySelectorAll('#tabs a').forEach(a=>{const y=a.dataset.r===S.tab;a.classList.toggle('on',y);y?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});
+ $('concept').innerHTML=con(t);$('vistaB').hidden=S.tab!=='cb';
+ document.querySelectorAll('#vars button').forEach(b=>on(b,b.dataset.v===S.vista));
+ document.querySelectorAll('#pre button').forEach(b=>on(b,b.textContent===E||b.dataset.e===E));
+ document.querySelectorAll('#arma [data-o]').forEach(o=>o.textContent=t[o.dataset.o]);
+ document.querySelectorAll('#arma select').forEach(o=>o.value=t[o.dataset.k]);
+ $('prev').disabled=S.step===0;$('next').disabled=fin;$('all').disabled=fin;$('rev').hidden=!h;$('rep').hidden=!cur.alg||h||reduce;
+ $('hint').textContent=is3()?cur.alg?'':'Arrastra para girar la figura':h&&S.step>1&&!cur.alg?'Toca una parte para comprobar su resultado':cur.h&&!cur.alg?'Arrastra el punto azul: cambia la forma, no la expresión':'';
+ const tt=h?cur.t.replace(/<b class="r">.*?<\/b>/g,'<b>?</b>'):cur.t,vis=cur.e===E;
+ $('step').innerHTML=`<span style="color:var(--mut)">Paso ${S.step+1} de ${st.length} · </span>`+tt+`<span class="expr${cur.alg&&!h?' sr':''}">${h&&!vis?'¿Qué expresión representa esta figura?':cur.e}</span>`;
+ $('fm').innerHTML=h?'<div>Escribe tu desarrollo y presiona <b>Revelar todo</b> para compararlo.</div>':I.f.map(x=>`<div>${x}</div>`).join('');
+ $('warn').innerHTML=I.w;$('warn').hidden=h;$('sv').classList.toggle('d3',is3());go();}
+const stp=(k,l)=>`<span class="stp"><button data-k="${k}" data-d="-1" aria-label="Disminuir ${l}">−</button><output data-o="${k}"></output><button data-k="${k}" data-d="1" aria-label="Aumentar ${l}">+</button></span>`;
+const sel=(k,l,num)=>`<select data-k="${k}" id="l_${k}" aria-label="${l}">${LET.map(x=>`<option>${x}</option>`).join('')}${num?'<option value="">sin letra</option>':''}</select>`;
+const sig=(k,l)=>`<select data-k="${k}" id="l_${k}" aria-label="${l}"><option value="1">+</option><option value="-1">−</option></select>`;
+const ter=(n,h)=>`<div class="ter"><span class="n">${n}</span>${h}</div>`;
+function build(){$('pre').innerHTML=PRE[S.tab].map((t,i)=>{const e=prod(S.tab,t);return`<button data-i="${i}" data-e="${e}">${S.tab==='cb'?e.slice(0,e.indexOf(')')+1)+'(…)':e}</button>`;}).join('');
+ $('arma').innerHTML=S.tab==='tc'?ter('Término común',stp('c','coeficiente')+sel('v','Letra del término común'))+ter('Primer número',sig('s1','Signo del primer número')+stp('n1','primer número'))+ter('Segundo número',sig('s2','Signo del segundo número')+stp('n2','segundo número'))
+  :ter('Primer término',stp('c1','coeficiente del primer término')+sel('v1','Letra del primer término'))+(S.tab==='cu'?ter('Signo',sig('sg','Signo del binomio')):'')+ter('Segundo término',stp('c2','coeficiente del segundo término')+sel('v2','Letra del segundo término',1));}
+$('vars').innerHTML='<button data-v="vol">Con volúmenes</button><button data-v="pla">Con áreas</button>';
+const oculta=()=>{S.seen={};S.all=false;};
+// cambia la expresión; k es lo que se acaba de tocar
+function setT(o,k){const t=Object.assign(S.t[S.tab],o);for(const c of['c','c1'])if(c in t)t[c]=clamp(t[c],1,9);for(const c of['c2','n1','n2'])if(c in t)t[c]=clamp(t[c],1,12);
+ if('v1'in t&&t.v1===t.v2){const w=k==='v2'?'v1':'v2';t[w]=LET.find(x=>x!==t.v1&&(x==='y'||x==='b'||x==='n')&&LET.indexOf(x)>LET.indexOf(t.v1))||LET.find(x=>x!==t.v1);}
+ S.step=Math.min(S.step,scene().length-1);S.old=S.step;S.t0=-1e9;oculta();upd();}
+function setStep(n){const N=scene().length;n=clamp(n,0,N-1);if(n===S.step)return;S.fwd=n>S.step;S.old=S.step;S.step=n;S.t0=performance.now();upd();}
+
+/* ---------- eventos ---------- */
+$('prev').onclick=()=>setStep(S.step-1);$('next').onclick=()=>setStep(S.step+1);$('all').onclick=()=>setStep(9);
+$('pre').onclick=e=>{const b=e.target.closest('button');if(b){S.step=0;setT({...PRE[S.tab][+b.dataset.i]});}};
+$('arma').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;setT({[k]:S.t[S.tab][k]+ +b.dataset.d},k);});
+$('arma').addEventListener('change',e=>{const k=e.target.dataset.k;if(k)setT({[k]:k[0]==='s'?+e.target.value:e.target.value},k);});
+$('vars').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.vista=b.dataset.v;S.step=S.old=0;S.t0=-1e9;oculta();upd();};
+$('hide').onchange=e=>{S.hide=e.target.checked;oculta();upd();};
+$('rev').onclick=()=>{S.all=true;if(scene()[S.step].alg)repite();else upd();};
+function repite(){S.old=scene()[S.step-1].alg?S.step-1:S.step;S.fwd=true;S.t0=performance.now();upd();}
+$('rep').onclick=repite;
+document.fonts?.ready.then(()=>go());
+$('nuevo').onclick=()=>{const n=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),u=a=>a[n(0,a.length-1)],sg=()=>u([1,-1]);S.step=0;
+ if(S.tab==='tc'){const n1=n(1,9);let n2=n(1,9);if(n2===n1)n2=n1%9+1;return setT({c:u([1,1,2,3,4,5]),v:u(['x','y','a','m']),s1:sg(),n1,s2:sg(),n2});}
+ const[v1,v2]=u([['x',''],['x','y'],['a','b'],['m','n'],['y',''],['a','']]);setT({c1:n(1,S.tab==='cb'?4:6),v1,c2:n(v2?1:2,S.tab==='cb'?4:9),v2,...(S.tab==='cu'?{sg:sg()}:{})});};
+let drag=null;const sv=$('sv');
+sv.addEventListener('pointerdown',e=>{if(e.target.closest('.asa')){drag={asa:1};e.preventDefault();}else if(is3())drag={x:e.clientX,y:e.clientY,mv:0};else return;try{sv.setPointerCapture(e.pointerId);}catch(_){}
+ drag.k=e.target.closest('.toca')?.dataset.k;});
+sv.addEventListener('pointermove',e=>{if(!drag)return;if(drag.asa){if(!view)return;const u=clamp((e.clientX-sv.getBoundingClientRect().left-view.x0)/view.w,.1,.95),q=view.f==='s'?(1-u)/u:1-u,t=S.t.tc;
+  let k=q;if(S.tab==='tc'){const n=t.s1===t.s2?t.n1:t.s1>0?t.n1:t.n2;k=q*Math.max(t.n1,t.n2)/n;}S.k=clamp(k,.2,.8);go();return;}
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.mv+=Math.abs(dx)+Math.abs(dy);S.az-=dx*.009;S.el=clamp(S.el+dy*.007,.08,1.4);go();});
+const see=k=>{if(k&&S.hide){S.seen[k]=1;go();}};
+sv.addEventListener('pointerup',()=>{if(drag&&!drag.asa&&drag.mv<6)see(drag.k);drag=null;});sv.addEventListener('pointercancel',()=>drag=null);
+sv.addEventListener('click',e=>{if(!is3())see(e.target.closest('.toca')?.dataset.k);});
+function route(){const t=ROUTE[location.hash.slice(1)]||'cu';S.tab=t;S.step=S.old=0;S.t0=-1e9;oculta();build();upd();}
+addEventListener('hashchange',route);
+const ro=new ResizeObserver(()=>go());ro.observe(sv);
+route();
+}
+</script>
+</body>
+</html>
