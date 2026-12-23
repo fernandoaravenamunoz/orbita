@@ -44,7 +44,19 @@ const SITIO = {
           nombre: "Unidad 0 · Diagnóstico y repaso",
           materiales: [
             { tipo: "guia", titulo: "Diagnóstico: reactivación de contenidos de 6° básico", url: "materiales/7basico/u0-diagnostico-reactivacion.pdf", fecha: "2026-11-08", descripcion: "Preguntas de alternativas para reactivar lo aprendido en 6° básico." },
-            { tipo: "guia", titulo: "Repaso: multiplicación, división y prioridad de las operaciones", url: "materiales/7basico/u0-repaso-multiplicacion-division.pdf", fecha: "2026-11-08", descripcion: "Operatoria con números naturales. Actividad formativa (OA de 5° y 6° básico)." }
+            { tipo: "guia", titulo: "Repaso: multiplicación, división y prioridad de las operaciones", url: "materiales/7basico/u0-repaso-multiplicacion-division.pdf", fecha: "2026-11-08", descripcion: "Operatoria con números naturales. Actividad formativa (OA de 5° y 6° básico)." },
+            { tipo: "guia", titulo: "Refuerzo: fracciones y números mixtos", url: "materiales/7basico/u0-fracciones-y-numeros-mixtos.pdf", fecha: "2026-12-23", descripcion: "Suma y resta de fracciones y números mixtos, con problemas. OA 5 · OA 6 · OA 8 de 6° básico." },
+            { tipo: "guia", titulo: "Refuerzo: operatoria con decimales", url: "materiales/7basico/u0-operatoria-con-decimales.pdf", fecha: "2026-12-23", descripcion: "Operaciones con decimales, estimación de resultados y problemas. OA 7 · OA 8 de 6° básico." },
+            { tipo: "guia", titulo: "Refuerzo: razones y porcentaje", url: "materiales/7basico/u0-razones-y-porcentaje.pdf", fecha: "2026-12-23", descripcion: "Interpretación y cálculo de razones y porcentajes en situaciones cotidianas. OA 3 · OA 4 de 6° básico." },
+            { tipo: "guia", titulo: "Refuerzo: patrones y ecuaciones", url: "materiales/7basico/u0-patrones-y-ecuaciones.pdf", fecha: "2026-12-23", descripcion: "Reglas con letras y ecuaciones para encontrar valores desconocidos. OA 9 · OA 10 · OA 11 de 6° básico." },
+            { tipo: "guia", titulo: "Refuerzo: ángulos en rectas, triángulos y cuadriláteros", url: "materiales/7basico/u0-angulos.pdf", fecha: "2026-12-23", descripcion: "Cálculo de ángulos desconocidos, explicando la relación que se usa. OA 16 · OA 17 · OA 21 de 6° básico." },
+            { tipo: "guia", titulo: "Refuerzo: lectura de gráficos", url: "materiales/7basico/u0-lectura-de-graficos.pdf", fecha: "2026-12-23", descripcion: "Lectura de gráficos, comparación de grupos y conclusiones. OA 22 · OA 24 de 6° básico." },
+            { tipo: "solucionario", titulo: "Pauta: fracciones y números mixtos", url: "materiales/7basico/u0-fracciones-y-numeros-mixtos-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: operatoria con decimales", url: "materiales/7basico/u0-operatoria-con-decimales-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: razones y porcentaje", url: "materiales/7basico/u0-razones-y-porcentaje-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: patrones y ecuaciones", url: "materiales/7basico/u0-patrones-y-ecuaciones-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: ángulos en rectas, triángulos y cuadriláteros", url: "materiales/7basico/u0-angulos-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: lectura de gráficos", url: "materiales/7basico/u0-lectura-de-graficos-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." }
           ]
         },
         { nombre: "Unidad 1 · Números", materiales: [] },
@@ -67,7 +79,28 @@ const SITIO = {
         { tipo: "simulacion", titulo: "Suma de los ángulos de un triángulo (GeoGebra)", unidad: "Unidad 3 · Geometría", url: "https://www.geogebra.org/m/g99frcsn", fecha: "2026-11-08", descripcion: "Mueve los vértices y comprueba que los ángulos interiores siempre suman 180°." }
       ]
     },
-    { id: "8basico", seccion: "Educación Básica", nombre: "8° Básico", asignatura: "Matemática", unidades: [] },
+    {
+      id: "8basico", seccion: "Educación Básica", nombre: "8° Básico", asignatura: "Matemática",
+      unidades: [
+        {
+          nombre: "Unidad 0 · Repaso",
+          materiales: [
+            { tipo: "guia", titulo: "Refuerzo: adición y sustracción de números enteros", url: "materiales/8basico/u0-adicion-y-sustraccion-de-enteros.pdf", fecha: "2026-12-23", descripcion: "Suma y resta de números enteros, con problemas. OA 1 de 7° básico." },
+            { tipo: "guia", titulo: "Refuerzo: multiplicación y división de fracciones y decimales", url: "materiales/8basico/u0-fracciones-y-decimales.pdf", fecha: "2026-12-23", descripcion: "Multiplicación y división, eligiendo la operación adecuada en cada problema. OA 2 · OA 3 de 7° básico." },
+            { tipo: "guia", titulo: "Refuerzo: porcentaje", url: "materiales/8basico/u0-porcentaje.pdf", fecha: "2026-12-23", descripcion: "Cálculo e interpretación de porcentajes en situaciones cotidianas. OA 4 de 7° básico." },
+            { tipo: "guia", titulo: "Refuerzo: lenguaje algebraico y ecuaciones", url: "materiales/8basico/u0-ecuaciones.pdf", fecha: "2026-12-23", descripcion: "Planteo y resolución de ecuaciones a partir de una situación. OA 6 · OA 9 de 7° básico." },
+            { tipo: "guia", titulo: "Refuerzo: áreas de triángulos, paralelogramos y trapecios", url: "materiales/8basico/u0-areas.pdf", fecha: "2026-12-23", descripcion: "Cálculo de áreas reconociendo la base y su altura. OA 13 de 7° básico." },
+            { tipo: "guia", titulo: "Refuerzo: tablas de frecuencias y gráficos", url: "materiales/8basico/u0-tablas-y-graficos.pdf", fecha: "2026-12-23", descripcion: "Lectura, organización y representación de los datos de una muestra. OA 16 de 7° básico." },
+            { tipo: "solucionario", titulo: "Pauta: adición y sustracción de números enteros", url: "materiales/8basico/u0-adicion-y-sustraccion-de-enteros-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: multiplicación y división de fracciones y decimales", url: "materiales/8basico/u0-fracciones-y-decimales-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: porcentaje", url: "materiales/8basico/u0-porcentaje-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: lenguaje algebraico y ecuaciones", url: "materiales/8basico/u0-ecuaciones-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: áreas de triángulos, paralelogramos y trapecios", url: "materiales/8basico/u0-areas-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: tablas de frecuencias y gráficos", url: "materiales/8basico/u0-tablas-y-graficos-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." }
+          ]
+        }
+      ]
+    },
 
     // ===== EDUCACIÓN MEDIA =====
     {
@@ -79,7 +112,19 @@ const SITIO = {
             { tipo: "guia", titulo: "Repaso: números enteros y ecuaciones", url: "materiales/1medio/u0-numeros-enteros.pdf", fecha: "2026-12-22", descripcion: "Operatoria con enteros, orden de las operaciones y ecuaciones lineales." },
             { tipo: "guia", titulo: "Repaso: fracciones y decimales", url: "materiales/1medio/u0-fracciones-decimales.pdf", fecha: "2026-12-22", descripcion: "Transformación, orden, números mixtos y operatoria combinada con fracciones y decimales." },
             { tipo: "guia", titulo: "Repaso: potencias", url: "materiales/1medio/u0-potencias.pdf", fecha: "2026-12-22", descripcion: "Multiplicación y división de potencias, potencias de base 10 y notación científica." },
-            { tipo: "guia", titulo: "Repaso: álgebra", url: "materiales/1medio/u0-algebra.pdf", fecha: "2026-12-22", descripcion: "Lenguaje algebraico, valorización de expresiones, términos semejantes y multiplicación de monomios." }
+            { tipo: "guia", titulo: "Repaso: álgebra", url: "materiales/1medio/u0-algebra.pdf", fecha: "2026-12-22", descripcion: "Lenguaje algebraico, valorización de expresiones, términos semejantes y multiplicación de monomios." },
+            { tipo: "guia", titulo: "Refuerzo: multiplicación y división de números enteros", url: "materiales/1medio/u0-multiplicacion-y-division-de-enteros.pdf", fecha: "2026-12-23", descripcion: "Regla de los signos, prioridad de las operaciones y problemas. OA 1 de 8° básico." },
+            { tipo: "guia", titulo: "Refuerzo: multiplicación y división de números racionales", url: "materiales/1medio/u0-multiplicacion-y-division-de-racionales.pdf", fecha: "2026-12-23", descripcion: "Multiplicación y división de fracciones y decimales, positivos y negativos. OA 2 de 8° básico." },
+            { tipo: "guia", titulo: "Refuerzo: potencias y raíces cuadradas", url: "materiales/1medio/u0-potencias-y-raices-cuadradas.pdf", fecha: "2026-12-23", descripcion: "Propiedades de las potencias y estimación de raíces cuadradas. OA 3 · OA 4 de 8° básico." },
+            { tipo: "guia", titulo: "Refuerzo: función lineal y función afín", url: "materiales/1medio/u0-funcion-lineal-y-afin.pdf", fecha: "2026-12-23", descripcion: "Diferencias entre ambas funciones y paso de una representación a otra. OA 7 · OA 10 de 8° básico." },
+            { tipo: "guia", titulo: "Refuerzo: teorema de Pitágoras", url: "materiales/1medio/u0-teorema-de-pitagoras.pdf", fecha: "2026-12-23", descripcion: "Cuándo se puede usar el teorema y cómo aplicarlo. OA 12 de 8° básico." },
+            { tipo: "guia", titulo: "Refuerzo: cuartiles, percentiles y diagrama de cajón", url: "materiales/1medio/u0-cuartiles-y-diagrama-de-cajon.pdf", fecha: "2026-12-23", descripcion: "Posición de un dato y comparación de grupos con diagramas de cajón. OA 15 de 8° básico." },
+            { tipo: "solucionario", titulo: "Pauta: multiplicación y división de números enteros", url: "materiales/1medio/u0-multiplicacion-y-division-de-enteros-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: multiplicación y división de números racionales", url: "materiales/1medio/u0-multiplicacion-y-division-de-racionales-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: potencias y raíces cuadradas", url: "materiales/1medio/u0-potencias-y-raices-cuadradas-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: función lineal y función afín", url: "materiales/1medio/u0-funcion-lineal-y-afin-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: teorema de Pitágoras", url: "materiales/1medio/u0-teorema-de-pitagoras-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: cuartiles, percentiles y diagrama de cajón", url: "materiales/1medio/u0-cuartiles-y-diagrama-de-cajon-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." }
           ]
         },
         {
@@ -129,6 +174,23 @@ const SITIO = {
       id: "2medio", seccion: "Educación Media", nombre: "II° Medio", asignatura: "Matemática",
       unidades: [
         {
+          nombre: "Unidad 0 · Repaso",
+          materiales: [
+            { tipo: "guia", titulo: "Refuerzo: operatoria con números racionales", url: "materiales/2medio/u0-operatoria-con-racionales.pdf", fecha: "2026-12-23", descripcion: "Operatoria combinada, eligiendo la forma más conveniente. OA 1 de I° medio." },
+            { tipo: "guia", titulo: "Refuerzo: potencias de exponente entero", url: "materiales/2medio/u0-potencias-de-exponente-entero.pdf", fecha: "2026-12-23", descripcion: "Propiedades de las potencias y errores frecuentes. OA 2 de I° medio." },
+            { tipo: "guia", titulo: "Refuerzo: crecimiento y decrecimiento exponencial", url: "materiales/2medio/u0-crecimiento-y-decrecimiento.pdf", fecha: "2026-12-23", descripcion: "Potencias para describir cantidades que cambian siempre por el mismo factor. OA 2 de I° medio." },
+            { tipo: "guia", titulo: "Refuerzo: productos notables y factorización", url: "materiales/2medio/u0-productos-notables-y-factorizacion.pdf", fecha: "2026-12-23", descripcion: "Paso de producto a suma y de suma a producto. OA 3 de I° medio." },
+            { tipo: "guia", titulo: "Refuerzo: semejanza y escala", url: "materiales/2medio/u0-semejanza-y-escala.pdf", fecha: "2026-12-23", descripcion: "Cálculo de medidas desconocidas usando semejanza. OA 10 de I° medio." },
+            { tipo: "guia", titulo: "Refuerzo: reglas aditiva y multiplicativa de la probabilidad", url: "materiales/2medio/u0-reglas-de-probabilidad.pdf", fecha: "2026-12-23", descripcion: "Elección y aplicación de la regla que corresponde. OA 14 de I° medio." },
+            { tipo: "solucionario", titulo: "Pauta: operatoria con números racionales", url: "materiales/2medio/u0-operatoria-con-racionales-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: potencias de exponente entero", url: "materiales/2medio/u0-potencias-de-exponente-entero-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: crecimiento y decrecimiento exponencial", url: "materiales/2medio/u0-crecimiento-y-decrecimiento-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: productos notables y factorización", url: "materiales/2medio/u0-productos-notables-y-factorizacion-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: semejanza y escala", url: "materiales/2medio/u0-semejanza-y-escala-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." },
+            { tipo: "solucionario", titulo: "Pauta: reglas aditiva y multiplicativa de la probabilidad", url: "materiales/2medio/u0-reglas-de-probabilidad-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas de la guía de refuerzo." }
+          ]
+        },
+        {
           nombre: "Unidad 1 · Números",
           materiales: [
             { tipo: "guia", titulo: "Reactivación: conjuntos numéricos y operatoria con números racionales", url: "materiales/2medio/u1-reactivacion-numeros-racionales.pdf", fecha: "2026-11-08", descripcion: "Repaso de conjuntos numéricos y operatoria combinada con racionales. OA 1 de I° medio." },
@@ -160,7 +222,28 @@ const SITIO = {
         { tipo: "simulacion", titulo: "Graficando cuadráticas (PhET)", unidad: "Unidad 2 · Álgebra y funciones", url: "https://phet.colorado.edu/es/simulations/graphing-quadratics", fecha: "2026-11-08", descripcion: "Explora cómo cambian la parábola, su vértice, eje de simetría y raíces al modificar los coeficientes." }
       ]
     },
-    { id: "3medio", seccion: "Educación Media", nombre: "III° Medio", asignatura: "Matemática", unidades: [] },
+    {
+      id: "3medio", seccion: "Educación Media", nombre: "III° Medio", asignatura: "Matemática",
+      unidades: [
+        {
+          nombre: "Preparación PAES M1 · Mini ensayos",
+          materiales: [
+            { tipo: "guia", titulo: "Mini ensayo PAES M1 n.º 1", url: "materiales/3medio/paes-mini-ensayo-1.pdf", fecha: "2026-12-23", descripcion: "20 preguntas de alternativas para resolver en 54 minutos, sin calculadora. Contenidos de 7° básico a II° medio." },
+            { tipo: "guia", titulo: "Mini ensayo PAES M1 n.º 2", url: "materiales/3medio/paes-mini-ensayo-2.pdf", fecha: "2026-12-23", descripcion: "20 preguntas de alternativas para resolver en 54 minutos, sin calculadora. Contenidos de 7° básico a II° medio." },
+            { tipo: "guia", titulo: "Mini ensayo PAES M1 n.º 3", url: "materiales/3medio/paes-mini-ensayo-3.pdf", fecha: "2026-12-23", descripcion: "20 preguntas de alternativas para resolver en 54 minutos, sin calculadora. Contenidos de 7° básico a II° medio." },
+            { tipo: "guia", titulo: "Mini ensayo PAES M1 n.º 4", url: "materiales/3medio/paes-mini-ensayo-4.pdf", fecha: "2026-12-23", descripcion: "20 preguntas de alternativas para resolver en 54 minutos, sin calculadora. Contenidos de 7° básico a II° medio." },
+            { tipo: "guia", titulo: "Mini ensayo PAES M1 n.º 5", url: "materiales/3medio/paes-mini-ensayo-5.pdf", fecha: "2026-12-23", descripcion: "20 preguntas de alternativas para resolver en 54 minutos, sin calculadora. Contenidos de 7° básico a II° medio." },
+            { tipo: "guia", titulo: "Mini ensayo PAES M1 n.º 6", url: "materiales/3medio/paes-mini-ensayo-6.pdf", fecha: "2026-12-23", descripcion: "20 preguntas de alternativas para resolver en 54 minutos, sin calculadora. Contenidos de 7° básico a II° medio." },
+            { tipo: "solucionario", titulo: "Pauta: mini ensayo PAES M1 n.º 1", url: "materiales/3medio/paes-mini-ensayo-1-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas y ficha de apoyo." },
+            { tipo: "solucionario", titulo: "Pauta: mini ensayo PAES M1 n.º 2", url: "materiales/3medio/paes-mini-ensayo-2-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas y ficha de apoyo." },
+            { tipo: "solucionario", titulo: "Pauta: mini ensayo PAES M1 n.º 3", url: "materiales/3medio/paes-mini-ensayo-3-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas y ficha de apoyo." },
+            { tipo: "solucionario", titulo: "Pauta: mini ensayo PAES M1 n.º 4", url: "materiales/3medio/paes-mini-ensayo-4-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas y ficha de apoyo." },
+            { tipo: "solucionario", titulo: "Pauta: mini ensayo PAES M1 n.º 5", url: "materiales/3medio/paes-mini-ensayo-5-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas y ficha de apoyo." },
+            { tipo: "solucionario", titulo: "Pauta: mini ensayo PAES M1 n.º 6", url: "materiales/3medio/paes-mini-ensayo-6-pauta.pdf", fecha: "2026-12-23", descripcion: "Respuestas justificadas y ficha de apoyo." }
+          ]
+        }
+      ]
+    },
     { id: "4medio", seccion: "Educación Media", nombre: "IV° Medio", asignatura: "Matemática", unidades: [] },
 
     // ===== FÍSICA =====
