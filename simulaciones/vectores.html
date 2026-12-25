@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vectores y sus componentes · Órbita Matemática</title>
+<meta name="description" content="Mira las sombras de un vector, suma dos vectores, cruza un río con corriente y reparte el peso en una rampa. Incluye modo Contrarreloj.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16202b;--mut:#5b6675;--line:#dde4ec;--band:#163a5f;--card:#f2f6fb;--sel:#378ADD;--a:#1f6fbd;--c:#b8431b;--t:#14795a;--v:#5a51c4;--m:#8f5a10}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(22px,3vw,32px)}h2{font-size:17px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--mut)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+button.on{border-color:var(--sel);color:var(--a);background:#e8f1fb;font-weight:500}button.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.top{background:#EAF2FB;color:#163a5f;border-bottom:3px solid #378ADD;padding:12px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;flex-wrap:wrap}
+.volver{color:#163a5f;text-decoration:none;font-size:14px;font-weight:500;padding:9px 12px;border:1px solid rgba(22,58,95,.35);border-radius:999px;background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}.tabs a{color:#163a5f;text-decoration:none;padding:9px 12px;border-radius:999px;font-size:15px}
+.tabs a:hover{background:rgba(22,58,95,.08)}.tabs a.on{background:#163a5f;color:#fff}
+main{padding:clamp(14px,2.4vw,32px) max(4vw,14px);max-width:1320px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:12px}.hd p{color:var(--mut);flex:1 1 280px}
+.pred{background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.pred p{flex:1 1 260px;font-size:15px}
+.pred button{font-size:14px;min-height:40px;padding:4px 12px}.pred .ve{flex:1 1 100%;font-size:15px}
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:20px;align-items:start}
+.fig{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.calc{padding:9px 12px;background:#f7fafd;border-bottom:1px solid var(--line);font-size:16px;line-height:1.65;font-weight:500}.calc small{font-size:13px;color:var(--mut);font-weight:400;display:block;line-height:1.4}
+.fig svg{display:block;width:100%;height:auto;max-height:66vh;touch-action:pan-y}.fig [data-h]{cursor:grab;touch-action:none}
+.ante{font-size:13px;color:var(--mut);padding:4px 12px 7px;min-height:28px}
+.panel{display:flex;flex-direction:column;gap:12px}.box{background:var(--card);border-radius:14px;padding:12px 14px}
+.pa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:4px 0}.pa label{font-size:14px}.pa .nu{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mut)}
+.pa input[type=text]{width:74px;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;text-align:right;background:#fff;color:var(--ink);font-size:16px;font-weight:500}
+.pa input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--sel)}.pa .sg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.pa .sg button{font-size:14px;min-height:40px;padding:3px 11px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:0 1 auto;font-size:15px}
+.mi{list-style:none;margin:6px 0 0;padding:0;font-size:15px}.mi li.ok{color:var(--t)}.note{font-size:13px;color:var(--mut)}
+sup,sub{font-size:.7em;line-height:0}.rz{border-top:1.5px solid currentColor;padding:0 2px 0 1px;margin-left:-1px}.fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.12;margin:0 .12em;font-size:.88em}.fx>span:first-child{border-bottom:1.5px solid currentColor}.fx>span{padding:0 .2em}
+.k-a{color:var(--a)}.k-c{color:var(--c)}.k-t{color:var(--t)}.k-v{color:var(--v)}.k-m{color:var(--m)}.k-a,.k-c,.k-t,.k-v,.k-m{font-weight:600}
+.jg{max-width:820px;margin:0 auto}.jg .q{font-size:19px;font-weight:500;margin:14px 0;line-height:1.5}.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ops button{font-size:17px;min-height:54px;text-align:left}
+.ops .bien{border-color:var(--t);background:#e5f4ee;opacity:1}.ops .mal{border-color:var(--c);background:#fbece6}
+.ba{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.ba i{display:block;height:100%;background:var(--sel)}
+.fb{border-radius:14px;padding:12px 14px;margin:14px 0;background:var(--card)}.est{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mut)}
+.jg .val{display:flex;gap:8px;flex-wrap:wrap}.jg .val input{width:150px;min-height:48px;border:1px solid var(--mut);border-radius:10px;padding:4px 12px;font-size:18px}
+.big{font-size:44px;font-weight:600;color:var(--band);line-height:1.1}
+.proy .pred,.proy .mis,.proy .hd p,.proy .pie-sim{display:none}.proy .work{grid-template-columns:minmax(0,1fr)}.proy .calc{font-size:26px}.proy .fig svg{max-height:62vh}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr);gap:12px}.fig{position:sticky;top:0;z-index:3;box-shadow:0 6px 14px -10px rgba(22,58,95,.5)}.fig svg{max-height:42vh}.calc{font-size:15px;padding:7px 10px}.tabs a{font-size:14px;padding:10px 9px}.jg .fig{position:static}}
+@media(max-width:430px){.ops{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:480px){.fig{position:static!important}}
+[hidden]{display:none!important}
+@media(max-width:860px){.top{padding:8px 12px;gap:6px}.brand{font-size:16px;flex-wrap:nowrap;width:100%}.brand svg{flex:none}.brand span{flex:1 1 auto}.volver{flex:none;margin-left:auto;font-size:13px;padding:10px 11px;white-space:nowrap}.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.tabs a{flex:none}.hd h1,#pr{display:none}.jg .hd h1{display:block}.hd{margin-bottom:8px}.hd p{font-size:14px;line-height:1.4}.pred{padding:8px 11px;gap:6px;margin-bottom:8px}.pred p{font-size:14px;line-height:1.4}.pred button{font-size:13px;padding:3px 10px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#163a5f" stroke-width="3" aria-hidden="true"><circle cx="32" cy="32" r="13"/><ellipse cx="32" cy="32" rx="28" ry="9" transform="rotate(-20 32 32)"/></svg><span>Vectores y sus componentes</span><a class="volver" href="../index.html#simulaciones" target="_top">← Órbita Matemática</a></div>
+<nav class="tabs" id="tabs" aria-label="Escenas"></nav>
+</header>
+<main id="app"></main>
+<footer class="pie-sim" style="background:#EAF2FB;color:#163a5f;border-top:3px solid #378ADD;padding:18px max(4vw,16px);font:400 14px/1.55 Lexend,system-ui,sans-serif;margin-top:24px"><strong style="font-weight:600;font-size:15.5px">Fernando J. Aravena Muñoz</strong><br>Licenciado en ciencias exactas<br>Profesor de matemáticas y física<br><span style="color:#5b6675">Temuco, Chile</span></footer>
+<script>
+{
+/* ===== Motor común de las simulaciones de Órbita ===== */
+const $=id=>document.getElementById(id),K={a:'#1f6fbd',c:'#b8431b',t:'#14795a',v:'#5a51c4',m:'#8f5a10',g:'#5b6675',l:'#dde4ec',n:'#163a5f',k:'#16202b'};
+const PI=Math.PI,rad=g=>g*PI/180,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),sum=(n,f)=>{let s=0;for(let i=0;i<n;i++)s+=f(i);return s;};
+/* números con coma decimal y miles separados */
+const fm=(x,d=2)=>{if(!isFinite(x))return'—';let s=Math.abs(+(+x).toFixed(d)),t=s.toFixed(d);if(d)t=t.replace(/\.?0+$/,'');let[e,q]=t.split('.');e=e.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return(x<0&&s?'−':'')+e+(q?','+q:'');};
+const ig=(x,d=2)=>Math.abs(x-+(+x).toFixed(d))<1e-9?'=':'≈';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),el=a=>a[ri(0,a.length-1)],bara=a=>{a=[...a];for(let i=a.length;i>1;){const j=ri(0,--i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const comb=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);},fac=n=>n<2?1:n*fac(n-1),bin=(n,k,p)=>comb(n,k)*p**k*(1-p)**(n-k);
+/* marcado: ^{}, _{}, √{}, f{a|b}, [a:texto en color] */
+const M=s=>{s=String(s);let u;do{u=s;s=s.replace(/f\{([^{}|]*)\|([^{}]*)\}/g,'<span class="fx"><span>$1</span><span>$2</span></span>').replace(/√\{([^{}]*)\}/g,'√<span class="rz">$1</span>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>');}while(u!==s);return s.replace(/\[([actvm]):([^\]]*)\]/g,'<span class="k-$1">$2</span>');};
+/* dibujo SVG */
+const L=(x,y,X,Y,c=K.k,w=2,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`,
+R=(x,y,w,h,f='none',s='none',q=1.5,e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${s}" stroke-width="${q}" ${e}/>`,
+C=(x,y,r,f='none',s='none',w=1.5,e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`,
+El=(x,y,a,b,f='none',s='none',w=1.5,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`,
+D=(d,f='none',s='none',w=2,e='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`,
+Po=(p,f,s,w,e)=>D('M'+p.map(q=>q.slice(0,2).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z',f,s,w,e),Li=(p,s,w,e)=>D('M'+p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L'),'none',s,w,e),
+T=(x,y,s,c=K.k,z=14,an='middle')=>{let h='',dy=0;String(s).split(/([\^_√]\{[^{}]*\})/).forEach(t=>{const m=t.match(/^([\^_√])\{(.*)\}$/);if(!t)return;if(m&&m[1]!=='√'){const v=m[1]==='^'?-z*.38:z*.22;h+=`<tspan font-size="${z*.7}" dy="${v-dy}">${m[2]}</tspan>`;dy=v;}else{h+=`<tspan dy="${-dy}"${m?' text-decoration="overline"':''}>${m?'√'+m[2]:t}</tspan>`;dy=0;}});
+ return`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${an}" font-weight="500" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${h}</text>`;},
+Ar=(x,y,X,Y,c=K.a,w=3,d='')=>{const l=Math.hypot(X-x,Y-y);if(l<1.5)return'';const u=(X-x)/l,v=(Y-y)/l,h=Math.min(11,l*.6);return L(x,y,X-u*h*.7,Y-v*h*.7,c,w,d)+Po([[X,Y],[X-u*h-v*h*.45,Y-v*h+u*h*.45],[X-u*h+v*h*.45,Y-v*h-u*h*.45]],c);},
+As=(x,y,h,r=9)=>`<g data-h="${h}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K.a}" stroke-width="3.5"/></g>`;
+const paso=(r,n=5)=>{const p=10**Math.floor(Math.log10(r/n));return[1,2,5,10].map(k=>k*p).find(k=>r/k<=n)||10*p;};
+/* plano: {x0,x1,y0,y1} en unidades; caja en píxeles */
+const Pl=(o)=>{const{x0,x1,y0,y1}=o,b=o.b||[44,14,344,250],X=x=>b[0]+(x-x0)/(x1-x0)*b[2],Y=y=>b[1]+b[3]-(y-y0)/(y1-y0)*b[3];let s='';const px=o.px||paso(x1-x0),py=o.py||paso(y1-y0),ax=clamp(0,x0,x1),ay=clamp(0,y0,y1);
+ for(let i=Math.ceil(x0/px-1e-9);i*px<=x1+1e-9;i++){s+=L(X(i*px),b[1],X(i*px),b[1]+b[3],'#edf1f6',1);if(i||x0===0)s+=T(X(i*px),Math.min(Y(ay)+14,b[1]+b[3]+14),fm(i*px),K.g,10.5);}
+ for(let i=Math.ceil(y0/py-1e-9);i*py<=y1+1e-9;i++){s+=L(b[0],Y(i*py),b[0]+b[2],Y(i*py),'#edf1f6',1);if(i)s+=T(Math.max(X(ax)-5,b[0]-5),Y(i*py)+4,fm(i*py),K.g,10.5,'end');}
+ s+=L(b[0],Y(ay),b[0]+b[2],Y(ay),K.g,1.4)+L(X(ax),b[1],X(ax),b[1]+b[3],K.g,1.4);
+ if(o.xl)s+=T(b[0]+b[2],b[1]+b[3]+(y0<0?14:27),o.xl,K.g,11.5,'end');if(o.yl)s+=T(b[0]+4,b[1]+11,o.yl,K.g,11.5,'start');
+ const f=(g,c=K.a,w=2.6,e='',a=x0,z=x1)=>{let d='',on=false;for(let i=0;i<=160;i++){const x=a+(z-a)*i/160,y=g(x);if(!isFinite(y)||y<y0-(y1-y0)*.02||y>y1+(y1-y0)*.02){on=false;continue;}d+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=true;}return d?D(d,'none',c,w,e):'';};
+ return{X,Y,s,f,ix:p=>x0+(p-b[0])/b[2]*(x1-x0),iy:p=>y0+(b[1]+b[3]-p)/b[3]*(y1-y0)};};
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const base=e=>{const p={};e.p.forEach(q=>p[q.k]=q.v);return p;};
+/* parámetros: P(clave, rótulo, mín, máx, paso, valor, unidad, si) · O(clave, rótulo, opciones, valor) */
+const P=(k,l,a,b,st,v,u='',si)=>({k,l,a,b,st,v,u,si}),O=(k,l,o,v=0,si)=>({k,l,o,v,si});
+let nid=0;
+class Vista{
+ constructor(cont,e,p,op={}){this.e=e;this.p={...base(e),...p};this.op=op;this.id='s'+(++nid);this.s=e.ini?e.ini(this.p):{};
+  cont.innerHTML=`<div class="${op.fijo?'':'work'}"><div class="fig"><div class="calc" aria-live="off"></div><svg viewBox="0 0 400 300" role="img" aria-label="${e.t}"></svg><p class="ante"></p></div>${op.fijo?'':`<div class="panel"><div class="box cp"></div>${op.extra||''}</div>`}</div>`;
+  this.n={calc:cont.querySelector('.calc'),svg:cont.querySelector('svg'),ante:cont.querySelector('.ante'),cp:cont.querySelector('.cp')};
+  if(!op.fijo)this.ctrl();this.arrastre();this.pinta();}
+ ctrl(){const e=this.e,h=e.p.map(q=>`<div class="pa" data-p="${q.k}">`+(q.o?`<label id="${this.id+q.k}">${M(q.l)}</label><div class="sg" role="group" aria-labelledby="${this.id+q.k}">${q.o.map((t,i)=>`<button data-o="${i}">${M(t)}</button>`).join('')}</div>`:`<label for="${this.id+q.k}">${M(q.l)}</label><span class="nu"><input type="text" ${q.a<0?'':'inputmode="decimal"'} id="${this.id+q.k}" autocomplete="off">${q.u}</span><input type="range" min="${q.a}" max="${q.b}" step="${q.st}" aria-label="${q.l.replace(/[\^_√{}]/g,'')}">`)+'</div>').join('');
+  this.n.cp.innerHTML=h+`<div class="row" style="margin-top:8px">${(e.act||[]).map((a,i)=>`<button class="${i?'':'pri'}" data-a="${i}">${a[0]}</button>`).join('')}${e.an?'<button data-an>▶ Reproducir</button>':''}<button data-re>↺ Volver al inicio</button></div>`;
+  this.n.cp.querySelectorAll('.pa').forEach(n=>{const q=e.p.find(q=>q.k===n.dataset.p),r=n.querySelector('input[type=range]'),t=n.querySelector('input[type=text]');
+   n.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>this.pon(q.k,+b.dataset.o,1));
+   if(r){r.onpointerdown=()=>this.marca();r.onkeydown=()=>this.marca();r.oninput=()=>this.pon(q.k,+r.value);t.onchange=()=>{const v=parseFloat(t.value.replace(/[\s\u202f]/g,'').replace('−','-').replace(',','.'));if(isFinite(v))this.pon(q.k,clamp(q.st>=1&&q.ent!==0&&Number.isInteger(q.st)?Math.round(v):v,q.a,q.b),1);else this.pinta();};}});
+  this.n.cp.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{e.act[b.dataset.a][1](this.p,this.s);this.pinta();this.op.al?.(this);});
+  this.n.cp.querySelector('[data-re]').onclick=()=>{this.para();this.p={...base(e),...this.op.p0};this.s=e.ini?e.ini(this.p):{};this.ant=null;this.pinta();this.op.al?.(this);};
+  const an=this.n.cp.querySelector('[data-an]');if(an)an.onclick=()=>this.anima();}
+ marca(){this.para();this.ant={...this.p};}
+ pon(k,v,m){if(m)this.marca();if(!this.ant)this.ant={...this.p};if(this.p[k]===v)return this.pinta();this.p[k]=v;if(this.e.aj)this.e.aj(this.p,k);if(this.e.ini)this.s=this.e.ini(this.p,k,this.s)||this.s;this.pinta();this.op.al?.(this,k);}
+ para(){cancelAnimationFrame(this.raf);this.raf=0;const b=this.n.cp?.querySelector('[data-an]');if(b)b.textContent='▶ Reproducir';}
+ anima(){if(this.raf)return this.para();const q=this.e.p.find(q=>q.k===this.e.an);this.ant=null;const fin=this.e.fin?this.e.fin(this.p):q.b;if(quieto)return this.pon(q.k,fin);const dur=Math.min(6000,Math.max(1500,(fin-q.a)/q.st*260)),t0=performance.now(),b=this.n.cp.querySelector('[data-an]');b.textContent='❚❚ Pausar';
+  const f=t=>{if(!this.n.svg.isConnected)return;const u=clamp((t-t0)/dur,0,1),v=+(q.a+Math.round((fin-q.a)*u/q.st)*q.st).toFixed(6);if(v!==this.p[q.k])this.pon(q.k,v);this.ant=null;if(u<1)this.raf=requestAnimationFrame(f);else this.para();};this.raf=requestAnimationFrame(f);}
+ arrastre(){const s=this.n.svg;if(!this.e.mv||this.op.fijo)return;let h=null;s.addEventListener('pointerdown',ev=>{const g=ev.target.closest('[data-h]');if(!g)return;h=g.dataset.h;this.marca();try{s.setPointerCapture(ev.pointerId);}catch(_){}ev.preventDefault();});
+  s.addEventListener('pointermove',ev=>{if(!h)return;const b=s.getBoundingClientRect(),k=Math.min(b.width/400,b.height/300),x=(ev.clientX-b.left-(b.width-400*k)/2)/k,y=(ev.clientY-b.top-(b.height-300*k)/2)/k,q={...this.p};this.e.mv(h,x,y,this.p,this.s);
+   this.e.p.forEach(z=>{if(!z.o)this.p[z.k]=+clamp(Math.round(this.p[z.k]/z.st)*z.st,z.a,z.b).toFixed(6);});if(JSON.stringify(q)!==JSON.stringify(this.p)){if(this.e.aj)this.e.aj(this.p,h);this.pinta();this.op.al?.(this,h);}});
+  s.addEventListener('pointerup',()=>h=null);s.addEventListener('pointercancel',()=>h=null);}
+ pinta(){const{e,p,s,ant}=this,dif=ant&&JSON.stringify(ant)!==JSON.stringify(p);this.n.calc.innerHTML=M(e.calc(p,s));
+  this.n.svg.innerHTML=e.d(p,s,dif&&e.hu?`<g opacity=".8" stroke-dasharray="5 4">${e.hu(ant,p)}</g>`:'');
+  const v=e.val&&(dif?`Antes: ${e.val(ant)} → ahora: <b>${e.val(p)}</b>`:'');this.n.ante.innerHTML=v?M(v):(e.nota?M(e.nota):'');
+  if(this.n.cp)this.n.cp.querySelectorAll('.pa').forEach(n=>{const q=e.p.find(q=>q.k===n.dataset.p);n.hidden=q.si?!q.si(p):false;n.querySelectorAll('[data-o]').forEach(b=>{b.classList.toggle('on',+b.dataset.o===p[q.k]);b.setAttribute('aria-pressed',+b.dataset.o===p[q.k]);});const r=n.querySelector('input[type=range]');if(r){r.value=p[q.k];const t=n.querySelector('input[type=text]');t.value=fm(p[q.k],4);}});}
+}
+/* ---- página de escena ---- */
+let V=null;const app=$('app');
+function escena(i){const e=SIM.e[i];app.innerHTML=`<div class="hd"><h1>${e.t}</h1><p>${M(e.h)}</p><button id="pr">Modo proyector</button></div><div class="pred"><p><b>Antes de mover, predice:</b> ${M(e.pr[0])}</p><div class="row">${e.pr[1].map((o,j)=>`<button data-j="${j}">${M(o)}</button>`).join('')}</div><p class="ve" aria-live="polite" hidden></p></div><div id="v"></div>`;
+ const pr=app.querySelector('.pred'),ve=pr.querySelector('.ve');let el=-1,visto=false,hechas=new Set();
+ V=new Vista($('v'),e,{},{extra:`<div class="box mis"><h2>Misiones</h2><ul class="mi" aria-live="polite"></ul></div>${e.nota?`<p class="note">${M(e.nota)}</p>`:''}`,al:(v,k)=>{if(el>=0&&!visto&&(k===e.pr[3]||!e.p.some(q=>q.k===e.pr[3]))){visto=true;ve.innerHTML=(el===e.pr[2]?'<b class="k-t">Tu predicción se cumple.</b> ':'<b class="k-c">Ocurre algo distinto.</b> ')+M(e.pr[4]);pr.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===e.pr[2])b.classList.add('on');});}mis();}});
+ const mis=()=>{e.m.forEach((m,j)=>{if(m[1](V.p,V.s))hechas.add(j);});const u=e.m.findIndex((_,j)=>!hechas.has(j));app.querySelector('.mi').innerHTML=e.m.map((m,j)=>hechas.has(j)?`<li class="ok">✓ ${M(m[0])}</li>`:j===u?`<li>${M(m[0])}</li>`:'').join('')+(u<0?'<li><b>¡Todas cumplidas!</b> Prueba el Contrarreloj.</li>':'');};
+ app.querySelector('.mi').innerHTML=`<li>${M(e.m[0][0])}</li>`;
+ pr.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(visto)return;el=+b.dataset.j;pr.querySelectorAll('[data-j]').forEach(x=>x.classList.toggle('on',x===b));const q=e.p.find(q=>q.k===e.pr[3]);ve.hidden=false;ve.innerHTML=q?`Ahora compruébalo: cambia <b>${M(q.l)}</b>.`:'Ahora compruébalo en la escena.';});
+ $('pr').onclick=()=>{const a=document.body.classList.toggle('proy');$('pr').textContent=a?'Salir de proyector':'Modo proyector';};}
+/* ---- Contrarreloj ---- */
+const limpia=s=>M(s).replace(/<[^>]*>/g,'');
+function pregunta(){for(let t=0;t<60;t++){const q=el(SIM.g)();if(q.n!==undefined)return q;const vis=new Set([limpia(q.a)]),w=[];for(const x of q.w){const l=limpia(x[0]);if(!vis.has(l)){vis.add(l);w.push(x);}}if(w.length>=3)return{...q,w:w.slice(0,3)};}throw Error('sin pregunta');}
+function reto(){for(;;){const i=ri(0,SIM.e.length-1),e=SIM.e[i],m=el(e.m);const p=base(e);if(!m[1](p,e.ini?e.ini(p):{}))return{r:i,m};}}
+const RIT=[['Sin reloj',0],['Normal: 60 s',60],['Rápido: 30 s',30]];
+let J=null,tk=0;
+function leeMejor(){try{return+localStorage.getItem('orbita-'+SIM.id)||0;}catch(_){return 0;}}
+function juego(){clearInterval(tk);J=null;app.innerHTML=`<div class="jg"><div class="hd"><h1>Contrarreloj</h1><p>Ocho desafíos: alternativas, valores faltantes y retos en la escena. Acertar vale 100 puntos; la rapidez suma hasta 20.</p></div><div class="row">${RIT.map((r,i)=>`<button data-r="${i}" class="${i===1?'pri':''}">${r[0]}</button>`).join('')}</div><p class="note" style="margin-top:12px">El tiempo es por desafío. ${leeMejor()?'Tu mejor puntaje en este dispositivo: '+leeMejor()+'.':''}</p></div>`;
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{J={s:RIT[b.dataset.r][1],i:0,pt:0,ok:0,lista:[],prev:new Set()};sig();});}
+function sig(){clearInterval(tk);if(J.i>=8)return fin();const esR=J.i===2||J.i===6;let q;for(let t=0;t<25;t++){q=esR?reto():pregunta();const c=esR?q.m[0]:q.q;if(!J.prev.has(c)){J.prev.add(c);break;}}J.q=q;J.fin=false;J.t0=performance.now();
+ app.innerHTML=`<div class="jg"${esR?' style="max-width:1100px"':''}><div class="est"><span>Desafío ${J.i+1} de 8</span><span id="rl"></span><span>${J.pt} puntos</span></div>${J.s?'<div class="ba"><i id="bt" style="width:100%"></i></div>':''}<p class="q">${esR?'<b>Reto en la escena.</b> '+M(q.m[0]):M(q.q)}</p><div id="z"></div><div id="fb" aria-live="polite"></div></div>`;
+ if(esR){V=new Vista($('z'),SIM.e[q.r],{},{al:v=>{if(!J.fin&&q.m[1](v.p,v.s))res(true);}});$('fb').innerHTML='<div class="row"><button id="nose">No me sale, continuar</button></div>';$('nose').onclick=()=>res(false,0);}
+ else if(q.n!==undefined){$('z').innerHTML='<div class="val"><input id="in" type="text" autocomplete="off" aria-label="Tu respuesta" placeholder="Tu respuesta"><button class="pri" id="co">Comprobar</button></div>'+(q.pista?`<p class="note" style="margin-top:6px">${M(q.pista)}</p>`:'');const f=()=>{const v=parseFloat($('in').value.replace(/[\s\u202f]/g,'').replace('−','-').replace(',','.'));if(isFinite(v)&&!J.fin)res(Math.abs(v-q.n)<=(q.tol||1e-6)+1e-9,1);};$('co').onclick=f;$('in').onkeydown=e=>{if(e.key==='Enter')f();};}
+ else{const os=bara([[q.a],...q.w]);$('z').innerHTML='<div class="ops">'+os.map((o,i)=>`<button data-i="${i}">${M(o[0])}</button>`).join('')+'</div>';app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(J.fin)return;const o=os[b.dataset.i];if(o[0]!==q.a)b.classList.add('mal');res(o[0]===q.a,1,o);});J.os=os;}
+ if(J.s){const f=()=>{const r=J.s-(performance.now()-J.t0)/1000;if(!$('bt'))return clearInterval(tk);$('bt').style.width=Math.max(0,r/J.s*100)+'%';$('rl').textContent=Math.max(0,Math.ceil(r))+' s';if(r<=0&&!J.fin)res(false,2);};tk=setInterval(f,200);f();}else $('rl').textContent='Sin reloj';}
+function res(ok,mod,o){J.fin=true;clearInterval(tk);const q=J.q,esR=!!q.m,u=J.s?Math.max(0,1-(performance.now()-J.t0)/1000/J.s):0,g=ok?100+Math.round(20*u):0;J.pt+=g;J.ok+=ok;J.i++;
+ if(J.os&&!esR&&q.a!==undefined)app.querySelectorAll('[data-i]').forEach(b=>{b.disabled=true;if(J.os[b.dataset.i][0]===q.a)b.classList.add('bien');});if($('co'))$('co').disabled=true;
+ const er=!ok&&o&&o[1],see=(!ok&&o&&o[2])||q.see;
+ $('fb').innerHTML=`<div class="fb"><p><b class="k-${ok?'t':'c'}">${ok?'¡Correcto! +'+g:mod===2?'Se acabó el tiempo.':esR?'Queda pendiente.':'Todavía no.'}</b> ${er?M(o[1])+' ':''}${q.ex?M(q.ex):esR&&!ok?'Puedes intentarlo con calma en la pestaña «'+SIM.e[q.r].t+'».':''}</p></div>${see?`<p class="note" style="margin-bottom:6px">${!ok&&o&&o[2]?'Mira lo que ocurre con tu respuesta:':'Míralo en la escena:'}</p><div id="se"></div>`:''}<div class="row" style="margin-top:12px"><button class="pri" id="sg">${J.i<8?'Siguiente desafío':'Ver resultado'}</button></div>`;
+ if(see)new Vista($('se'),SIM.e[see[0]],see[1],{fijo:1});$('sg').onclick=sig;$('sg').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'});}
+function fin(){let b=leeMejor();const rec=J.pt>b;if(rec)try{localStorage.setItem('orbita-'+SIM.id,J.pt);}catch(_){}
+ app.innerHTML=`<div class="jg"><h1>Resultado</h1><p class="big" style="margin:14px 0">${J.pt} puntos</p><p>${J.ok} de 8 desafíos correctos. ${rec&&b?'¡Nuevo mejor puntaje!':b?'Tu mejor puntaje: '+Math.max(b,J.pt)+'.':''}</p><div class="row" style="margin-top:16px"><button class="pri" id="ot">Jugar otra vez</button></div></div>`;$('ot').onclick=juego;}
+
+/* ===== Escenas y preguntas de este tema ===== */
+const sn=a=>Math.sin(rad(a)),cs=a=>Math.cos(rad(a)),nz=x=>Math.abs(x)<1e-9?0:x,ag=(x,y)=>(Math.round(Math.atan2(y,x)*180/PI)+360)%360;
+const res2=p=>{const x=nz(p.a*cs(p.p)+p.b*cs(p.q)),y=nz(p.a*sn(p.p)+p.b*sn(p.q));return{x,y,m:Math.hypot(x,y)};};
+const rio=p=>{const x=p.c-p.b*sn(p.a),y=p.b*cs(p.a),t=p.w/y;return{x,y,t,d:x*t};};
+const SIM={id:'vectores',e:[
+{t:'Vectores y sus sombras',h:'Ilumina el vector desde arriba y desde el costado: sus sombras son las componentes.',mv(h,x,y,p){p.m=Math.hypot(x-200,150-y)/13;p.a=ag(x-200,150-y);},
+ p:[P('m','Módulo',1,10,.5,6),P('a','Ángulo',0,360,1,35,'°')],
+ pr:['Al aumentar el ángulo de 0° a 90°, ¿qué pasa con la sombra horizontal?',['Crece','Se achica','No cambia'],1,'a','La sombra horizontal es m · cos α, y el coseno disminuye de 1 a 0.'],
+ calc:p=>`[t:v_{x} = ${fm(p.m)} · cos ${p.a}° ≈ ${fm(p.m*cs(p.a))}] · [c:v_{y} = ${fm(p.m)} · sen ${p.a}° ≈ ${fm(p.m*sn(p.a))}]<small>Comprobación: ${ '√(vₓ² + vᵧ²)'} = ${fm(p.m)}</small>`,val:p=>`(${fm(p.m*cs(p.a))}; ${fm(p.m*sn(p.a))})`,
+ pl:()=>Pl({x0:-14,x1:14,y0:-10.5,y1:10.5,px:2,py:2,b:[18,13.5,364,273]}),
+ d(p,s,g){const z=this.pl(),X=z.X(p.m*cs(p.a)),Y=z.Y(p.m*sn(p.a)),o=z.X(0),q=z.Y(0);return z.s+g+Po([[o,q],[X,q],[X,Y],[o,Y]],'#e8f1fb88')+L(X,Y,X,q,K.t,1.5,'4 4')+L(X,Y,o,Y,K.c,1.5,'4 4')+Ar(o,q,X,q,K.t,6)+Ar(o,q,o,Y,K.c,6)+Ar(o,q,X,Y,K.a,4)+(p.a>5?D(`M${o+30} ${q}A30 30 0 ${p.a>180?1:0} 0 ${o+30*cs(p.a)} ${q-30*sn(p.a)}`,'none',K.v,2):'')+T(o+44*cs(p.a/2),q-44*sn(p.a/2)+5,p.a+'°',K.v,13)+As(X,Y,'v');},
+ hu(a){const z=this.pl();return Ar(z.X(0),z.Y(0),z.X(a.m*cs(a.a)),z.Y(a.m*sn(a.a)),K.g,2);},
+ m:[['Logra dos componentes iguales y positivas.',p=>p.a===45],['Logra que la sombra horizontal sea negativa y la vertical positiva.',p=>p.a>90&&p.a<180],['Logra que la componente vertical sea la mitad del módulo.',p=>p.a===30||p.a===150]]},
+{t:'Sumar vectores',h:'Pon un vector a continuación del otro. El resultado va del inicio al final.',
+ p:[P('a','Módulo de a',0,6,.5,3),P('p','Ángulo de a',0,360,5,0,'°'),P('b','Módulo de b',0,6,.5,4),P('q','Ángulo de b',0,360,5,30,'°')],
+ pr:['Si a mide 3 y b mide 4, ¿la suma mide siempre 7?',['Sí','No, depende del ángulo'],1,'q','Puede ir desde 1 (sentidos opuestos) hasta 7 (igual sentido).'],
+ calc:p=>{const r=res2(p);return`[v:R] = ([t:${fm(nz(p.a*cs(p.p)))}] + [c:${fm(nz(p.b*cs(p.q)))}]; [t:${fm(nz(p.a*sn(p.p)))}] + [c:${fm(nz(p.b*sn(p.q)))}]) ≈ [v:(${fm(r.x)}; ${fm(r.y)})]<small>|R| ≈ ${fm(r.m)} · Los módulos suman ${fm(p.a+p.b)}</small>`;},val:p=>`|R| ≈ ${fm(res2(p).m)}`,
+ pl:()=>Pl({x0:-14,x1:14,y0:-10.5,y1:10.5,px:2,py:2,b:[18,13.5,364,273]}),
+ d(p,s,g){const z=this.pl(),r=res2(p),x=p.a*cs(p.p),y=p.a*sn(p.p),u=(a,b)=>[z.X(a),z.Y(b)],o=u(0,0),A=u(x,y),B=u(p.b*cs(p.q),p.b*sn(p.q)),S=u(r.x,r.y);return z.s+g+Ar(...o,...B,'#efb7a1',2.5,'4 4')+Ar(...o,...A,K.t,4)+Ar(...A,...S,K.c,4)+Ar(...o,...S,K.v,5)+(p.a?T((o[0]+A[0])/2,(o[1]+A[1])/2+18,'a',K.t,16):'')+(p.b?T((A[0]+S[0])/2+12,(A[1]+S[1])/2+4,'b',K.c,16):'')+(r.m>.3?T((o[0]+S[0])/2-8,(o[1]+S[1])/2-9,'R',K.v,16):C(...o,6,K.v)+T(o[0]+14,o[1]-10,'R = 0',K.v,14,'start'));},
+ hu(a){const z=this.pl(),r=res2(a);return Ar(z.X(0),z.Y(0),z.X(r.x),z.Y(r.y),K.g,2);},
+ m:[['Con módulos 3 y 4, logra una suma de módulo 5.',p=>p.a===3&&p.b===4&&Math.abs(res2(p).m-5)<.01],['Logra que la suma sea el vector cero, con a y b distintos de cero.',p=>p.a>0&&p.b>0&&res2(p).m<.01],['Logra un resultado que apunte justo hacia arriba.',p=>{const r=res2(p);return Math.abs(r.x)<.01&&r.y>.5&&p.a>0&&p.b>0&&p.p!==90;}]]},
+{t:'Cruzar el río',h:'El bote avanza hacia la otra orilla mientras la corriente lo empuja.',an:'t',
+ p:[P('t','Recorrido',0,100,1,60,'%'),P('b','Rapidez del bote',2,8,.5,4,'m/s'),P('a','Apuntar contra la corriente',0,60,1,0,'°'),P('c','Rapidez de la corriente',0,6,.5,3,'m/s'),P('w','Ancho del río',20,100,5,40,'m')],
+ pr:['Con el bote apuntando de frente, si la corriente es más fuerte, ¿demora más en cruzar?',['Sí','No, demora lo mismo pero llega más lejos'],1,'c','La corriente no cambia el avance hacia la otra orilla; solo desvía.'],
+ calc:p=>{const q=rio(p);return`[v:R] = ([c:${fm(p.c)}]${p.a?` − [t:${fm(p.b)} · sen ${p.a}°]`:''}; [t:${fm(p.b)}${p.a?` · cos ${p.a}°`:''}]) ≈ [v:(${fm(q.x)}; ${fm(q.y)})]<small>Rapidez total ≈ ${fm(Math.hypot(q.x,q.y))} m/s · Cruza en ${fm(q.t)} s · Desvío: ${fm(q.d)} m</small>`;},val:p=>`cruza en ${fm(rio(p).t)} s, desvío ${fm(rio(p).d)} m`,
+ geo:p=>{const q=rio(p),k=Math.min(196/p.w,q.d>0?285/q.d:99,q.d<0?60/-q.d:99);return{q,k,H:p.w*k,x:q.d<0?80:70};},
+ d(p,s,g){const{q,k,H,x}=this.geo(p),y=250,Y=y-H,u=p.t/100,X=x+q.d*k*u,Z=y-H*u;let r=R(0,Y,400,H,'#d9ebfa')+R(0,0,400,Y,'#e3f1e6')+R(0,y,400,50,'#e3f1e6');for(let i=0;i<5;i++)r+=p.c?Ar(20+i*78,Y+H*(.15+.17*i),20+i*78+8+p.c*6,Y+H*(.15+.17*i),'#8dbdea',2):'';r+=L(x,y,x,Y,K.g,1.3,'4 5')+C(x,Y,5,'#fff',K.g,2)+T(x,Y-9,'frente',K.g,12)+g+L(x,y,x+q.d*k,Y,K.v,2.4,'7 5')+C(x+q.d*k,Y,6,K.v)+L(x,y,X,Z,K.v,4);
+  if(Math.abs(q.d*k)>14)r+=L(x,Y-26,x+q.d*k,Y-26,K.v,1.6)+T(x+q.d*k/2,Y-31,`${fm(q.d,1)} m`,K.v,13);const e=11;r+=Ar(X,Z,X-p.b*sn(p.a)*e,Z-p.b*cs(p.a)*e,K.t,3.4)+Ar(X,Z,X+p.c*e,Z,K.c,3.4)+Ar(X,Z,X+q.x*e,Z-q.y*e,K.n,3)+C(X,Z,8,'#fff',K.n,3);return r+T(394,y+20,`ancho: ${p.w} m`,K.g,13,'end')+T(8,y+20,'→ bote',K.t,12,'start')+T(64,y+20,'→ corriente',K.c,12,'start')+T(146,y+20,'→ resultado',K.n,12,'start');},
+ hu(a,p){const{k,x}=this.geo(p),q=rio(a);return L(x,250,x+q.d*k,250-a.w*k,K.g,2);},
+ m:[['Con corriente, apunta el bote para llegar justo al frente (±1,5 m).',p=>p.c>0&&Math.abs(rio(p).d)<=1.5],['Cruza un río de 40 m o más en 8 segundos o menos.',p=>p.w>=40&&rio(p).t<=8],['Apunta de frente y logra desviarte exactamente el ancho del río.',p=>p.a===0&&p.b===p.c]]},
+{t:'Plano inclinado',h:'El peso apunta siempre hacia abajo. La rampa lo reparte en dos direcciones.',an:'a',
+ p:[P('a','Inclinación',0,60,1,20,'°'),P('P','Peso de la caja',10,200,5,100,'N'),P('u','Coeficiente de roce',0,1,.05,.4)],
+ pr:['Al inclinar más la rampa, ¿qué pasa con la fuerza que aprieta la caja contra ella?',['Aumenta','Disminuye','No cambia'],1,'a','Es P · cos α: disminuye, mientras P · sen α aumenta.'],
+ calc:p=>`[c:paralela = ${p.P} · sen ${p.a}° ≈ ${fm(p.P*sn(p.a),1)} N] · [t:perpendicular = ${p.P} · cos ${p.a}° ≈ ${fm(p.P*cs(p.a),1)} N]<small>Roce máximo: ${fm(p.u)} · ${fm(p.P*cs(p.a),1)} ≈ ${fm(p.u*p.P*cs(p.a),1)} N → la caja <b>${p.P*sn(p.a)>p.u*p.P*cs(p.a)+1e-9?'resbala':'no resbala'}</b></small>`,val:p=>`paralela ${fm(p.P*sn(p.a),1)} N, perpendicular ${fm(p.P*cs(p.a),1)} N`,
+ d(p,s,g){const W=Math.min(330,215/Math.max(.01,Math.tan(rad(p.a)))),x=(400-W)/2,y=268,H=W*Math.tan(rad(p.a)),B=[x+W*.55,y-H*.55],n=[-sn(p.a),-cs(p.a)],c=[B[0]+n[0]*20,B[1]+n[1]*20],l=36+p.P*.36,f=[c[0],c[1]+l],q=l*sn(p.a),t=[c[0]-q*cs(p.a),c[1]+q*sn(p.a)],v=l*cs(p.a),w=[c[0]+v*sn(p.a),c[1]+v*cs(p.a)],sl=p.P*sn(p.a)>p.u*p.P*cs(p.a)+1e-9;let r=Po([[x,y],[x+W,y],[x+W,y-H]],'#eef2f6',K.n,2.4)+(p.a>4?D(`M${x+42} ${y}A42 42 0 0 0 ${x+42*cs(p.a)} ${y-42*sn(p.a)}`,'none',K.v,2.4)+T(x+50,y-6,p.a+'°',K.v,14,'start'):'');r+=`<g transform="translate(${B[0]} ${B[1]}) rotate(${-p.a})">`+R(-26,-40,52,40,'#f3e2c4',K.m,2.4)+'</g>'+L(...t,...f,'#9db4cb',1.4,'4 4')+L(...w,...f,'#9db4cb',1.4,'4 4')+Ar(...c,...f,K.a,4)+Ar(...c,...t,K.c,4)+Ar(...c,...w,K.t,4)+C(...c,4,K.k);
+  r+=T(f[0]+7,f[1]+4,'P',K.a,15,'start')+(p.a>5?T(t[0]-6,t[1]+3,'P sen α',K.c,12,'end'):'')+T(w[0]+8,w[1]+2,p.a>8?'P cos α':'',K.t,12,'start')+T(14,28,sl?'La caja resbala':'La caja no resbala',sl?K.c:K.t,16,'start');return g+r;},
+ m:[['Logra que la componente paralela sea la mitad del peso.',p=>p.a===30],['Haz que la caja resbale.',p=>sn(p.a)>p.u*cs(p.a)+1e-9],['Logra que las dos componentes sean iguales.',p=>p.a===45]]}
+],g:[
+()=>{const m=2*ri(2,20);return{q:`Un vector de módulo ${m} forma 60° con la horizontal. ¿Cuánto mide su componente horizontal?`,n:m/2,ex:`${m} · cos 60° = ${m} · 0,5 = ${m/2}.`,see:[0,{m:Math.min(10,m),a:60}]};},
+()=>{const a=ri(20,40),m=ri(4,10);return{q:`Un vector de módulo ${m} forma ${a}° con la horizontal. ¿Cuál es su componente vertical?`,a:`${m} · sen ${a}°`,w:[[`${m} · cos ${a}°`,'Esa es la horizontal, la que toca al ángulo.',[0,{m,a}]],[`${m} · tan ${a}°`,'La tangente relaciona las dos componentes entre sí.'],[`${m} : sen ${a}°`,'Una sombra no puede ser mayor que el vector.']],ex:'La vertical es el cateto opuesto al ángulo.',see:[0,{m,a}]};},
+()=>{const[a,b,c]=el([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]);return{q:`Un avión vuela al norte a ${a*10} km/h y el viento sopla al este a ${b*10} km/h. ¿Cuál es la rapidez total, en km/h?`,a:fm(c*10),w:[[fm((a+b)*10),'Los módulos solo se suman si van en igual sentido.',a<=6&&b<=6?[1,{a,b,p:0,q:90}]:0],[fm((b-a)*10),'Se restan solo si van en sentidos opuestos.'],[fm((a+b)*5),'No es un promedio.'],[fm(c*20),'Aplica el teorema de Pitágoras.']],ex:`√{${a*10}^{2} + ${b*10}^{2}} = ${c*10}.`};},
+()=>{const x=ri(-5,5),y=ri(-5,5),u=ri(-5,5),v=ri(1,5),f=(a,b)=>`(${fm(a)}; ${fm(b)})`;return{q:`Si a = ${f(x,y)} y b = ${f(u,v)}, ¿cuál es a + b?`,a:f(x+u,y+v),w:[[f(x-u,y-v),'Eso es a − b.'],[f(x*u,y*v),'Las componentes se suman, no se multiplican.'],[f(x+v,y+u),'Se mezclaron las componentes.'],[f(y+v,x+u),'Se intercambió el orden.'],[f(x+u,y-v),'La segunda componente también se suma.']],ex:'Se suma componente a componente.'};},
+()=>{const P0=20*ri(1,9);return{q:`Una caja pesa ${P0} N y está en una rampa de 30°. ¿Cuántos newton mide la componente del peso paralela a la rampa?`,n:P0/2,ex:`${P0} · sen 30° = ${P0/2}.`,see:[3,{a:30,P:P0}]};}
+]};
+
+/* ---- navegación ---- */
+const tabs=$('tabs');tabs.innerHTML=SIM.e.map((e,i)=>`<a href="#e${i+1}">${e.t}</a>`).join('')+'<a href="#juego">⏱ Contrarreloj</a>';
+function ruta(){clearInterval(tk);V?.para();document.body.classList.remove('proy');const h=location.hash.slice(1),i=h==='juego'?SIM.e.length:clamp((+h.slice(1)||1)-1,0,SIM.e.length-1);[...tabs.children].forEach((a,j)=>{a.classList.toggle('on',i===j);if(i===j){a.setAttribute('aria-current','page');tabs.scrollLeft=a.offsetLeft-tabs.offsetLeft-40;}else a.removeAttribute('aria-current');});if(i===SIM.e.length)juego();else escena(i);}
+addEventListener('hashchange',ruta);ruta();
+}
+</script>
+</body>
+</html>

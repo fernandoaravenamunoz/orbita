@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La parábola en acción · Órbita Matemática</title>
+<meta name="description" content="Apunta un chorro de agua, moldea una parábola hasta calzar con un puente y busca el mejor precio de un kiosco. Incluye modo Contrarreloj.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16202b;--mut:#5b6675;--line:#dde4ec;--band:#163a5f;--card:#f2f6fb;--sel:#378ADD;--a:#1f6fbd;--c:#b8431b;--t:#14795a;--v:#5a51c4;--m:#8f5a10}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(22px,3vw,32px)}h2{font-size:17px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--mut)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+button.on{border-color:var(--sel);color:var(--a);background:#e8f1fb;font-weight:500}button.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.top{background:#EAF2FB;color:#163a5f;border-bottom:3px solid #378ADD;padding:12px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;flex-wrap:wrap}
+.volver{color:#163a5f;text-decoration:none;font-size:14px;font-weight:500;padding:9px 12px;border:1px solid rgba(22,58,95,.35);border-radius:999px;background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}.tabs a{color:#163a5f;text-decoration:none;padding:9px 12px;border-radius:999px;font-size:15px}
+.tabs a:hover{background:rgba(22,58,95,.08)}.tabs a.on{background:#163a5f;color:#fff}
+main{padding:clamp(14px,2.4vw,32px) max(4vw,14px);max-width:1320px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:12px}.hd p{color:var(--mut);flex:1 1 280px}
+.pred{background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.pred p{flex:1 1 260px;font-size:15px}
+.pred button{font-size:14px;min-height:40px;padding:4px 12px}.pred .ve{flex:1 1 100%;font-size:15px}
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:20px;align-items:start}
+.fig{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.calc{padding:9px 12px;background:#f7fafd;border-bottom:1px solid var(--line);font-size:16px;line-height:1.65;font-weight:500}.calc small{font-size:13px;color:var(--mut);font-weight:400;display:block;line-height:1.4}
+.fig svg{display:block;width:100%;height:auto;max-height:66vh;touch-action:pan-y}.fig [data-h]{cursor:grab;touch-action:none}
+.ante{font-size:13px;color:var(--mut);padding:4px 12px 7px;min-height:28px}
+.panel{display:flex;flex-direction:column;gap:12px}.box{background:var(--card);border-radius:14px;padding:12px 14px}
+.pa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:4px 0}.pa label{font-size:14px}.pa .nu{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mut)}
+.pa input[type=text]{width:74px;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;text-align:right;background:#fff;color:var(--ink);font-size:16px;font-weight:500}
+.pa input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--sel)}.pa .sg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.pa .sg button{font-size:14px;min-height:40px;padding:3px 11px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:0 1 auto;font-size:15px}
+.mi{list-style:none;margin:6px 0 0;padding:0;font-size:15px}.mi li.ok{color:var(--t)}.note{font-size:13px;color:var(--mut)}
+sup,sub{font-size:.7em;line-height:0}.rz{border-top:1.5px solid currentColor;padding:0 2px 0 1px;margin-left:-1px}.fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.12;margin:0 .12em;font-size:.88em}.fx>span:first-child{border-bottom:1.5px solid currentColor}.fx>span{padding:0 .2em}
+.k-a{color:var(--a)}.k-c{color:var(--c)}.k-t{color:var(--t)}.k-v{color:var(--v)}.k-m{color:var(--m)}.k-a,.k-c,.k-t,.k-v,.k-m{font-weight:600}
+.jg{max-width:820px;margin:0 auto}.jg .q{font-size:19px;font-weight:500;margin:14px 0;line-height:1.5}.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ops button{font-size:17px;min-height:54px;text-align:left}
+.ops .bien{border-color:var(--t);background:#e5f4ee;opacity:1}.ops .mal{border-color:var(--c);background:#fbece6}
+.ba{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.ba i{display:block;height:100%;background:var(--sel)}
+.fb{border-radius:14px;padding:12px 14px;margin:14px 0;background:var(--card)}.est{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mut)}
+.jg .val{display:flex;gap:8px;flex-wrap:wrap}.jg .val input{width:150px;min-height:48px;border:1px solid var(--mut);border-radius:10px;padding:4px 12px;font-size:18px}
+.big{font-size:44px;font-weight:600;color:var(--band);line-height:1.1}
+.proy .pred,.proy .mis,.proy .hd p,.proy .pie-sim{display:none}.proy .work{grid-template-columns:minmax(0,1fr)}.proy .calc{font-size:26px}.proy .fig svg{max-height:62vh}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr);gap:12px}.fig{position:sticky;top:0;z-index:3;box-shadow:0 6px 14px -10px rgba(22,58,95,.5)}.fig svg{max-height:42vh}.calc{font-size:15px;padding:7px 10px}.tabs a{font-size:14px;padding:10px 9px}.jg .fig{position:static}}
+@media(max-width:430px){.ops{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:480px){.fig{position:static!important}}
+[hidden]{display:none!important}
+@media(max-width:860px){.top{padding:8px 12px;gap:6px}.brand{font-size:16px;flex-wrap:nowrap;width:100%}.brand svg{flex:none}.brand span{flex:1 1 auto}.volver{flex:none;margin-left:auto;font-size:13px;padding:10px 11px;white-space:nowrap}.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.tabs a{flex:none}.hd h1,#pr{display:none}.jg .hd h1{display:block}.hd{margin-bottom:8px}.hd p{font-size:14px;line-height:1.4}.pred{padding:8px 11px;gap:6px;margin-bottom:8px}.pred p{font-size:14px;line-height:1.4}.pred button{font-size:13px;padding:3px 10px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#163a5f" stroke-width="3" aria-hidden="true"><circle cx="32" cy="32" r="13"/><ellipse cx="32" cy="32" rx="28" ry="9" transform="rotate(-20 32 32)"/></svg><span>La parábola en acción</span><a class="volver" href="../index.html#simulaciones" target="_top">← Órbita Matemática</a></div>
+<nav class="tabs" id="tabs" aria-label="Escenas"></nav>
+</header>
+<main id="app"></main>
+<footer class="pie-sim" style="background:#EAF2FB;color:#163a5f;border-top:3px solid #378ADD;padding:18px max(4vw,16px);font:400 14px/1.55 Lexend,system-ui,sans-serif;margin-top:24px"><strong style="font-weight:600;font-size:15.5px">Fernando J. Aravena Muñoz</strong><br>Licenciado en ciencias exactas<br>Profesor de matemáticas y física<br><span style="color:#5b6675">Temuco, Chile</span></footer>
+<script>
+{
+/* ===== Motor común de las simulaciones de Órbita ===== */
+const $=id=>document.getElementById(id),K={a:'#1f6fbd',c:'#b8431b',t:'#14795a',v:'#5a51c4',m:'#8f5a10',g:'#5b6675',l:'#dde4ec',n:'#163a5f',k:'#16202b'};
+const PI=Math.PI,rad=g=>g*PI/180,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),sum=(n,f)=>{let s=0;for(let i=0;i<n;i++)s+=f(i);return s;};
+/* números con coma decimal y miles separados */
+const fm=(x,d=2)=>{if(!isFinite(x))return'—';let s=Math.abs(+(+x).toFixed(d)),t=s.toFixed(d);if(d)t=t.replace(/\.?0+$/,'');let[e,q]=t.split('.');e=e.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return(x<0&&s?'−':'')+e+(q?','+q:'');};
+const ig=(x,d=2)=>Math.abs(x-+(+x).toFixed(d))<1e-9?'=':'≈';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),el=a=>a[ri(0,a.length-1)],bara=a=>{a=[...a];for(let i=a.length;i>1;){const j=ri(0,--i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const comb=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);},fac=n=>n<2?1:n*fac(n-1),bin=(n,k,p)=>comb(n,k)*p**k*(1-p)**(n-k);
+/* marcado: ^{}, _{}, √{}, f{a|b}, [a:texto en color] */
+const M=s=>{s=String(s);let u;do{u=s;s=s.replace(/f\{([^{}|]*)\|([^{}]*)\}/g,'<span class="fx"><span>$1</span><span>$2</span></span>').replace(/√\{([^{}]*)\}/g,'√<span class="rz">$1</span>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>');}while(u!==s);return s.replace(/\[([actvm]):([^\]]*)\]/g,'<span class="k-$1">$2</span>');};
+/* dibujo SVG */
+const L=(x,y,X,Y,c=K.k,w=2,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`,
+R=(x,y,w,h,f='none',s='none',q=1.5,e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${s}" stroke-width="${q}" ${e}/>`,
+C=(x,y,r,f='none',s='none',w=1.5,e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`,
+El=(x,y,a,b,f='none',s='none',w=1.5,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`,
+D=(d,f='none',s='none',w=2,e='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`,
+Po=(p,f,s,w,e)=>D('M'+p.map(q=>q.slice(0,2).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z',f,s,w,e),Li=(p,s,w,e)=>D('M'+p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L'),'none',s,w,e),
+T=(x,y,s,c=K.k,z=14,an='middle')=>{let h='',dy=0;String(s).split(/([\^_√]\{[^{}]*\})/).forEach(t=>{const m=t.match(/^([\^_√])\{(.*)\}$/);if(!t)return;if(m&&m[1]!=='√'){const v=m[1]==='^'?-z*.38:z*.22;h+=`<tspan font-size="${z*.7}" dy="${v-dy}">${m[2]}</tspan>`;dy=v;}else{h+=`<tspan dy="${-dy}"${m?' text-decoration="overline"':''}>${m?'√'+m[2]:t}</tspan>`;dy=0;}});
+ return`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${an}" font-weight="500" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${h}</text>`;},
+Ar=(x,y,X,Y,c=K.a,w=3,d='')=>{const l=Math.hypot(X-x,Y-y);if(l<1.5)return'';const u=(X-x)/l,v=(Y-y)/l,h=Math.min(11,l*.6);return L(x,y,X-u*h*.7,Y-v*h*.7,c,w,d)+Po([[X,Y],[X-u*h-v*h*.45,Y-v*h+u*h*.45],[X-u*h+v*h*.45,Y-v*h-u*h*.45]],c);},
+As=(x,y,h,r=9)=>`<g data-h="${h}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K.a}" stroke-width="3.5"/></g>`;
+const paso=(r,n=5)=>{const p=10**Math.floor(Math.log10(r/n));return[1,2,5,10].map(k=>k*p).find(k=>r/k<=n)||10*p;};
+/* plano: {x0,x1,y0,y1} en unidades; caja en píxeles */
+const Pl=(o)=>{const{x0,x1,y0,y1}=o,b=o.b||[44,14,344,250],X=x=>b[0]+(x-x0)/(x1-x0)*b[2],Y=y=>b[1]+b[3]-(y-y0)/(y1-y0)*b[3];let s='';const px=o.px||paso(x1-x0),py=o.py||paso(y1-y0),ax=clamp(0,x0,x1),ay=clamp(0,y0,y1);
+ for(let i=Math.ceil(x0/px-1e-9);i*px<=x1+1e-9;i++){s+=L(X(i*px),b[1],X(i*px),b[1]+b[3],'#edf1f6',1);if(i||x0===0)s+=T(X(i*px),Math.min(Y(ay)+14,b[1]+b[3]+14),fm(i*px),K.g,10.5);}
+ for(let i=Math.ceil(y0/py-1e-9);i*py<=y1+1e-9;i++){s+=L(b[0],Y(i*py),b[0]+b[2],Y(i*py),'#edf1f6',1);if(i)s+=T(Math.max(X(ax)-5,b[0]-5),Y(i*py)+4,fm(i*py),K.g,10.5,'end');}
+ s+=L(b[0],Y(ay),b[0]+b[2],Y(ay),K.g,1.4)+L(X(ax),b[1],X(ax),b[1]+b[3],K.g,1.4);
+ if(o.xl)s+=T(b[0]+b[2],b[1]+b[3]+(y0<0?14:27),o.xl,K.g,11.5,'end');if(o.yl)s+=T(b[0]+4,b[1]+11,o.yl,K.g,11.5,'start');
+ const f=(g,c=K.a,w=2.6,e='',a=x0,z=x1)=>{let d='',on=false;for(let i=0;i<=160;i++){const x=a+(z-a)*i/160,y=g(x);if(!isFinite(y)||y<y0-(y1-y0)*.02||y>y1+(y1-y0)*.02){on=false;continue;}d+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=true;}return d?D(d,'none',c,w,e):'';};
+ return{X,Y,s,f,ix:p=>x0+(p-b[0])/b[2]*(x1-x0),iy:p=>y0+(b[1]+b[3]-p)/b[3]*(y1-y0)};};
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const base=e=>{const p={};e.p.forEach(q=>p[q.k]=q.v);return p;};
+/* parámetros: P(clave, rótulo, mín, máx, paso, valor, unidad, si) · O(clave, rótulo, opciones, valor) */
+const P=(k,l,a,b,st,v,u='',si)=>({k,l,a,b,st,v,u,si}),O=(k,l,o,v=0,si)=>({k,l,o,v,si});
+let nid=0;
+class Vista{
+ constructor(cont,e,p,op={}){this.e=e;this.p={...base(e),...p};this.op=op;this.id='s'+(++nid);this.s=e.ini?e.ini(this.p):{};
+  cont.innerHTML=`<div class="${op.fijo?'':'work'}"><div class="fig"><div class="calc" aria-live="off"></div><svg viewBox="0 0 400 300" role="img" aria-label="${e.t}"></svg><p class="ante"></p></div>${op.fijo?'':`<div class="panel"><div class="box cp"></div>${op.extra||''}</div>`}</div>`;
+  this.n={calc:cont.querySelector('.calc'),svg:cont.querySelector('svg'),ante:cont.querySelector('.ante'),cp:cont.querySelector('.cp')};
+  if(!op.fijo)this.ctrl();this.arrastre();this.pinta();}
+ ctrl(){const e=this.e,h=e.p.map(q=>`<div class="pa" data-p="${q.k}">`+(q.o?`<label id="${this.id+q.k}">${M(q.l)}</label><div class="sg" role="group" aria-labelledby="${this.id+q.k}">${q.o.map((t,i)=>`<button data-o="${i}">${M(t)}</button>`).join('')}</div>`:`<label for="${this.id+q.k}">${M(q.l)}</label><span class="nu"><input type="text" ${q.a<0?'':'inputmode="decimal"'} id="${this.id+q.k}" autocomplete="off">${q.u}</span><input type="range" min="${q.a}" max="${q.b}" step="${q.st}" aria-label="${q.l.replace(/[\^_√{}]/g,'')}">`)+'</div>').join('');
+  this.n.cp.innerHTML=h+`<div class="row" style="margin-top:8px">${(e.act||[]).map((a,i)=>`<button class="${i?'':'pri'}" data-a="${i}">${a[0]}</button>`).join('')}${e.an?'<button data-an>▶ Reproducir</button>':''}<button data-re>↺ Volver al inicio</button></div>`;
+  this.n.cp.querySelectorAll('.pa').forEach(n=>{const q=e.p.find(q=>q.k===n.dataset.p),r=n.querySelector('input[type=range]'),t=n.querySelector('input[type=text]');
+   n.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>this.pon(q.k,+b.dataset.o,1));
+   if(r){r.onpointerdown=()=>this.marca();r.onkeydown=()=>this.marca();r.oninput=()=>this.pon(q.k,+r.value);t.onchange=()=>{const v=parseFloat(t.value.replace(/[\s\u202f]/g,'').replace('−','-').replace(',','.'));if(isFinite(v))this.pon(q.k,clamp(q.st>=1&&q.ent!==0&&Number.isInteger(q.st)?Math.round(v):v,q.a,q.b),1);else this.pinta();};}});
+  this.n.cp.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{e.act[b.dataset.a][1](this.p,this.s);this.pinta();this.op.al?.(this);});
+  this.n.cp.querySelector('[data-re]').onclick=()=>{this.para();this.p={...base(e),...this.op.p0};this.s=e.ini?e.ini(this.p):{};this.ant=null;this.pinta();this.op.al?.(this);};
+  const an=this.n.cp.querySelector('[data-an]');if(an)an.onclick=()=>this.anima();}
+ marca(){this.para();this.ant={...this.p};}
+ pon(k,v,m){if(m)this.marca();if(!this.ant)this.ant={...this.p};if(this.p[k]===v)return this.pinta();this.p[k]=v;if(this.e.aj)this.e.aj(this.p,k);if(this.e.ini)this.s=this.e.ini(this.p,k,this.s)||this.s;this.pinta();this.op.al?.(this,k);}
+ para(){cancelAnimationFrame(this.raf);this.raf=0;const b=this.n.cp?.querySelector('[data-an]');if(b)b.textContent='▶ Reproducir';}
+ anima(){if(this.raf)return this.para();const q=this.e.p.find(q=>q.k===this.e.an);this.ant=null;const fin=this.e.fin?this.e.fin(this.p):q.b;if(quieto)return this.pon(q.k,fin);const dur=Math.min(6000,Math.max(1500,(fin-q.a)/q.st*260)),t0=performance.now(),b=this.n.cp.querySelector('[data-an]');b.textContent='❚❚ Pausar';
+  const f=t=>{if(!this.n.svg.isConnected)return;const u=clamp((t-t0)/dur,0,1),v=+(q.a+Math.round((fin-q.a)*u/q.st)*q.st).toFixed(6);if(v!==this.p[q.k])this.pon(q.k,v);this.ant=null;if(u<1)this.raf=requestAnimationFrame(f);else this.para();};this.raf=requestAnimationFrame(f);}
+ arrastre(){const s=this.n.svg;if(!this.e.mv||this.op.fijo)return;let h=null;s.addEventListener('pointerdown',ev=>{const g=ev.target.closest('[data-h]');if(!g)return;h=g.dataset.h;this.marca();try{s.setPointerCapture(ev.pointerId);}catch(_){}ev.preventDefault();});
+  s.addEventListener('pointermove',ev=>{if(!h)return;const b=s.getBoundingClientRect(),k=Math.min(b.width/400,b.height/300),x=(ev.clientX-b.left-(b.width-400*k)/2)/k,y=(ev.clientY-b.top-(b.height-300*k)/2)/k,q={...this.p};this.e.mv(h,x,y,this.p,this.s);
+   this.e.p.forEach(z=>{if(!z.o)this.p[z.k]=+clamp(Math.round(this.p[z.k]/z.st)*z.st,z.a,z.b).toFixed(6);});if(JSON.stringify(q)!==JSON.stringify(this.p)){if(this.e.aj)this.e.aj(this.p,h);this.pinta();this.op.al?.(this,h);}});
+  s.addEventListener('pointerup',()=>h=null);s.addEventListener('pointercancel',()=>h=null);}
+ pinta(){const{e,p,s,ant}=this,dif=ant&&JSON.stringify(ant)!==JSON.stringify(p);this.n.calc.innerHTML=M(e.calc(p,s));
+  this.n.svg.innerHTML=e.d(p,s,dif&&e.hu?`<g opacity=".8" stroke-dasharray="5 4">${e.hu(ant,p)}</g>`:'');
+  const v=e.val&&(dif?`Antes: ${e.val(ant)} → ahora: <b>${e.val(p)}</b>`:'');this.n.ante.innerHTML=v?M(v):(e.nota?M(e.nota):'');
+  if(this.n.cp)this.n.cp.querySelectorAll('.pa').forEach(n=>{const q=e.p.find(q=>q.k===n.dataset.p);n.hidden=q.si?!q.si(p):false;n.querySelectorAll('[data-o]').forEach(b=>{b.classList.toggle('on',+b.dataset.o===p[q.k]);b.setAttribute('aria-pressed',+b.dataset.o===p[q.k]);});const r=n.querySelector('input[type=range]');if(r){r.value=p[q.k];const t=n.querySelector('input[type=text]');t.value=fm(p[q.k],4);}});}
+}
+/* ---- página de escena ---- */
+let V=null;const app=$('app');
+function escena(i){const e=SIM.e[i];app.innerHTML=`<div class="hd"><h1>${e.t}</h1><p>${M(e.h)}</p><button id="pr">Modo proyector</button></div><div class="pred"><p><b>Antes de mover, predice:</b> ${M(e.pr[0])}</p><div class="row">${e.pr[1].map((o,j)=>`<button data-j="${j}">${M(o)}</button>`).join('')}</div><p class="ve" aria-live="polite" hidden></p></div><div id="v"></div>`;
+ const pr=app.querySelector('.pred'),ve=pr.querySelector('.ve');let el=-1,visto=false,hechas=new Set();
+ V=new Vista($('v'),e,{},{extra:`<div class="box mis"><h2>Misiones</h2><ul class="mi" aria-live="polite"></ul></div>${e.nota?`<p class="note">${M(e.nota)}</p>`:''}`,al:(v,k)=>{if(el>=0&&!visto&&(k===e.pr[3]||!e.p.some(q=>q.k===e.pr[3]))){visto=true;ve.innerHTML=(el===e.pr[2]?'<b class="k-t">Tu predicción se cumple.</b> ':'<b class="k-c">Ocurre algo distinto.</b> ')+M(e.pr[4]);pr.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===e.pr[2])b.classList.add('on');});}mis();}});
+ const mis=()=>{e.m.forEach((m,j)=>{if(m[1](V.p,V.s))hechas.add(j);});const u=e.m.findIndex((_,j)=>!hechas.has(j));app.querySelector('.mi').innerHTML=e.m.map((m,j)=>hechas.has(j)?`<li class="ok">✓ ${M(m[0])}</li>`:j===u?`<li>${M(m[0])}</li>`:'').join('')+(u<0?'<li><b>¡Todas cumplidas!</b> Prueba el Contrarreloj.</li>':'');};
+ app.querySelector('.mi').innerHTML=`<li>${M(e.m[0][0])}</li>`;
+ pr.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(visto)return;el=+b.dataset.j;pr.querySelectorAll('[data-j]').forEach(x=>x.classList.toggle('on',x===b));const q=e.p.find(q=>q.k===e.pr[3]);ve.hidden=false;ve.innerHTML=q?`Ahora compruébalo: cambia <b>${M(q.l)}</b>.`:'Ahora compruébalo en la escena.';});
+ $('pr').onclick=()=>{const a=document.body.classList.toggle('proy');$('pr').textContent=a?'Salir de proyector':'Modo proyector';};}
+/* ---- Contrarreloj ---- */
+const limpia=s=>M(s).replace(/<[^>]*>/g,'');
+function pregunta(){for(let t=0;t<60;t++){const q=el(SIM.g)();if(q.n!==undefined)return q;const vis=new Set([limpia(q.a)]),w=[];for(const x of q.w){const l=limpia(x[0]);if(!vis.has(l)){vis.add(l);w.push(x);}}if(w.length>=3)return{...q,w:w.slice(0,3)};}throw Error('sin pregunta');}
+function reto(){for(;;){const i=ri(0,SIM.e.length-1),e=SIM.e[i],m=el(e.m);const p=base(e);if(!m[1](p,e.ini?e.ini(p):{}))return{r:i,m};}}
+const RIT=[['Sin reloj',0],['Normal: 60 s',60],['Rápido: 30 s',30]];
+let J=null,tk=0;
+function leeMejor(){try{return+localStorage.getItem('orbita-'+SIM.id)||0;}catch(_){return 0;}}
+function juego(){clearInterval(tk);J=null;app.innerHTML=`<div class="jg"><div class="hd"><h1>Contrarreloj</h1><p>Ocho desafíos: alternativas, valores faltantes y retos en la escena. Acertar vale 100 puntos; la rapidez suma hasta 20.</p></div><div class="row">${RIT.map((r,i)=>`<button data-r="${i}" class="${i===1?'pri':''}">${r[0]}</button>`).join('')}</div><p class="note" style="margin-top:12px">El tiempo es por desafío. ${leeMejor()?'Tu mejor puntaje en este dispositivo: '+leeMejor()+'.':''}</p></div>`;
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{J={s:RIT[b.dataset.r][1],i:0,pt:0,ok:0,lista:[],prev:new Set()};sig();});}
+function sig(){clearInterval(tk);if(J.i>=8)return fin();const esR=J.i===2||J.i===6;let q;for(let t=0;t<25;t++){q=esR?reto():pregunta();const c=esR?q.m[0]:q.q;if(!J.prev.has(c)){J.prev.add(c);break;}}J.q=q;J.fin=false;J.t0=performance.now();
+ app.innerHTML=`<div class="jg"${esR?' style="max-width:1100px"':''}><div class="est"><span>Desafío ${J.i+1} de 8</span><span id="rl"></span><span>${J.pt} puntos</span></div>${J.s?'<div class="ba"><i id="bt" style="width:100%"></i></div>':''}<p class="q">${esR?'<b>Reto en la escena.</b> '+M(q.m[0]):M(q.q)}</p><div id="z"></div><div id="fb" aria-live="polite"></div></div>`;
+ if(esR){V=new Vista($('z'),SIM.e[q.r],{},{al:v=>{if(!J.fin&&q.m[1](v.p,v.s))res(true);}});$('fb').innerHTML='<div class="row"><button id="nose">No me sale, continuar</button></div>';$('nose').onclick=()=>res(false,0);}
+ else if(q.n!==undefined){$('z').innerHTML='<div class="val"><input id="in" type="text" autocomplete="off" aria-label="Tu respuesta" placeholder="Tu respuesta"><button class="pri" id="co">Comprobar</button></div>'+(q.pista?`<p class="note" style="margin-top:6px">${M(q.pista)}</p>`:'');const f=()=>{const v=parseFloat($('in').value.replace(/[\s\u202f]/g,'').replace('−','-').replace(',','.'));if(isFinite(v)&&!J.fin)res(Math.abs(v-q.n)<=(q.tol||1e-6)+1e-9,1);};$('co').onclick=f;$('in').onkeydown=e=>{if(e.key==='Enter')f();};}
+ else{const os=bara([[q.a],...q.w]);$('z').innerHTML='<div class="ops">'+os.map((o,i)=>`<button data-i="${i}">${M(o[0])}</button>`).join('')+'</div>';app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(J.fin)return;const o=os[b.dataset.i];if(o[0]!==q.a)b.classList.add('mal');res(o[0]===q.a,1,o);});J.os=os;}
+ if(J.s){const f=()=>{const r=J.s-(performance.now()-J.t0)/1000;if(!$('bt'))return clearInterval(tk);$('bt').style.width=Math.max(0,r/J.s*100)+'%';$('rl').textContent=Math.max(0,Math.ceil(r))+' s';if(r<=0&&!J.fin)res(false,2);};tk=setInterval(f,200);f();}else $('rl').textContent='Sin reloj';}
+function res(ok,mod,o){J.fin=true;clearInterval(tk);const q=J.q,esR=!!q.m,u=J.s?Math.max(0,1-(performance.now()-J.t0)/1000/J.s):0,g=ok?100+Math.round(20*u):0;J.pt+=g;J.ok+=ok;J.i++;
+ if(J.os&&!esR&&q.a!==undefined)app.querySelectorAll('[data-i]').forEach(b=>{b.disabled=true;if(J.os[b.dataset.i][0]===q.a)b.classList.add('bien');});if($('co'))$('co').disabled=true;
+ const er=!ok&&o&&o[1],see=(!ok&&o&&o[2])||q.see;
+ $('fb').innerHTML=`<div class="fb"><p><b class="k-${ok?'t':'c'}">${ok?'¡Correcto! +'+g:mod===2?'Se acabó el tiempo.':esR?'Queda pendiente.':'Todavía no.'}</b> ${er?M(o[1])+' ':''}${q.ex?M(q.ex):esR&&!ok?'Puedes intentarlo con calma en la pestaña «'+SIM.e[q.r].t+'».':''}</p></div>${see?`<p class="note" style="margin-bottom:6px">${!ok&&o&&o[2]?'Mira lo que ocurre con tu respuesta:':'Míralo en la escena:'}</p><div id="se"></div>`:''}<div class="row" style="margin-top:12px"><button class="pri" id="sg">${J.i<8?'Siguiente desafío':'Ver resultado'}</button></div>`;
+ if(see)new Vista($('se'),SIM.e[see[0]],see[1],{fijo:1});$('sg').onclick=sig;$('sg').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'});}
+function fin(){let b=leeMejor();const rec=J.pt>b;if(rec)try{localStorage.setItem('orbita-'+SIM.id,J.pt);}catch(_){}
+ app.innerHTML=`<div class="jg"><h1>Resultado</h1><p class="big" style="margin:14px 0">${J.pt} puntos</p><p>${J.ok} de 8 desafíos correctos. ${rec&&b?'¡Nuevo mejor puntaje!':b?'Tu mejor puntaje: '+Math.max(b,J.pt)+'.':''}</p><div class="row" style="margin-top:16px"><button class="pri" id="ot">Jugar otra vez</button></div></div>`;$('ot').onclick=juego;}
+
+/* ===== Escenas y preguntas de este tema ===== */
+const sg=(v,d=2)=>(v<0?' − ':' + ')+fm(Math.abs(v),d),G=9.8;
+const cho=p=>{const t=Math.tan(rad(p.a)),a=-G/(2*p.v**2*Math.cos(rad(p.a))**2),x=-t/(2*a);return{a,b:t,x,y:p.h+t*x/2,z:(-t-Math.sqrt(t*t-4*a*p.h))/(2*a)};};
+const can=p=>`${p.a===1?'':p.a===-1?'−':fm(p.a)}${p.d?`(x${p.d>0?' − ':' + '}${fm(Math.abs(p.d))})^{2}`:'x^{2}'}${p.e?sg(p.e):''}`;
+const OBJ=[['Puente',-.2,2,4],['Antena',.3,-1,-3],['Fuente',-.8,-2,5]];
+const kio=p=>{const f=x=>(x-p.c)*Math.max(0,100-p.m*(x-500)/50),M0=500+5000/p.m,xo=Math.max(500,(p.c+M0)/2),A=p.m/50,B=100+10*p.m,q=x=>(x-p.c)*(B-A*x);const mx=q(xo),dd=(mx-p.g*1000)/A;return{f,M0,xo,mx,i:dd<0?null:[Math.max(500,xo-Math.sqrt(dd)),xo+Math.sqrt(dd)]};};
+const SIM={id:'parabola',e:[
+{t:'Chorro de agua',h:'Orienta la manguera para que el agua caiga en el balde.',an:'a',
+ p:[P('a','Ángulo',15,80,1,50,'°'),P('v','Rapidez del agua',4,14,.5,8,'m/s'),P('h','Altura de la manguera',0,3,.1,1,'m'),P('m','Distancia al balde',2,20,.5,10,'m')],
+ pr:['Si apuntas casi hacia arriba (80°), ¿el agua llega más lejos que con 45°?',['Sí, sube más y llega más lejos','No, sube más pero cae más cerca','Llega igual'],1,'a','Con 80° casi toda la rapidez se gasta en subir y avanza poco.'],
+ calc:p=>{const q=cho(p);return`y = [c:${fm(q.a,3)}]x^{2} + ${fm(q.b)}x + [t:${fm(p.h)}]<small>${M(`[v:Vértice (${fm(q.x)}; ${fm(q.y)})]: altura máxima · [a:Corte x ≈ ${fm(q.z)} m]: alcance`)}</small>`;},val:p=>{const q=cho(p);return`alcance ${fm(q.z)} m, altura máxima ${fm(q.y)} m`;},
+ d(p,s,g){const z=Pl({x0:0,x1:24,y0:0,y1:14.4,px:4,py:2,b:[34,14,356,213.6],xl:'metros'}),q=cho(p),f=x=>q.a*x*x+q.b*x+p.h;let r=z.s+g+z.f(f,K.a,4,'',0,q.z);r+=L(z.X(q.x),z.Y(q.y),z.X(q.x),z.Y(0),K.v,1.4,'4 4')+C(z.X(q.x),z.Y(q.y),5,K.v)+T(z.X(q.x),z.Y(q.y)-9,`${fm(q.y)} m`,K.v,13);
+  const m=z.X(p.m),y=z.Y(0),ok=Math.abs(q.z-p.m)<=.3;r+=D(`M${m-9} ${y-15}L${m-6} ${y}H${m+6}L${m+9} ${y-15}Z`,ok?'#8dbdea':'#fbe4da',K.c,2)+T(m,y+31,ok?'¡Adentro!':'balde',ok?K.t:K.c,13)+C(z.X(q.z),y,4.5,K.a)+L(z.X(0),y,z.X(0),z.Y(p.h),K.t,5)+Ar(z.X(0),z.Y(p.h),z.X(0)+30*Math.cos(rad(p.a)),z.Y(p.h)-30*Math.sin(rad(p.a)),K.n,4);return r;},
+ hu(a){const z=Pl({x0:0,x1:24,y0:0,y1:14.4,b:[34,14,356,213.6]}),q=cho(a);return z.f(x=>q.a*x*x+q.b*x+a.h,K.g,2,'',0,q.z);},
+ m:[['Acierta en el balde.',p=>Math.abs(cho(p).z-p.m)<=.3],['Logra que el agua supere los 8 m de altura.',p=>cho(p).y>8],['Acierta en un balde a 15 m o más.',p=>p.m>=15&&Math.abs(cho(p).z-p.m)<=.3]],nota:'Modelo sin roce del aire, con g = 9,8 m/s².'},
+{t:'Moldear la parábola',h:'Mueve el vértice con el dedo y cambia la abertura hasta calzar con el objeto.',mv(h,x,y,p){const z=this.pl();p.d=z.ix(x);p.e=z.iy(y);},
+ p:[P('a','Abertura a',-2,2,.1,.5),P('d','Horizontal d',-6,6,.5,0),P('e','Vertical e',-5,6,.5,0),O('o','Objeto por calzar',OBJ.map(o=>o[0]))],
+ pr:['En y = (x − 3)^{2}, ¿hacia dónde se movió la parábola?',['3 a la izquierda','3 a la derecha','3 hacia abajo'],1,'d','x − 3 vale 0 cuando x = 3: el vértice está a la derecha.'],
+ pl:()=>Pl({x0:-8,x1:8,y0:-6,y1:7,px:2,py:2,b:[14,8,372,284]}),
+ calc:p=>p.a?`y = [c:a](x − [t:d])^{2} + [v:e] → [a:y = ${can(p)}]<small>Vértice (${fm(p.d)}; ${fm(p.e)}) · Desarrollada: y = ${fm(p.a)}x²${sg(-2*p.a*p.d)}x${sg(p.a*p.d**2+p.e)}</small>`:`Con a = 0 ya no hay parábola: y = ${fm(p.e)}<small>Es una recta horizontal</small>`,val:p=>`y = ${p.a?can(p):fm(p.e)}`,
+ d(p,s,g){const z=this.pl(),o=OBJ[p.o],ok=p.a===o[1]&&p.d===o[2]&&p.e===o[3];return z.s+z.f(x=>o[1]*(x-o[2])**2+o[3],'#efb7a1',11)+T(z.X(o[2])+(o[2]>0?0:0),z.Y(o[3])+(o[1]<0?-14:26),ok?'¡Calza!':o[0],ok?K.t:K.c,14)+g+z.f(x=>p.a*(x-p.d)**2+p.e,K.a,3.5)+L(z.X(p.d),8,z.X(p.d),292,K.t,1.2,'5 5')+As(z.X(p.d),z.Y(p.e),'v');},
+ hu(a){return this.pl().f(x=>a.a*(x-a.d)**2+a.e,K.g,2);},
+ m:[['Calza la parábola con el puente.',p=>p.o===0&&p.a===-.2&&p.d===2&&p.e===4],['Logra una parábola hacia abajo que toque el eje X una sola vez.',p=>p.a<0&&p.e===0],['Logra una parábola que no toque el eje X.',p=>p.a*p.e>0]]},
+{t:'El kiosco',h:'Subir el precio deja más ganancia por unidad, pero compran menos personas.',an:'x',
+ p:[P('x','Precio',500,3000,50,700),P('c','Costo por unidad',200,600,50,300),P('m','Clientes perdidos por cada 50 de aumento',2,6,1,3),P('g','Meta de ganancia (miles)',10,150,5,30)],
+ pr:['¿Ganas siempre más si subes el precio?',['Sí, siempre','No, hay un precio ideal','No, conviene el más bajo'],1,'x','La ganancia sube hasta un máximo y luego baja: es una parábola.'],
+ calc:p=>{const q=kio(p),n=Math.max(0,100-p.m*(p.x-500)/50);return`([t:${fm(p.x)}] − [c:${p.c}]) · [v:${fm(n)}] = [a:${fm(q.f(p.x))}] pesos<small>Precio ideal ≈ ${fm(q.xo,0)} · Meta: ${q.i?`ganancia ≥ ${p.g} mil entre ${fm(q.i[0],0)} y ${fm(q.i[1],0)} pesos`:`ningún precio alcanza ${p.g} mil`}</small>`;},val:p=>`ganancia ${fm(kio(p).f(p.x))} pesos`,
+ pl(p){return Pl({x0:0,x1:3000,y0:0,y1:Math.max(kio(p).mx/1000,p.g)*1.12,px:500,b:[36,14,338,240],xl:'precio (pesos)',yl:'ganancia (miles de pesos)'});},
+ d(p,s,g){const z=this.pl(p),q=kio(p);let r=z.s;if(q.i)r+=R(z.X(q.i[0]),14,z.X(q.i[1])-z.X(q.i[0]),240,'#14795a22');r+=L(36,z.Y(p.g),374,z.Y(p.g),K.t,1.6,'5 4')+T(372,z.Y(p.g)-5,'meta',K.t,12,'end')+g+z.f(x=>q.f(x)/1000,K.a,3.5,'',500,Math.min(3000,q.M0));r+=C(z.X(q.xo),z.Y(q.mx/1000),4.5,K.v)+T(z.X(q.xo),z.Y(q.mx/1000)+20,'máximo',K.v,12)+L(z.X(p.x),z.Y(0),z.X(p.x),z.Y(q.f(p.x)/1000),K.c,2,'3 3')+C(z.X(p.x),z.Y(q.f(p.x)/1000),6.5,K.c,'#fff',2);return r;},
+ hu(a,p){const q=kio(a);return this.pl(p).f(x=>q.f(x)/1000,K.g,2,'',500,Math.min(3000,q.M0));},
+ m:[['Encuentra el precio que deja la mayor ganancia.',p=>Math.abs(p.x-kio(p).xo)<=25.01],['Fija una meta que ningún precio pueda alcanzar.',p=>!kio(p).i],['Con costo 200, cumple una meta de 60 mil o más.',p=>p.c===200&&p.g>=60&&kio(p).f(p.x)>=p.g*1000]],nota:'Datos inventados: a 500 pesos compran 100 personas. La zona verde muestra los precios que cumplen la inecuación.'}
+],g:[
+()=>{const d=el([-5,-4,-3,-2,2,3,4,5]),e=el([-4,-3,-2,1,2,3]);const f=(a,b)=>`(${fm(a)}; ${fm(b)})`;return{q:`¿Cuál es el vértice de y = ${can({a:1,d,e})}?`,a:f(d,e),w:[[f(-d,e),'El signo dentro del paréntesis se lee al revés: busca el x que lo hace 0.',[1,{a:1,d:-d,e}]],[f(d,-e),'El valor e se suma tal como aparece.',[1,{a:1,d,e:-e}]],[f(e,d),'La primera coordenada sale del paréntesis.']],ex:`El paréntesis vale 0 cuando x = ${fm(d)}.`,see:[1,{a:1,d,e}]};},
+()=>{const a=el([.2,.5,2]),b=el([-.2,-.5,-2]);return{q:'¿Cuál de estas parábolas es la más abierta y se abre hacia abajo?',a:'y = −0,2x^{2}',w:[['y = 0,2x^{2}','Es la más abierta, pero hacia arriba.',[1,{a:.2,d:0,e:0}]],['y = −2x^{2}','Se abre hacia abajo, pero es la más angosta.',[1,{a:-2,d:0,e:0}]],['y = −0,5x^{2}','Hay otra con a más cercano a 0.',[1,{a:-.5,d:0,e:0}]]],ex:'Mientras más cerca de 0 está a, más abierta es.',see:[1,{a:-.2,d:0,e:0}]};},
+()=>{const r=ri(1,4),s=r+2*ri(1,3);return{q:`Una parábola corta el eje X en ${r} y en ${s}. ¿Cuál es la coordenada x del vértice?`,n:(r+s)/2,ex:`Está al medio: (${r} + ${s}) : 2 = ${fm((r+s)/2)}.`};},
+()=>{const t=ri(1,4),v=10*t,h=5*t*t;return{q:`La altura de un chorro es h = ${v}t − 5t^{2} (metros y segundos). ¿Cuál es su altura máxima, en metros?`,n:h,ex:`El vértice está en t = ${t}: h = ${v} · ${t} − 5 · ${t*t} = ${h}.`};},
+()=>{const r=ri(-4,0),s=ri(1,5);return{q:`¿Para qué valores de x se cumple (x${r?sg(-r):''})(x${sg(-s)}) < 0?`,a:`${fm(r)} < x < ${s}`,w:[[`x < ${fm(r)} o x > ${s}`,'Ahí la parábola está sobre el eje X.'],[`x < ${s}`,'Falta el otro extremo.'],[`x > ${fm(r)}`,'Falta el otro extremo.']],ex:'La parábola se abre hacia arriba: es negativa entre sus dos cortes.'};}
+]};
+
+/* ---- navegación ---- */
+const tabs=$('tabs');tabs.innerHTML=SIM.e.map((e,i)=>`<a href="#e${i+1}">${e.t}</a>`).join('')+'<a href="#juego">⏱ Contrarreloj</a>';
+function ruta(){clearInterval(tk);V?.para();document.body.classList.remove('proy');const h=location.hash.slice(1),i=h==='juego'?SIM.e.length:clamp((+h.slice(1)||1)-1,0,SIM.e.length-1);[...tabs.children].forEach((a,j)=>{a.classList.toggle('on',i===j);if(i===j){a.setAttribute('aria-current','page');tabs.scrollLeft=a.offsetLeft-tabs.offsetLeft-40;}else a.removeAttribute('aria-current');});if(i===SIM.e.length)juego();else escena(i);}
+addEventListener('hashchange',ruta);ruta();
+}
+</script>
+</body>
+</html>

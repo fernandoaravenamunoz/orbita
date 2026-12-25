@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cambio porcentual constante · Órbita Matemática</title>
+<meta name="description" content="Compara sumar siempre lo mismo con crecer un porcentaje, retira dados al azar y observa cómo se enfría un café. Incluye modo Contrarreloj.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16202b;--mut:#5b6675;--line:#dde4ec;--band:#163a5f;--card:#f2f6fb;--sel:#378ADD;--a:#1f6fbd;--c:#b8431b;--t:#14795a;--v:#5a51c4;--m:#8f5a10}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(22px,3vw,32px)}h2{font-size:17px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--mut)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+button.on{border-color:var(--sel);color:var(--a);background:#e8f1fb;font-weight:500}button.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.top{background:#EAF2FB;color:#163a5f;border-bottom:3px solid #378ADD;padding:12px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;flex-wrap:wrap}
+.volver{color:#163a5f;text-decoration:none;font-size:14px;font-weight:500;padding:9px 12px;border:1px solid rgba(22,58,95,.35);border-radius:999px;background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}.tabs a{color:#163a5f;text-decoration:none;padding:9px 12px;border-radius:999px;font-size:15px}
+.tabs a:hover{background:rgba(22,58,95,.08)}.tabs a.on{background:#163a5f;color:#fff}
+main{padding:clamp(14px,2.4vw,32px) max(4vw,14px);max-width:1320px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:12px}.hd p{color:var(--mut);flex:1 1 280px}
+.pred{background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.pred p{flex:1 1 260px;font-size:15px}
+.pred button{font-size:14px;min-height:40px;padding:4px 12px}.pred .ve{flex:1 1 100%;font-size:15px}
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:20px;align-items:start}
+.fig{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.calc{padding:9px 12px;background:#f7fafd;border-bottom:1px solid var(--line);font-size:16px;line-height:1.65;font-weight:500}.calc small{font-size:13px;color:var(--mut);font-weight:400;display:block;line-height:1.4}
+.fig svg{display:block;width:100%;height:auto;max-height:66vh;touch-action:pan-y}.fig [data-h]{cursor:grab;touch-action:none}
+.ante{font-size:13px;color:var(--mut);padding:4px 12px 7px;min-height:28px}
+.panel{display:flex;flex-direction:column;gap:12px}.box{background:var(--card);border-radius:14px;padding:12px 14px}
+.pa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:4px 0}.pa label{font-size:14px}.pa .nu{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mut)}
+.pa input[type=text]{width:74px;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;text-align:right;background:#fff;color:var(--ink);font-size:16px;font-weight:500}
+.pa input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--sel)}.pa .sg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.pa .sg button{font-size:14px;min-height:40px;padding:3px 11px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:0 1 auto;font-size:15px}
+.mi{list-style:none;margin:6px 0 0;padding:0;font-size:15px}.mi li.ok{color:var(--t)}.note{font-size:13px;color:var(--mut)}
+sup,sub{font-size:.7em;line-height:0}.rz{border-top:1.5px solid currentColor;padding:0 2px 0 1px;margin-left:-1px}.fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.12;margin:0 .12em;font-size:.88em}.fx>span:first-child{border-bottom:1.5px solid currentColor}.fx>span{padding:0 .2em}
+.k-a{color:var(--a)}.k-c{color:var(--c)}.k-t{color:var(--t)}.k-v{color:var(--v)}.k-m{color:var(--m)}.k-a,.k-c,.k-t,.k-v,.k-m{font-weight:600}
+.jg{max-width:820px;margin:0 auto}.jg .q{font-size:19px;font-weight:500;margin:14px 0;line-height:1.5}.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ops button{font-size:17px;min-height:54px;text-align:left}
+.ops .bien{border-color:var(--t);background:#e5f4ee;opacity:1}.ops .mal{border-color:var(--c);background:#fbece6}
+.ba{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.ba i{display:block;height:100%;background:var(--sel)}
+.fb{border-radius:14px;padding:12px 14px;margin:14px 0;background:var(--card)}.est{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mut)}
+.jg .val{display:flex;gap:8px;flex-wrap:wrap}.jg .val input{width:150px;min-height:48px;border:1px solid var(--mut);border-radius:10px;padding:4px 12px;font-size:18px}
+.big{font-size:44px;font-weight:600;color:var(--band);line-height:1.1}
+.proy .pred,.proy .mis,.proy .hd p,.proy .pie-sim{display:none}.proy .work{grid-template-columns:minmax(0,1fr)}.proy .calc{font-size:26px}.proy .fig svg{max-height:62vh}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr);gap:12px}.fig{position:sticky;top:0;z-index:3;box-shadow:0 6px 14px -10px rgba(22,58,95,.5)}.fig svg{max-height:42vh}.calc{font-size:15px;padding:7px 10px}.tabs a{font-size:14px;padding:10px 9px}.jg .fig{position:static}}
+@media(max-width:430px){.ops{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:480px){.fig{position:static!important}}
+[hidden]{display:none!important}
+@media(max-width:860px){.top{padding:8px 12px;gap:6px}.brand{font-size:16px;flex-wrap:nowrap;width:100%}.brand svg{flex:none}.brand span{flex:1 1 auto}.volver{flex:none;margin-left:auto;font-size:13px;padding:10px 11px;white-space:nowrap}.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.tabs a{flex:none}.hd h1,#pr{display:none}.jg .hd h1{display:block}.hd{margin-bottom:8px}.hd p{font-size:14px;line-height:1.4}.pred{padding:8px 11px;gap:6px;margin-bottom:8px}.pred p{font-size:14px;line-height:1.4}.pred button{font-size:13px;padding:3px 10px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#163a5f" stroke-width="3" aria-hidden="true"><circle cx="32" cy="32" r="13"/><ellipse cx="32" cy="32" rx="28" ry="9" transform="rotate(-20 32 32)"/></svg><span>Cambio porcentual constante</span><a class="volver" href="../index.html#simulaciones" target="_top">← Órbita Matemática</a></div>
+<nav class="tabs" id="tabs" aria-label="Escenas"></nav>
+</header>
+<main id="app"></main>
+<footer class="pie-sim" style="background:#EAF2FB;color:#163a5f;border-top:3px solid #378ADD;padding:18px max(4vw,16px);font:400 14px/1.55 Lexend,system-ui,sans-serif;margin-top:24px"><strong style="font-weight:600;font-size:15.5px">Fernando J. Aravena Muñoz</strong><br>Licenciado en ciencias exactas<br>Profesor de matemáticas y física<br><span style="color:#5b6675">Temuco, Chile</span></footer>
+<script>
+{
+/* ===== Motor común de las simulaciones de Órbita ===== */
+const $=id=>document.getElementById(id),K={a:'#1f6fbd',c:'#b8431b',t:'#14795a',v:'#5a51c4',m:'#8f5a10',g:'#5b6675',l:'#dde4ec',n:'#163a5f',k:'#16202b'};
+const PI=Math.PI,rad=g=>g*PI/180,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),sum=(n,f)=>{let s=0;for(let i=0;i<n;i++)s+=f(i);return s;};
+/* números con coma decimal y miles separados */
+const fm=(x,d=2)=>{if(!isFinite(x))return'—';let s=Math.abs(+(+x).toFixed(d)),t=s.toFixed(d);if(d)t=t.replace(/\.?0+$/,'');let[e,q]=t.split('.');e=e.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return(x<0&&s?'−':'')+e+(q?','+q:'');};
+const ig=(x,d=2)=>Math.abs(x-+(+x).toFixed(d))<1e-9?'=':'≈';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),el=a=>a[ri(0,a.length-1)],bara=a=>{a=[...a];for(let i=a.length;i>1;){const j=ri(0,--i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const comb=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);},fac=n=>n<2?1:n*fac(n-1),bin=(n,k,p)=>comb(n,k)*p**k*(1-p)**(n-k);
+/* marcado: ^{}, _{}, √{}, f{a|b}, [a:texto en color] */
+const M=s=>{s=String(s);let u;do{u=s;s=s.replace(/f\{([^{}|]*)\|([^{}]*)\}/g,'<span class="fx"><span>$1</span><span>$2</span></span>').replace(/√\{([^{}]*)\}/g,'√<span class="rz">$1</span>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>');}while(u!==s);return s.replace(/\[([actvm]):([^\]]*)\]/g,'<span class="k-$1">$2</span>');};
+/* dibujo SVG */
+const L=(x,y,X,Y,c=K.k,w=2,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`,
+R=(x,y,w,h,f='none',s='none',q=1.5,e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${s}" stroke-width="${q}" ${e}/>`,
+C=(x,y,r,f='none',s='none',w=1.5,e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`,
+El=(x,y,a,b,f='none',s='none',w=1.5,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`,
+D=(d,f='none',s='none',w=2,e='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`,
+Po=(p,f,s,w,e)=>D('M'+p.map(q=>q.slice(0,2).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z',f,s,w,e),Li=(p,s,w,e)=>D('M'+p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L'),'none',s,w,e),
+T=(x,y,s,c=K.k,z=14,an='middle')=>{let h='',dy=0;String(s).split(/([\^_√]\{[^{}]*\})/).forEach(t=>{const m=t.match(/^([\^_√])\{(.*)\}$/);if(!t)return;if(m&&m[1]!=='√'){const v=m[1]==='^'?-z*.38:z*.22;h+=`<tspan font-size="${z*.7}" dy="${v-dy}">${m[2]}</tspan>`;dy=v;}else{h+=`<tspan dy="${-dy}"${m?' text-decoration="overline"':''}>${m?'√'+m[2]:t}</tspan>`;dy=0;}});
+ return`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${an}" font-weight="500" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${h}</text>`;},
+Ar=(x,y,X,Y,c=K.a,w=3,d='')=>{const l=Math.hypot(X-x,Y-y);if(l<1.5)return'';const u=(X-x)/l,v=(Y-y)/l,h=Math.min(11,l*.6);return L(x,y,X-u*h*.7,Y-v*h*.7,c,w,d)+Po([[X,Y],[X-u*h-v*h*.45,Y-v*h+u*h*.45],[X-u*h+v*h*.45,Y-v*h-u*h*.45]],c);},
+As=(x,y,h,r=9)=>`<g data-h="${h}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K.a}" stroke-width="3.5"/></g>`;
+const paso=(r,n=5)=>{const p=10**Math.floor(Math.log10(r/n));return[1,2,5,10].map(k=>k*p).find(k=>r/k<=n)||10*p;};
+/* plano: {x0,x1,y0,y1} en unidades; caja en píxeles */
+const Pl=(o)=>{const{x0,x1,y0,y1}=o,b=o.b||[44,14,344,250],X=x=>b[0]+(x-x0)/(x1-x0)*b[2],Y=y=>b[1]+b[3]-(y-y0)/(y1-y0)*b[3];let s='';const px=o.px||paso(x1-x0),py=o.py||paso(y1-y0),ax=clamp(0,x0,x1),ay=clamp(0,y0,y1);
+ for(let i=Math.ceil(x0/px-1e-9);i*px<=x1+1e-9;i++){s+=L(X(i*px),b[1],X(i*px),b[1]+b[3],'#edf1f6',1);if(i||x0===0)s+=T(X(i*px),Math.min(Y(ay)+14,b[1]+b[3]+14),fm(i*px),K.g,10.5);}
+ for(let i=Math.ceil(y0/py-1e-9);i*py<=y1+1e-9;i++){s+=L(b[0],Y(i*py),b[0]+b[2],Y(i*py),'#edf1f6',1);if(i)s+=T(Math.max(X(ax)-5,b[0]-5),Y(i*py)+4,fm(i*py),K.g,10.5,'end');}
+ s+=L(b[0],Y(ay),b[0]+b[2],Y(ay),K.g,1.4)+L(X(ax),b[1],X(ax),b[1]+b[3],K.g,1.4);
+ if(o.xl)s+=T(b[0]+b[2],b[1]+b[3]+(y0<0?14:27),o.xl,K.g,11.5,'end');if(o.yl)s+=T(b[0]+4,b[1]+11,o.yl,K.g,11.5,'start');
+ const f=(g,c=K.a,w=2.6,e='',a=x0,z=x1)=>{let d='',on=false;for(let i=0;i<=160;i++){const x=a+(z-a)*i/160,y=g(x);if(!isFinite(y)||y<y0-(y1-y0)*.02||y>y1+(y1-y0)*.02){on=false;continue;}d+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=true;}return d?D(d,'none',c,w,e):'';};
+ return{X,Y,s,f,ix:p=>x0+(p-b[0])/b[2]*(x1-x0),iy:p=>y0+(b[1]+b[3]-p)/b[3]*(y1-y0)};};
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const base=e=>{const p={};e.p.forEach(q=>p[q.k]=q.v);return p;};
+/* parámetros: P(clave, rótulo, mín, máx, paso, valor, unidad, si) · O(clave, rótulo, opciones, valor) */
+const P=(k,l,a,b,st,v,u='',si)=>({k,l,a,b,st,v,u,si}),O=(k,l,o,v=0,si)=>({k,l,o,v,si});
+let nid=0;
+class Vista{
+ constructor(cont,e,p,op={}){this.e=e;this.p={...base(e),...p};this.op=op;this.id='s'+(++nid);this.s=e.ini?e.ini(this.p):{};
+  cont.innerHTML=`<div class="${op.fijo?'':'work'}"><div class="fig"><div class="calc" aria-live="off"></div><svg viewBox="0 0 400 300" role="img" aria-label="${e.t}"></svg><p class="ante"></p></div>${op.fijo?'':`<div class="panel"><div class="box cp"></div>${op.extra||''}</div>`}</div>`;
+  this.n={calc:cont.querySelector('.calc'),svg:cont.querySelector('svg'),ante:cont.querySelector('.ante'),cp:cont.querySelector('.cp')};
+  if(!op.fijo)this.ctrl();this.arrastre();this.pinta();}
+ ctrl(){const e=this.e,h=e.p.map(q=>`<div class="pa" data-p="${q.k}">`+(q.o?`<label id="${this.id+q.k}">${M(q.l)}</label><div class="sg" role="group" aria-labelledby="${this.id+q.k}">${q.o.map((t,i)=>`<button data-o="${i}">${M(t)}</button>`).join('')}</div>`:`<label for="${this.id+q.k}">${M(q.l)}</label><span class="nu"><input type="text" ${q.a<0?'':'inputmode="decimal"'} id="${this.id+q.k}" autocomplete="off">${q.u}</span><input type="range" min="${q.a}" max="${q.b}" step="${q.st}" aria-label="${q.l.replace(/[\^_√{}]/g,'')}">`)+'</div>').join('');
+  this.n.cp.innerHTML=h+`<div class="row" style="margin-top:8px">${(e.act||[]).map((a,i)=>`<button class="${i?'':'pri'}" data-a="${i}">${a[0]}</button>`).join('')}${e.an?'<button data-an>▶ Reproducir</button>':''}<button data-re>↺ Volver al inicio</button></div>`;
+  this.n.cp.querySelectorAll('.pa').forEach(n=>{const q=e.p.find(q=>q.k===n.dataset.p),r=n.querySelector('input[type=range]'),t=n.querySelector('input[type=text]');
+   n.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>this.pon(q.k,+b.dataset.o,1));
+   if(r){r.onpointerdown=()=>this.marca();r.onkeydown=()=>this.marca();r.oninput=()=>this.pon(q.k,+r.value);t.onchange=()=>{const v=parseFloat(t.value.replace(/[\s\u202f]/g,'').replace('−','-').replace(',','.'));if(isFinite(v))this.pon(q.k,clamp(q.st>=1&&q.ent!==0&&Number.isInteger(q.st)?Math.round(v):v,q.a,q.b),1);else this.pinta();};}});
+  this.n.cp.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{e.act[b.dataset.a][1](this.p,this.s);this.pinta();this.op.al?.(this);});
+  this.n.cp.querySelector('[data-re]').onclick=()=>{this.para();this.p={...base(e),...this.op.p0};this.s=e.ini?e.ini(this.p):{};this.ant=null;this.pinta();this.op.al?.(this);};
+  const an=this.n.cp.querySelector('[data-an]');if(an)an.onclick=()=>this.anima();}
+ marca(){this.para();this.ant={...this.p};}
+ pon(k,v,m){if(m)this.marca();if(!this.ant)this.ant={...this.p};if(this.p[k]===v)return this.pinta();this.p[k]=v;if(this.e.aj)this.e.aj(this.p,k);if(this.e.ini)this.s=this.e.ini(this.p,k,this.s)||this.s;this.pinta();this.op.al?.(this,k);}
+ para(){cancelAnimationFrame(this.raf);this.raf=0;const b=this.n.cp?.querySelector('[data-an]');if(b)b.textContent='▶ Reproducir';}
+ anima(){if(this.raf)return this.para();const q=this.e.p.find(q=>q.k===this.e.an);this.ant=null;const fin=this.e.fin?this.e.fin(this.p):q.b;if(quieto)return this.pon(q.k,fin);const dur=Math.min(6000,Math.max(1500,(fin-q.a)/q.st*260)),t0=performance.now(),b=this.n.cp.querySelector('[data-an]');b.textContent='❚❚ Pausar';
+  const f=t=>{if(!this.n.svg.isConnected)return;const u=clamp((t-t0)/dur,0,1),v=+(q.a+Math.round((fin-q.a)*u/q.st)*q.st).toFixed(6);if(v!==this.p[q.k])this.pon(q.k,v);this.ant=null;if(u<1)this.raf=requestAnimationFrame(f);else this.para();};this.raf=requestAnimationFrame(f);}
+ arrastre(){const s=this.n.svg;if(!this.e.mv||this.op.fijo)return;let h=null;s.addEventListener('pointerdown',ev=>{const g=ev.target.closest('[data-h]');if(!g)return;h=g.dataset.h;this.marca();try{s.setPointerCapture(ev.pointerId);}catch(_){}ev.preventDefault();});
+  s.addEventListener('pointermove',ev=>{if(!h)return;const b=s.getBoundingClientRect(),k=Math.min(b.width/400,b.height/300),x=(ev.clientX-b.left-(b.width-400*k)/2)/k,y=(ev.clientY-b.top-(b.height-300*k)/2)/k,q={...this.p};this.e.mv(h,x,y,this.p,this.s);
+   this.e.p.forEach(z=>{if(!z.o)this.p[z.k]=+clamp(Math.round(this.p[z.k]/z.st)*z.st,z.a,z.b).toFixed(6);});if(JSON.stringify(q)!==JSON.stringify(this.p)){if(this.e.aj)this.e.aj(this.p,h);this.pinta();this.op.al?.(this,h);}});
+  s.addEventListener('pointerup',()=>h=null);s.addEventListener('pointercancel',()=>h=null);}
+ pinta(){const{e,p,s,ant}=this,dif=ant&&JSON.stringify(ant)!==JSON.stringify(p);this.n.calc.innerHTML=M(e.calc(p,s));
+  this.n.svg.innerHTML=e.d(p,s,dif&&e.hu?`<g opacity=".8" stroke-dasharray="5 4">${e.hu(ant,p)}</g>`:'');
+  const v=e.val&&(dif?`Antes: ${e.val(ant)} → ahora: <b>${e.val(p)}</b>`:'');this.n.ante.innerHTML=v?M(v):(e.nota?M(e.nota):'');
+  if(this.n.cp)this.n.cp.querySelectorAll('.pa').forEach(n=>{const q=e.p.find(q=>q.k===n.dataset.p);n.hidden=q.si?!q.si(p):false;n.querySelectorAll('[data-o]').forEach(b=>{b.classList.toggle('on',+b.dataset.o===p[q.k]);b.setAttribute('aria-pressed',+b.dataset.o===p[q.k]);});const r=n.querySelector('input[type=range]');if(r){r.value=p[q.k];const t=n.querySelector('input[type=text]');t.value=fm(p[q.k],4);}});}
+}
+/* ---- página de escena ---- */
+let V=null;const app=$('app');
+function escena(i){const e=SIM.e[i];app.innerHTML=`<div class="hd"><h1>${e.t}</h1><p>${M(e.h)}</p><button id="pr">Modo proyector</button></div><div class="pred"><p><b>Antes de mover, predice:</b> ${M(e.pr[0])}</p><div class="row">${e.pr[1].map((o,j)=>`<button data-j="${j}">${M(o)}</button>`).join('')}</div><p class="ve" aria-live="polite" hidden></p></div><div id="v"></div>`;
+ const pr=app.querySelector('.pred'),ve=pr.querySelector('.ve');let el=-1,visto=false,hechas=new Set();
+ V=new Vista($('v'),e,{},{extra:`<div class="box mis"><h2>Misiones</h2><ul class="mi" aria-live="polite"></ul></div>${e.nota?`<p class="note">${M(e.nota)}</p>`:''}`,al:(v,k)=>{if(el>=0&&!visto&&(k===e.pr[3]||!e.p.some(q=>q.k===e.pr[3]))){visto=true;ve.innerHTML=(el===e.pr[2]?'<b class="k-t">Tu predicción se cumple.</b> ':'<b class="k-c">Ocurre algo distinto.</b> ')+M(e.pr[4]);pr.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===e.pr[2])b.classList.add('on');});}mis();}});
+ const mis=()=>{e.m.forEach((m,j)=>{if(m[1](V.p,V.s))hechas.add(j);});const u=e.m.findIndex((_,j)=>!hechas.has(j));app.querySelector('.mi').innerHTML=e.m.map((m,j)=>hechas.has(j)?`<li class="ok">✓ ${M(m[0])}</li>`:j===u?`<li>${M(m[0])}</li>`:'').join('')+(u<0?'<li><b>¡Todas cumplidas!</b> Prueba el Contrarreloj.</li>':'');};
+ app.querySelector('.mi').innerHTML=`<li>${M(e.m[0][0])}</li>`;
+ pr.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(visto)return;el=+b.dataset.j;pr.querySelectorAll('[data-j]').forEach(x=>x.classList.toggle('on',x===b));const q=e.p.find(q=>q.k===e.pr[3]);ve.hidden=false;ve.innerHTML=q?`Ahora compruébalo: cambia <b>${M(q.l)}</b>.`:'Ahora compruébalo en la escena.';});
+ $('pr').onclick=()=>{const a=document.body.classList.toggle('proy');$('pr').textContent=a?'Salir de proyector':'Modo proyector';};}
+/* ---- Contrarreloj ---- */
+const limpia=s=>M(s).replace(/<[^>]*>/g,'');
+function pregunta(){for(let t=0;t<60;t++){const q=el(SIM.g)();if(q.n!==undefined)return q;const vis=new Set([limpia(q.a)]),w=[];for(const x of q.w){const l=limpia(x[0]);if(!vis.has(l)){vis.add(l);w.push(x);}}if(w.length>=3)return{...q,w:w.slice(0,3)};}throw Error('sin pregunta');}
+function reto(){for(;;){const i=ri(0,SIM.e.length-1),e=SIM.e[i],m=el(e.m);const p=base(e);if(!m[1](p,e.ini?e.ini(p):{}))return{r:i,m};}}
+const RIT=[['Sin reloj',0],['Normal: 60 s',60],['Rápido: 30 s',30]];
+let J=null,tk=0;
+function leeMejor(){try{return+localStorage.getItem('orbita-'+SIM.id)||0;}catch(_){return 0;}}
+function juego(){clearInterval(tk);J=null;app.innerHTML=`<div class="jg"><div class="hd"><h1>Contrarreloj</h1><p>Ocho desafíos: alternativas, valores faltantes y retos en la escena. Acertar vale 100 puntos; la rapidez suma hasta 20.</p></div><div class="row">${RIT.map((r,i)=>`<button data-r="${i}" class="${i===1?'pri':''}">${r[0]}</button>`).join('')}</div><p class="note" style="margin-top:12px">El tiempo es por desafío. ${leeMejor()?'Tu mejor puntaje en este dispositivo: '+leeMejor()+'.':''}</p></div>`;
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{J={s:RIT[b.dataset.r][1],i:0,pt:0,ok:0,lista:[],prev:new Set()};sig();});}
+function sig(){clearInterval(tk);if(J.i>=8)return fin();const esR=J.i===2||J.i===6;let q;for(let t=0;t<25;t++){q=esR?reto():pregunta();const c=esR?q.m[0]:q.q;if(!J.prev.has(c)){J.prev.add(c);break;}}J.q=q;J.fin=false;J.t0=performance.now();
+ app.innerHTML=`<div class="jg"${esR?' style="max-width:1100px"':''}><div class="est"><span>Desafío ${J.i+1} de 8</span><span id="rl"></span><span>${J.pt} puntos</span></div>${J.s?'<div class="ba"><i id="bt" style="width:100%"></i></div>':''}<p class="q">${esR?'<b>Reto en la escena.</b> '+M(q.m[0]):M(q.q)}</p><div id="z"></div><div id="fb" aria-live="polite"></div></div>`;
+ if(esR){V=new Vista($('z'),SIM.e[q.r],{},{al:v=>{if(!J.fin&&q.m[1](v.p,v.s))res(true);}});$('fb').innerHTML='<div class="row"><button id="nose">No me sale, continuar</button></div>';$('nose').onclick=()=>res(false,0);}
+ else if(q.n!==undefined){$('z').innerHTML='<div class="val"><input id="in" type="text" autocomplete="off" aria-label="Tu respuesta" placeholder="Tu respuesta"><button class="pri" id="co">Comprobar</button></div>'+(q.pista?`<p class="note" style="margin-top:6px">${M(q.pista)}</p>`:'');const f=()=>{const v=parseFloat($('in').value.replace(/[\s\u202f]/g,'').replace('−','-').replace(',','.'));if(isFinite(v)&&!J.fin)res(Math.abs(v-q.n)<=(q.tol||1e-6)+1e-9,1);};$('co').onclick=f;$('in').onkeydown=e=>{if(e.key==='Enter')f();};}
+ else{const os=bara([[q.a],...q.w]);$('z').innerHTML='<div class="ops">'+os.map((o,i)=>`<button data-i="${i}">${M(o[0])}</button>`).join('')+'</div>';app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(J.fin)return;const o=os[b.dataset.i];if(o[0]!==q.a)b.classList.add('mal');res(o[0]===q.a,1,o);});J.os=os;}
+ if(J.s){const f=()=>{const r=J.s-(performance.now()-J.t0)/1000;if(!$('bt'))return clearInterval(tk);$('bt').style.width=Math.max(0,r/J.s*100)+'%';$('rl').textContent=Math.max(0,Math.ceil(r))+' s';if(r<=0&&!J.fin)res(false,2);};tk=setInterval(f,200);f();}else $('rl').textContent='Sin reloj';}
+function res(ok,mod,o){J.fin=true;clearInterval(tk);const q=J.q,esR=!!q.m,u=J.s?Math.max(0,1-(performance.now()-J.t0)/1000/J.s):0,g=ok?100+Math.round(20*u):0;J.pt+=g;J.ok+=ok;J.i++;
+ if(J.os&&!esR&&q.a!==undefined)app.querySelectorAll('[data-i]').forEach(b=>{b.disabled=true;if(J.os[b.dataset.i][0]===q.a)b.classList.add('bien');});if($('co'))$('co').disabled=true;
+ const er=!ok&&o&&o[1],see=(!ok&&o&&o[2])||q.see;
+ $('fb').innerHTML=`<div class="fb"><p><b class="k-${ok?'t':'c'}">${ok?'¡Correcto! +'+g:mod===2?'Se acabó el tiempo.':esR?'Queda pendiente.':'Todavía no.'}</b> ${er?M(o[1])+' ':''}${q.ex?M(q.ex):esR&&!ok?'Puedes intentarlo con calma en la pestaña «'+SIM.e[q.r].t+'».':''}</p></div>${see?`<p class="note" style="margin-bottom:6px">${!ok&&o&&o[2]?'Mira lo que ocurre con tu respuesta:':'Míralo en la escena:'}</p><div id="se"></div>`:''}<div class="row" style="margin-top:12px"><button class="pri" id="sg">${J.i<8?'Siguiente desafío':'Ver resultado'}</button></div>`;
+ if(see)new Vista($('se'),SIM.e[see[0]],see[1],{fijo:1});$('sg').onclick=sig;$('sg').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'});}
+function fin(){let b=leeMejor();const rec=J.pt>b;if(rec)try{localStorage.setItem('orbita-'+SIM.id,J.pt);}catch(_){}
+ app.innerHTML=`<div class="jg"><h1>Resultado</h1><p class="big" style="margin:14px 0">${J.pt} puntos</p><p>${J.ok} de 8 desafíos correctos. ${rec&&b?'¡Nuevo mejor puntaje!':b?'Tu mejor puntaje: '+Math.max(b,J.pt)+'.':''}</p><div class="row" style="margin-top:16px"><button class="pri" id="ot">Jugar otra vez</button></div></div>`;$('ot').onclick=juego;}
+
+/* ===== Escenas y preguntas de este tema ===== */
+const pc=(p,n)=>p.c*(1+p.r/100)**n,sr=v=>(v<0?'− ':'+ ')+fm(Math.abs(v));
+const SIM={id:'porcentaje',e:[
+{t:'¿Suma o porcentaje?',h:'Dos alcancías parten iguales: una cambia en una cantidad fija y la otra en un porcentaje fijo.',an:'n',
+ p:[P('n','Períodos',0,20,1,5),P('c','Cantidad inicial',50,500,10,100),P('s','Cambio fijo por período',-30,50,1,15),P('r','Cambio porcentual',-50,50,1,10,'%')],
+ pr:['Una suma 15 cada vez y la otra crece un 10 %. Ambas parten en 100. ¿Cuál gana a la larga?',['La de suma fija','La de porcentaje','Quedan iguales'],1,'n','El 10 % se calcula sobre una cantidad cada vez mayor: el aumento también crece.'],
+ calc:p=>{const B=pc(p,p.n),A=p.c+p.n*p.s,k=p.n?B-pc(p,p.n-1):0;return`[c:${fm(p.c)} ${p.s<0?'−':'+'} ${p.n} · ${Math.abs(p.s)} = ${fm(A)}] &nbsp; [a:${fm(p.c)} · ${fm(1+p.r/100)}^{${p.n}} ${ig(B)} ${fm(B)}]<small>${p.n?`Último cambio: ${M(`[c:${sr(p.s)}]`)} y ${M(`[a:${sr(k)}]`)} (${p.r} % de ${fm(pc(p,p.n-1))})`:'Avanza los períodos y compara cuánto cambia cada una'} · f(t + 1) − f(t) = ${fm(p.r/100)} · f(t)</small>`;},val:p=>`${fm(p.c+p.n*p.s)} y ${fm(pc(p,p.n))}`,
+ pl:p=>{const m=Math.max(8,p.n),v=[p.c,p.c+m*p.s,pc(p,m)];return Pl({x0:0,x1:m,y0:Math.min(0,p.c+m*p.s)*1.05,y1:Math.max(...v)*1.12,px:m>12?2:1,b:[48,14,342,250],xl:'períodos'});},
+ d(p,s,g){const z=this.pl(p),m=Math.max(8,p.n);let r=z.s+g;r+=z.f(x=>p.c+x*p.s,'#efb7a1',2)+z.f(x=>pc(p,x),'#9fc3e8',2);for(let i=0;i<=p.n;i++){const X=z.X(i);r+=C(X,z.Y(p.c+i*p.s),4,K.c)+R(X-4,z.Y(pc(p,i))-4,8,8,K.a);if(i)r+=L(z.X(i),z.Y(pc(p,i-1)),X,z.Y(pc(p,i)),K.a,1.4,'2 3');}const a=z.Y(p.c+p.n*p.s),b=z.Y(pc(p,p.n)),X=z.X(p.n),e=p.n>m/2?'end':'start',o=e==='end'?-8:8,sep=Math.abs(a-b)<16?(a<b?-1:1)*9:0;return r+T(X+o,a+sep+(e==='end'?-6:4),`● ${fm(p.c+p.n*p.s)}`,K.c,14,e)+T(X+o,b-sep+(e==='end'?-6:4),`■ ${fm(pc(p,p.n),1)}`,K.a,14,e);},
+ hu(a,p){const z=this.pl(p);return z.f(x=>a.c+x*a.s,K.g,1.6)+z.f(x=>pc(a,x),K.g,1.6);},
+ m:[['Encuentra el primer período en que el 10 % supera a la suma fija de 15 (partiendo de 100).',p=>p.c===100&&p.s===15&&p.r===10&&p.n===9],['Con un cambio porcentual, haz que 100 se convierta en 121 en dos períodos.',p=>p.c===100&&p.n===2&&p.r===10],['Muestra un caso donde la cantidad fija llegue a cero o menos, pero la porcentual no.',p=>p.c+p.n*p.s<=0]]},
+{t:'Sube y baja',h:'Una cantidad sube un porcentaje y después baja otro. ¿Vuelve al inicio?',
+ p:[P('c','Cantidad inicial',50,500,10,100),P('u','Sube',0,100,1,10,'%'),P('b','Baja',0,60,1,10,'%')],
+ pr:['Algo sube un 10 % y luego baja un 10 %. ¿Cómo queda?',['Igual que al inicio','Un poco menos','Un poco más'],1,'','El 10 % de bajada se calcula sobre 110: se pierden 11, no 10.'],
+ calc:p=>{const a=p.c*(1+p.u/100),b=a*(1-p.b/100);return`${fm(p.c)} · [t:${fm(1+p.u/100)}] · [c:${fm(1-p.b/100)}] = [a:${fm(b)}]<small>Factor total: ${fm((1+p.u/100)*(1-p.b/100),4)} → cambio de ${sr(((1+p.u/100)*(1-p.b/100)-1)*100)} %</small>`;},val:p=>fm(p.c*(1+p.u/100)*(1-p.b/100)),
+ d(p){const a=p.c*(1+p.u/100),b=a*(1-p.b/100),k=200/Math.max(a,p.c),y=250,B=(x,v,c,t,w=v)=>R(x,y-v*k,76,v*k,c+'33',c,2)+T(x+38,y-w*k-9,fm(v),c,17)+T(x+38,y+20,t,K.g,13);let r=L(20,y,380,y,K.k,1.6)+L(20,y-p.c*k,380,y-p.c*k,K.g,1.4,'5 5');r+=B(34,p.c,K.n,'inicio')+B(162,a,K.t,'después de subir')+B(290,b,K.a,'después de bajar',a);if(p.u)r+=R(162,y-a*k,76,(a-p.c)*k,'#14795a66')+T(200,y-(a+p.c)/2*k+5,sr(a-p.c),K.t,13);if(p.b)r+=R(290,y-a*k,76,(a-b)*k,'none',K.c,1.6,'stroke-dasharray="4 3"')+T(328,y-b*k+17,sr(b-a),K.c,13);return r;},
+ m:[['Sube un 25 % y encuentra la baja que devuelve al inicio.',p=>p.u===25&&p.b===20],['Sube un 100 % y recupera el valor inicial.',p=>p.u===100&&p.b===50],['Consigue que un mismo porcentaje de subida y bajada deje un 4 % menos.',p=>p.u===p.b&&p.u===20]]},
+{t:'Dados que desaparecen',h:'Lanza todos los dados y retira los que muestran las caras elegidas. Repite con los que quedan.',
+ p:[P('c','Dados al inicio',20,400,10,200),P('k','Caras que se retiran',1,5,1,1,'de 6')],ini:p=>({h:[p.c],u:[]}),
+ act:[['Lanzar los dados',(p,s)=>{const n=s.h.at(-1);if(!n||s.h.length>24)return;let q=0;for(let i=0;i<n;i++)if(Math.random()<p.k/6)q++;s.h.push(n-q);s.q=q;}]],
+ pr:['Si en cada lanzamiento se retira cerca de 1 de cada 6, ¿desaparecen todos en 6 lanzamientos?',['Sí','No, cada vez se retiran menos'],1,'','Siempre se va cerca de un sexto de los que quedan, y cada vez quedan menos.'],
+ calc:(p,s)=>{const n=s.h.length-1;return`Esperado: [a:${p.c} · (1 − f{${p.k}|6})^{${n}} ≈ ${fm(p.c*(1-p.k/6)**n,1)}] · Quedan: [c:${s.h[n]}]<small>${n?`Lanzamiento ${n}: salieron ${s.q} de ${s.h[n-1]} (${s.h[n-1]?fm(s.q/s.h[n-1]*100,1):0} %; se espera ${fm(p.k/6*100,1)} %)`:'Presiona «Lanzar los dados»'}</small>`;},val:p=>`${p.c} dados, se retira ${fm(p.k/6*100,1)} %`,
+ d(p,s){const n=s.h.at(-1),t=s.h.length-1,q=Math.ceil(Math.sqrt(p.c*.75)),w=150/q;let r='';for(let i=0;i<p.c;i++){const x=18+(i%q)*w,y=30+Math.floor(i/q)*w;r+=i<n?R(x,y,w*.84,w*.84,'#cfe3f7',K.a,1,'rx="1.5"')+C(x+w*.42,y+w*.42,w*.12,K.a):R(x,y,w*.84,w*.84,'none','#dfe6ee',.8,'rx="1.5"');}
+  const m=Math.max(10,t),z=Pl({x0:0,x1:m,y0:0,y1:p.c*1.08,px:m>12?4:2,b:[216,24,172,226],xl:'lanzamientos'});return r+T(93,262,`quedan ${n}`,K.c,16)+z.s+z.f(x=>p.c*(1-p.k/6)**x,K.a,2.4)+s.h.map((v,i)=>C(z.X(i),z.Y(v),4.2,K.c,'#fff',1)).join('')+T(388,36,'● tu experimento',K.c,11.5,'end')+T(388,51,'─ modelo',K.a,11.5,'end');},
+ m:[['Reduce los dados a menos de la mitad.',(p,s)=>s.h.at(-1)<p.c/2],['Llega a menos de 10 dados con 6 lanzamientos o menos.',(p,s)=>s.h.at(-1)<10&&s.h.length<=7],['Completa 10 lanzamientos y compara los puntos con la curva.',(p,s)=>s.h.length>10]]},
+{t:'Café que se enfría',h:'Observa la diferencia entre el café y el ambiente: ella es la que baja en un porcentaje fijo.',an:'t',
+ p:[P('t','Tiempo',0,60,5,15,'min'),P('c','Temperatura inicial',40,95,1,90,'°C'),P('a','Temperatura ambiente',0,30,1,20,'°C'),P('r','Baja de la diferencia cada 5 min',5,40,1,20,'%')],
+ pr:['Si esperas muchísimo, ¿a qué temperatura llega el café?',['0 °C','A la del ambiente','Sigue bajando sin límite'],1,'t','La diferencia tiende a 0, así que el café se acerca a la temperatura ambiente.'],
+ T:(p,t)=>p.a+(p.c-p.a)*(1-p.r/100)**(t/5),
+ calc(p){const n=p.t/5,d=p.c-p.a,D0=d*(1-p.r/100)**n;return`T = [t:${p.a}] + [c:${d} · ${fm(1-p.r/100)}^{${n}}] ≈ [t:${p.a}] + [c:${fm(D0,1)}] = [a:${fm(p.a+D0,1)} °C]<small>La diferencia pasó de ${d} °C a ${fm(D0,1)} °C en ${n} tramos de 5 min</small>`;},val(p){return`${fm(this.T(p,p.t),1)} °C a los ${p.t} min`;},
+ pl:()=>Pl({x0:0,x1:60,y0:0,y1:100,px:10,py:20,b:[166,14,222,250],xl:'minutos',yl:'°C'}),
+ d(p,s,g){const z=this.pl(),v=this.T(p,p.t),h=v/100*150,q=Math.round(clamp(v/95,0,1)*4);let r=z.s+R(z.X(0),z.Y(p.a),222,z.Y(0)-z.Y(p.a),'#14795a14')+L(z.X(0),z.Y(p.a),388,z.Y(p.a),K.t,1.8,'6 4')+T(386,z.Y(p.a)+15,'ambiente',K.t,12,'end')+g+z.f(t=>this.T(p,t),K.a,3);r+=L(z.X(p.t),z.Y(p.a),z.X(p.t),z.Y(v),K.c,3)+T(z.X(p.t)+(p.t>45?-7:7),(z.Y(p.a)+z.Y(v))/2+4,fm(v-p.a,1),K.c,13,p.t>45?'end':'start')+C(z.X(p.t),z.Y(v),6,K.a,'#fff',2);
+  r+=D('M22 200h70v34a22 22 0 0 1 -22 22h-26a22 22 0 0 1 -22 -22z','#fff',K.n,2.4)+D('M92 210h8a11 11 0 0 1 0 26h-8','none',K.n,2.4)+El(57,200,35,7,'#8a5a3a',K.n,2);for(let i=0;i<q;i++)r+=D(`M${36+i*14} 188q-6 -9 0 -18t0 -18`,'none','#9db4cb',2);
+  r+=R(122,40,14,160,'#f2f6fb',K.g,1.4,'rx="7"')+C(129,212,14,K.c)+R(125,198-h,8,h+8,K.c)+T(129,30,`${fm(v,1)}°`,K.c,14);return r;},
+ hu(a){return this.pl().f(t=>this.T(a,t),K.g,2);},
+ m:[['Encuentra un momento en que el café esté entre 40 °C y 45 °C.',function(p){const v=SIM.e[3].T(p,p.t);return v>=40&&v<=45;}],['Logra que la diferencia baje a la mitad (±2 %) en 20 minutos.',p=>p.t===20&&Math.abs((1-p.r/100)**4-.5)<=.02],['Sirve el café en un ambiente a 0 °C y espera hasta que baje de 20 °C.',function(p){return p.a===0&&SIM.e[3].T(p,p.t)<20;}]],nota:'Es un modelo aproximado: supone que la temperatura del ambiente no cambia.'}
+],g:[
+()=>{const r=el([5,10,20,30,50]),c=100*ri(1,9);return{q:`${fm(c)} crece un ${r} % en cada período. ¿Cuál expresión da el valor después de 6 períodos?`,a:`${fm(c)} · ${fm(1+r/100)}^{6}`,w:[[`${fm(c)} + 6 · ${fm(c*r/100)}`,'Eso suma siempre lo mismo.',[0,{c:Math.min(500,c),s:Math.min(50,Math.min(500,c)*r/100),r,n:6}]],[`${fm(c)} · ${fm(r/100)}^{6}`,`Ese factor deja solo el ${r} % cada vez.`],[`${fm(c)} · 6^{${fm(1+r/100)}}`,'El número de períodos va en el exponente.']],ex:`Crecer un ${r} % es multiplicar por ${fm(1+r/100)}.`,see:[0,{c:Math.min(500,c),r,n:6}]};},
+()=>{const r=el([10,20,50]),c=100*ri(1,5);return{q:`${fm(c)} aumenta un ${r} % en dos períodos seguidos. ¿Cuánto vale al final?`,n:c*(1+r/100)**2,ex:`${fm(c)} · ${fm(1+r/100)}^{2} = ${fm(c*(1+r/100)**2)}.`,see:[0,{c,r,n:2}]};},
+()=>{const r=el([10,20,30,40,50]),x=r*r/100;return{q:`Un precio sube un ${r} % y luego baja un ${r} %. ¿Cómo queda respecto del inicial?`,a:`${fm(x)} % más bajo`,w:[['Igual','La bajada se calcula sobre una cantidad mayor.',[1,{u:r,b:r}]],[`${fm(x)} % más alto`,'El factor total es menor que 1.'],[`${r} % más bajo`,'También hubo una subida.']],ex:`${fm(1+r/100)} · ${fm(1-r/100)} = ${fm(1-x/100)}.`,see:[1,{u:r,b:r}]};},
+()=>{const r=el([5,10,15,20,25,40]);return{q:`Una cantidad disminuye un ${r} % en cada período. ¿Por qué número se multiplica cada vez?`,n:1-r/100,ex:`Queda el ${100-r} %: ${fm(1-r/100)}.`};},
+()=>{const t=ri(0,1),c=100*ri(1,5),r=el([10,20]);const v=t?[c,c*(1+r/100),c*(1+r/100)**2]:[c,c+c/10*r/10,c+2*c/10*r/10];return{q:`¿Qué tipo de cambio muestra la secuencia ${v.map(x=>fm(x)).join('; ')}?`,a:t?`Porcentual constante, ${r} %`:`Suma constante, ${fm(v[1]-v[0])}`,w:[t?[`Suma constante, ${fm(v[1]-v[0])}`,`El segundo aumento es ${fm(v[2]-v[1])}.`]:[`Porcentual constante, ${r} %`,'El aumento es siempre la misma cantidad.'],[`Porcentual constante, ${r/2} %`,'Compara cada término con el anterior.'],[`Suma constante, ${fm((v[1]-v[0])*2)}`,'Resta dos términos seguidos.']],ex:t?`Cada término es ${fm(1+r/100)} veces el anterior.`:'La diferencia entre términos seguidos no cambia.'};}
+]};
+
+/* ---- navegación ---- */
+const tabs=$('tabs');tabs.innerHTML=SIM.e.map((e,i)=>`<a href="#e${i+1}">${e.t}</a>`).join('')+'<a href="#juego">⏱ Contrarreloj</a>';
+function ruta(){clearInterval(tk);V?.para();document.body.classList.remove('proy');const h=location.hash.slice(1),i=h==='juego'?SIM.e.length:clamp((+h.slice(1)||1)-1,0,SIM.e.length-1);[...tabs.children].forEach((a,j)=>{a.classList.toggle('on',i===j);if(i===j){a.setAttribute('aria-current','page');tabs.scrollLeft=a.offsetLeft-tabs.offsetLeft-40;}else a.removeAttribute('aria-current');});if(i===SIM.e.length)juego();else escena(i);}
+addEventListener('hashchange',ruta);ruta();
+}
+</script>
+</body>
+</html>

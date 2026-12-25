@@ -393,6 +393,102 @@ const SITIO = {
      --------------------------------------------------------------- */
   simulaciones: [
     {
+      nombre: "Raíces en la recta",
+      descripcion: "Construye raíces con un caracol de triángulos, acércate a un irracional con una lupa y parte cuadrados para descubrir por qué √12 = 2√3. Incluye modo Contrarreloj.",
+      temas: ["Números irracionales", "Raíces", "Recta numérica", "Descomposición"],
+      url: "simulaciones/raices-recta.html",
+      dibujo: "raices",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Potencias, raíces y logaritmos",
+      descripcion: "Un cultivo de bacterias, una hoja que se dobla hasta la Luna y dos reglas con escalas distintas: descubre cuándo se usa una potencia, una raíz o un logaritmo. Incluye modo Contrarreloj.",
+      temas: ["Potencias", "Raíz enésima", "Logaritmos", "Escala logarítmica"],
+      url: "simulaciones/potencias-logaritmos.html",
+      dibujo: "potencias",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Volumen y área de la esfera",
+      descripcion: "Vierte agua entre un cono, una semiesfera y un cilindro, y descompón la esfera en discos, pirámides y conos truncados para construir sus fórmulas. Incluye modo Contrarreloj.",
+      temas: ["Esfera", "Volumen", "Área", "Aproximaciones"],
+      url: "simulaciones/esfera.html",
+      dibujo: "esfera",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "La parábola en acción",
+      descripcion: "Apunta un chorro de agua, moldea una parábola hasta calzar con un puente y busca el mejor precio de un kiosco. Incluye modo Contrarreloj.",
+      temas: ["Función cuadrática", "Vértice", "Forma canónica", "Inecuación", "Modelación"],
+      url: "simulaciones/parabola-escenas.html",
+      dibujo: "chorro",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Ecuación cuadrática con sentido",
+      descripcion: "Completa el cuadrado con baldosas, ajusta el sendero de un jardín y averigua si una pelota llega a la marca. Incluye modo Contrarreloj.",
+      temas: ["Completar el cuadrado", "Soluciones", "Discriminante", "Problemas de áreas"],
+      url: "simulaciones/ecuacion-cuadratica.html",
+      dibujo: "baldosas",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Función inversa: ida y vuelta",
+      descripcion: "Haz funcionar una máquina al revés, dobla el plano por la recta y = x y responde la pregunta contraria en situaciones reales. Incluye modo Contrarreloj.",
+      temas: ["Función inversa", "Reflexión en y = x", "Tablas y gráficos", "Contextos"],
+      url: "simulaciones/funcion-inversa.html",
+      dibujo: "inversa",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Cambio porcentual constante",
+      descripcion: "Compara sumar siempre lo mismo con crecer un porcentaje, retira dados al azar y observa cómo se enfría un café. Incluye modo Contrarreloj.",
+      temas: ["Porcentaje", "Interés compuesto", "Crecimiento", "Decrecimiento", "Azar"],
+      url: "simulaciones/cambio-porcentual.html",
+      dibujo: "porcentaje",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Trigonometría en la calle",
+      descripcion: "Interpreta la señal de una pendiente, mide un edificio con un clinómetro y sigue una cabina en un cuarto de vuelta. Incluye modo Contrarreloj.",
+      temas: ["Pendiente", "Ángulo de elevación", "Seno", "Coseno", "Tangente"],
+      url: "simulaciones/trigonometria-escenas.html",
+      dibujo: "clinometro",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Vectores y sus componentes",
+      descripcion: "Mira las sombras de un vector, suma dos vectores, cruza un río con corriente y reparte el peso en una rampa. Incluye modo Contrarreloj.",
+      temas: ["Componentes", "Suma de vectores", "Seno y coseno", "Plano inclinado"],
+      url: "simulaciones/vectores.html",
+      dibujo: "vectores",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Variables aleatorias en juego",
+      descripcion: "Saca bolitas hasta encontrar la roja, patea penales y responde una prueba al azar para comparar la probabilidad con lo que ocurre. Incluye modo Contrarreloj.",
+      temas: ["Variable aleatoria", "Distribución", "Sin reposición", "Frecuencia"],
+      url: "simulaciones/variable-aleatoria.html",
+      dibujo: "urna",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Contar sin perderse",
+      descripcion: "Agrega una persona más a la fila y mira cómo nace n!, forma números con o sin devolver bolitas y juega un mini loto. Incluye modo Contrarreloj.",
+      temas: ["Factorial", "Permutaciones", "Combinaciones", "Reposición"],
+      url: "simulaciones/contar-escenas.html",
+      dibujo: "fila",
+      fecha: "2026-12-24"
+    },
+    {
+      nombre: "Decidir con probabilidades",
+      descripcion: "Conecta componentes en serie o en paralelo, estima una respuesta secreta con una ruleta y descubre cuánto se puede confiar en un examen. Incluye modo Contrarreloj.",
+      temas: ["Probabilidad", "Serie y paralelo", "Encuestas", "Falsos positivos"],
+      url: "simulaciones/decidir-probabilidad.html",
+      dibujo: "circuito",
+      fecha: "2026-12-24"
+    },
+    {
       nombre: "Productos notables con áreas",
       descripcion: "Elige o arma una expresión y descubre con áreas por qué se cumple cada producto notable: divide la figura en secciones, calcula el área de cada una, suma y reduce términos semejantes. La diferencia de cubos incluye bloques 3D.",
       temas: ["Cuadrado de binomio", "Suma por diferencia", "Término común", "Diferencia de cubos", "Modelo de área"],

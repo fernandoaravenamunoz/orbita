@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Función inversa: ida y vuelta · Órbita Matemática</title>
+<meta name="description" content="Haz funcionar una máquina al revés, dobla el plano por la recta y = x y responde la pregunta contraria en situaciones reales. Incluye modo Contrarreloj.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16202b;--mut:#5b6675;--line:#dde4ec;--band:#163a5f;--card:#f2f6fb;--sel:#378ADD;--a:#1f6fbd;--c:#b8431b;--t:#14795a;--v:#5a51c4;--m:#8f5a10}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(22px,3vw,32px)}h2{font-size:17px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button:hover{border-color:var(--mut)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+button.on{border-color:var(--sel);color:var(--a);background:#e8f1fb;font-weight:500}button.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.top{background:#EAF2FB;color:#163a5f;border-bottom:3px solid #378ADD;padding:12px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;flex-wrap:wrap}
+.volver{color:#163a5f;text-decoration:none;font-size:14px;font-weight:500;padding:9px 12px;border:1px solid rgba(22,58,95,.35);border-radius:999px;background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}.tabs a{color:#163a5f;text-decoration:none;padding:9px 12px;border-radius:999px;font-size:15px}
+.tabs a:hover{background:rgba(22,58,95,.08)}.tabs a.on{background:#163a5f;color:#fff}
+main{padding:clamp(14px,2.4vw,32px) max(4vw,14px);max-width:1320px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:12px}.hd p{color:var(--mut);flex:1 1 280px}
+.pred{background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.pred p{flex:1 1 260px;font-size:15px}
+.pred button{font-size:14px;min-height:40px;padding:4px 12px}.pred .ve{flex:1 1 100%;font-size:15px}
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:20px;align-items:start}
+.fig{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.calc{padding:9px 12px;background:#f7fafd;border-bottom:1px solid var(--line);font-size:16px;line-height:1.65;font-weight:500}.calc small{font-size:13px;color:var(--mut);font-weight:400;display:block;line-height:1.4}
+.fig svg{display:block;width:100%;height:auto;max-height:66vh;touch-action:pan-y}.fig [data-h]{cursor:grab;touch-action:none}
+.ante{font-size:13px;color:var(--mut);padding:4px 12px 7px;min-height:28px}
+.panel{display:flex;flex-direction:column;gap:12px}.box{background:var(--card);border-radius:14px;padding:12px 14px}
+.pa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:4px 0}.pa label{font-size:14px}.pa .nu{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mut)}
+.pa input[type=text]{width:74px;min-height:36px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;text-align:right;background:#fff;color:var(--ink);font-size:16px;font-weight:500}
+.pa input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--sel)}.pa .sg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.pa .sg button{font-size:14px;min-height:40px;padding:3px 11px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:0 1 auto;font-size:15px}
+.mi{list-style:none;margin:6px 0 0;padding:0;font-size:15px}.mi li.ok{color:var(--t)}.note{font-size:13px;color:var(--mut)}
+sup,sub{font-size:.7em;line-height:0}.rz{border-top:1.5px solid currentColor;padding:0 2px 0 1px;margin-left:-1px}.fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.12;margin:0 .12em;font-size:.88em}.fx>span:first-child{border-bottom:1.5px solid currentColor}.fx>span{padding:0 .2em}
+.k-a{color:var(--a)}.k-c{color:var(--c)}.k-t{color:var(--t)}.k-v{color:var(--v)}.k-m{color:var(--m)}.k-a,.k-c,.k-t,.k-v,.k-m{font-weight:600}
+.jg{max-width:820px;margin:0 auto}.jg .q{font-size:19px;font-weight:500;margin:14px 0;line-height:1.5}.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ops button{font-size:17px;min-height:54px;text-align:left}
+.ops .bien{border-color:var(--t);background:#e5f4ee;opacity:1}.ops .mal{border-color:var(--c);background:#fbece6}
+.ba{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.ba i{display:block;height:100%;background:var(--sel)}
+.fb{border-radius:14px;padding:12px 14px;margin:14px 0;background:var(--card)}.est{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mut)}
+.jg .val{display:flex;gap:8px;flex-wrap:wrap}.jg .val input{width:150px;min-height:48px;border:1px solid var(--mut);border-radius:10px;padding:4px 12px;font-size:18px}
+.big{font-size:44px;font-weight:600;color:var(--band);line-height:1.1}
+.proy .pred,.proy .mis,.proy .hd p,.proy .pie-sim{display:none}.proy .work{grid-template-columns:minmax(0,1fr)}.proy .calc{font-size:26px}.proy .fig svg{max-height:62vh}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr);gap:12px}.fig{position:sticky;top:0;z-index:3;box-shadow:0 6px 14px -10px rgba(22,58,95,.5)}.fig svg{max-height:42vh}.calc{font-size:15px;padding:7px 10px}.tabs a{font-size:14px;padding:10px 9px}.jg .fig{position:static}}
+@media(max-width:430px){.ops{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:480px){.fig{position:static!important}}
+[hidden]{display:none!important}
+@media(max-width:860px){.top{padding:8px 12px;gap:6px}.brand{font-size:16px;flex-wrap:nowrap;width:100%}.brand svg{flex:none}.brand span{flex:1 1 auto}.volver{flex:none;margin-left:auto;font-size:13px;padding:10px 11px;white-space:nowrap}.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.tabs a{flex:none}.hd h1,#pr{display:none}.jg .hd h1{display:block}.hd{margin-bottom:8px}.hd p{font-size:14px;line-height:1.4}.pred{padding:8px 11px;gap:6px;margin-bottom:8px}.pred p{font-size:14px;line-height:1.4}.pred button{font-size:13px;padding:3px 10px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 64 64" fill="none" stroke="#163a5f" stroke-width="3" aria-hidden="true"><circle cx="32" cy="32" r="13"/><ellipse cx="32" cy="32" rx="28" ry="9" transform="rotate(-20 32 32)"/></svg><span>Función inversa: ida y vuelta</span><a class="volver" href="../index.html#simulaciones" target="_top">← Órbita Matemática</a></div>
+<nav class="tabs" id="tabs" aria-label="Escenas"></nav>
+</header>
+<main id="app"></main>
+<footer class="pie-sim" style="background:#EAF2FB;color:#163a5f;border-top:3px solid #378ADD;padding:18px max(4vw,16px);font:400 14px/1.55 Lexend,system-ui,sans-serif;margin-top:24px"><strong style="font-weight:600;font-size:15.5px">Fernando J. Aravena Muñoz</strong><br>Licenciado en ciencias exactas<br>Profesor de matemáticas y física<br><span style="color:#5b6675">Temuco, Chile</span></footer>
+<script>
+{
+/* ===== Motor común de las simulaciones de Órbita ===== */
+const $=id=>document.getElementById(id),K={a:'#1f6fbd',c:'#b8431b',t:'#14795a',v:'#5a51c4',m:'#8f5a10',g:'#5b6675',l:'#dde4ec',n:'#163a5f',k:'#16202b'};
+const PI=Math.PI,rad=g=>g*PI/180,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),sum=(n,f)=>{let s=0;for(let i=0;i<n;i++)s+=f(i);return s;};
+/* números con coma decimal y miles separados */
+const fm=(x,d=2)=>{if(!isFinite(x))return'—';let s=Math.abs(+(+x).toFixed(d)),t=s.toFixed(d);if(d)t=t.replace(/\.?0+$/,'');let[e,q]=t.split('.');e=e.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return(x<0&&s?'−':'')+e+(q?','+q:'');};
+const ig=(x,d=2)=>Math.abs(x-+(+x).toFixed(d))<1e-9?'=':'≈';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),el=a=>a[ri(0,a.length-1)],bara=a=>{a=[...a];for(let i=a.length;i>1;){const j=ri(0,--i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const comb=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);},fac=n=>n<2?1:n*fac(n-1),bin=(n,k,p)=>comb(n,k)*p**k*(1-p)**(n-k);
+/* marcado: ^{}, _{}, √{}, f{a|b}, [a:texto en color] */
+const M=s=>{s=String(s);let u;do{u=s;s=s.replace(/f\{([^{}|]*)\|([^{}]*)\}/g,'<span class="fx"><span>$1</span><span>$2</span></span>').replace(/√\{([^{}]*)\}/g,'√<span class="rz">$1</span>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>');}while(u!==s);return s.replace(/\[([actvm]):([^\]]*)\]/g,'<span class="k-$1">$2</span>');};
+/* dibujo SVG */
+const L=(x,y,X,Y,c=K.k,w=2,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`,
+R=(x,y,w,h,f='none',s='none',q=1.5,e='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" stroke="${s}" stroke-width="${q}" ${e}/>`,
+C=(x,y,r,f='none',s='none',w=1.5,e='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`,
+El=(x,y,a,b,f='none',s='none',w=1.5,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`,
+D=(d,f='none',s='none',w=2,e='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`,
+Po=(p,f,s,w,e)=>D('M'+p.map(q=>q.slice(0,2).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z',f,s,w,e),Li=(p,s,w,e)=>D('M'+p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L'),'none',s,w,e),
+T=(x,y,s,c=K.k,z=14,an='middle')=>{let h='',dy=0;String(s).split(/([\^_√]\{[^{}]*\})/).forEach(t=>{const m=t.match(/^([\^_√])\{(.*)\}$/);if(!t)return;if(m&&m[1]!=='√'){const v=m[1]==='^'?-z*.38:z*.22;h+=`<tspan font-size="${z*.7}" dy="${v-dy}">${m[2]}</tspan>`;dy=v;}else{h+=`<tspan dy="${-dy}"${m?' text-decoration="overline"':''}>${m?'√'+m[2]:t}</tspan>`;dy=0;}});
+ return`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${an}" font-weight="500" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${h}</text>`;},
+Ar=(x,y,X,Y,c=K.a,w=3,d='')=>{const l=Math.hypot(X-x,Y-y);if(l<1.5)return'';const u=(X-x)/l,v=(Y-y)/l,h=Math.min(11,l*.6);return L(x,y,X-u*h*.7,Y-v*h*.7,c,w,d)+Po([[X,Y],[X-u*h-v*h*.45,Y-v*h+u*h*.45],[X-u*h+v*h*.45,Y-v*h-u*h*.45]],c);},
+As=(x,y,h,r=9)=>`<g data-h="${h}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K.a}" stroke-width="3.5"/></g>`;
+const paso=(r,n=5)=>{const p=10**Math.floor(Math.log10(r/n));return[1,2,5,10].map(k=>k*p).find(k=>r/k<=n)||10*p;};
+/* plano: {x0,x1,y0,y1} en unidades; caja en píxeles */
+const Pl=(o)=>{const{x0,x1,y0,y1}=o,b=o.b||[44,14,344,250],X=x=>b[0]+(x-x0)/(x1-x0)*b[2],Y=y=>b[1]+b[3]-(y-y0)/(y1-y0)*b[3];let s='';const px=o.px||paso(x1-x0),py=o.py||paso(y1-y0),ax=clamp(0,x0,x1),ay=clamp(0,y0,y1);
+ for(let i=Math.ceil(x0/px-1e-9);i*px<=x1+1e-9;i++){s+=L(X(i*px),b[1],X(i*px),b[1]+b[3],'#edf1f6',1);if(i||x0===0)s+=T(X(i*px),Math.min(Y(ay)+14,b[1]+b[3]+14),fm(i*px),K.g,10.5);}
+ for(let i=Math.ceil(y0/py-1e-9);i*py<=y1+1e-9;i++){s+=L(b[0],Y(i*py),b[0]+b[2],Y(i*py),'#edf1f6',1);if(i)s+=T(Math.max(X(ax)-5,b[0]-5),Y(i*py)+4,fm(i*py),K.g,10.5,'end');}
+ s+=L(b[0],Y(ay),b[0]+b[2],Y(ay),K.g,1.4)+L(X(ax),b[1],X(ax),b[1]+b[3],K.g,1.4);
+ if(o.xl)s+=T(b[0]+b[2],b[1]+b[3]+(y0<0?14:27),o.xl,K.g,11.5,'end');if(o.yl)s+=T(b[0]+4,b[1]+11,o.yl,K.g,11.5,'start');
+ const f=(g,c=K.a,w=2.6,e='',a=x0,z=x1)=>{let d='',on=false;for(let i=0;i<=160;i++){const x=a+(z-a)*i/160,y=g(x);if(!isFinite(y)||y<y0-(y1-y0)*.02||y>y1+(y1-y0)*.02){on=false;continue;}d+=(on?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);on=true;}return d?D(d,'none',c,w,e):'';};
+ return{X,Y,s,f,ix:p=>x0+(p-b[0])/b[2]*(x1-x0),iy:p=>y0+(b[1]+b[3]-p)/b[3]*(y1-y0)};};
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const base=e=>{const p={};e.p.forEach(q=>p[q.k]=q.v);return p;};
+/* parámetros: P(clave, rótulo, mín, máx, paso, valor, unidad, si) · O(clave, rótulo, opciones, valor) */
+const P=(k,l,a,b,st,v,u='',si)=>({k,l,a,b,st,v,u,si}),O=(k,l,o,v=0,si)=>({k,l,o,v,si});
+let nid=0;
+class Vista{
+ constructor(cont,e,p,op={}){this.e=e;this.p={...base(e),...p};this.op=op;this.id='s'+(++nid);this.s=e.ini?e.ini(this.p):{};
+  cont.innerHTML=`<div class="${op.fijo?'':'work'}"><div class="fig"><div class="calc" aria-live="off"></div><svg viewBox="0 0 400 300" role="img" aria-label="${e.t}"></svg><p class="ante"></p></div>${op.fijo?'':`<div class="panel"><div class="box cp"></div>${op.extra||''}</div>`}</div>`;
+  this.n={calc:cont.querySelector('.calc'),svg:cont.querySelector('svg'),ante:cont.querySelector('.ante'),cp:cont.querySelector('.cp')};
+  if(!op.fijo)this.ctrl();this.arrastre();this.pinta();}
+ ctrl(){const e=this.e,h=e.p.map(q=>`<div class="pa" data-p="${q.k}">`+(q.o?`<label id="${this.id+q.k}">${M(q.l)}</label><div class="sg" role="group" aria-labelledby="${this.id+q.k}">${q.o.map((t,i)=>`<button data-o="${i}">${M(t)}</button>`).join('')}</div>`:`<label for="${this.id+q.k}">${M(q.l)}</label><span class="nu"><input type="text" ${q.a<0?'':'inputmode="decimal"'} id="${this.id+q.k}" autocomplete="off">${q.u}</span><input type="range" min="${q.a}" max="${q.b}" step="${q.st}" aria-label="${q.l.replace(/[\^_√{}]/g,'')}">`)+'</div>').join('');
+  this.n.cp.innerHTML=h+`<div class="row" style="margin-top:8px">${(e.act||[]).map((a,i)=>`<button class="${i?'':'pri'}" data-a="${i}">${a[0]}</button>`).join('')}${e.an?'<button data-an>▶ Reproducir</button>':''}<button data-re>↺ Volver al inicio</button></div>`;
+  this.n.cp.querySelectorAll('.pa').forEach(n=>{const q=e.p.find(q=>q.k===n.dataset.p),r=n.querySelector('input[type=range]'),t=n.querySelector('input[type=text]');
+   n.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>this.pon(q.k,+b.dataset.o,1));
+   if(r){r.onpointerdown=()=>this.marca();r.onkeydown=()=>this.marca();r.oninput=()=>this.pon(q.k,+r.value);t.onchange=()=>{const v=parseFloat(t.value.replace(/[\s\u202f]/g,'').replace('−','-').replace(',','.'));if(isFinite(v))this.pon(q.k,clamp(q.st>=1&&q.ent!==0&&Number.isInteger(q.st)?Math.round(v):v,q.a,q.b),1);else this.pinta();};}});
+  this.n.cp.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{e.act[b.dataset.a][1](this.p,this.s);this.pinta();this.op.al?.(this);});
+  this.n.cp.querySelector('[data-re]').onclick=()=>{this.para();this.p={...base(e),...this.op.p0};this.s=e.ini?e.ini(this.p):{};this.ant=null;this.pinta();this.op.al?.(this);};
+  const an=this.n.cp.querySelector('[data-an]');if(an)an.onclick=()=>this.anima();}
+ marca(){this.para();this.ant={...this.p};}
+ pon(k,v,m){if(m)this.marca();if(!this.ant)this.ant={...this.p};if(this.p[k]===v)return this.pinta();this.p[k]=v;if(this.e.aj)this.e.aj(this.p,k);if(this.e.ini)this.s=this.e.ini(this.p,k,this.s)||this.s;this.pinta();this.op.al?.(this,k);}
+ para(){cancelAnimationFrame(this.raf);this.raf=0;const b=this.n.cp?.querySelector('[data-an]');if(b)b.textContent='▶ Reproducir';}
+ anima(){if(this.raf)return this.para();const q=this.e.p.find(q=>q.k===this.e.an);this.ant=null;const fin=this.e.fin?this.e.fin(this.p):q.b;if(quieto)return this.pon(q.k,fin);const dur=Math.min(6000,Math.max(1500,(fin-q.a)/q.st*260)),t0=performance.now(),b=this.n.cp.querySelector('[data-an]');b.textContent='❚❚ Pausar';
+  const f=t=>{if(!this.n.svg.isConnected)return;const u=clamp((t-t0)/dur,0,1),v=+(q.a+Math.round((fin-q.a)*u/q.st)*q.st).toFixed(6);if(v!==this.p[q.k])this.pon(q.k,v);this.ant=null;if(u<1)this.raf=requestAnimationFrame(f);else this.para();};this.raf=requestAnimationFrame(f);}
+ arrastre(){const s=this.n.svg;if(!this.e.mv||this.op.fijo)return;let h=null;s.addEventListener('pointerdown',ev=>{const g=ev.target.closest('[data-h]');if(!g)return;h=g.dataset.h;this.marca();try{s.setPointerCapture(ev.pointerId);}catch(_){}ev.preventDefault();});
+  s.addEventListener('pointermove',ev=>{if(!h)return;const b=s.getBoundingClientRect(),k=Math.min(b.width/400,b.height/300),x=(ev.clientX-b.left-(b.width-400*k)/2)/k,y=(ev.clientY-b.top-(b.height-300*k)/2)/k,q={...this.p};this.e.mv(h,x,y,this.p,this.s);
+   this.e.p.forEach(z=>{if(!z.o)this.p[z.k]=+clamp(Math.round(this.p[z.k]/z.st)*z.st,z.a,z.b).toFixed(6);});if(JSON.stringify(q)!==JSON.stringify(this.p)){if(this.e.aj)this.e.aj(this.p,h);this.pinta();this.op.al?.(this,h);}});
+  s.addEventListener('pointerup',()=>h=null);s.addEventListener('pointercancel',()=>h=null);}
+ pinta(){const{e,p,s,ant}=this,dif=ant&&JSON.stringify(ant)!==JSON.stringify(p);this.n.calc.innerHTML=M(e.calc(p,s));
+  this.n.svg.innerHTML=e.d(p,s,dif&&e.hu?`<g opacity=".8" stroke-dasharray="5 4">${e.hu(ant,p)}</g>`:'');
+  const v=e.val&&(dif?`Antes: ${e.val(ant)} → ahora: <b>${e.val(p)}</b>`:'');this.n.ante.innerHTML=v?M(v):(e.nota?M(e.nota):'');
+  if(this.n.cp)this.n.cp.querySelectorAll('.pa').forEach(n=>{const q=e.p.find(q=>q.k===n.dataset.p);n.hidden=q.si?!q.si(p):false;n.querySelectorAll('[data-o]').forEach(b=>{b.classList.toggle('on',+b.dataset.o===p[q.k]);b.setAttribute('aria-pressed',+b.dataset.o===p[q.k]);});const r=n.querySelector('input[type=range]');if(r){r.value=p[q.k];const t=n.querySelector('input[type=text]');t.value=fm(p[q.k],4);}});}
+}
+/* ---- página de escena ---- */
+let V=null;const app=$('app');
+function escena(i){const e=SIM.e[i];app.innerHTML=`<div class="hd"><h1>${e.t}</h1><p>${M(e.h)}</p><button id="pr">Modo proyector</button></div><div class="pred"><p><b>Antes de mover, predice:</b> ${M(e.pr[0])}</p><div class="row">${e.pr[1].map((o,j)=>`<button data-j="${j}">${M(o)}</button>`).join('')}</div><p class="ve" aria-live="polite" hidden></p></div><div id="v"></div>`;
+ const pr=app.querySelector('.pred'),ve=pr.querySelector('.ve');let el=-1,visto=false,hechas=new Set();
+ V=new Vista($('v'),e,{},{extra:`<div class="box mis"><h2>Misiones</h2><ul class="mi" aria-live="polite"></ul></div>${e.nota?`<p class="note">${M(e.nota)}</p>`:''}`,al:(v,k)=>{if(el>=0&&!visto&&(k===e.pr[3]||!e.p.some(q=>q.k===e.pr[3]))){visto=true;ve.innerHTML=(el===e.pr[2]?'<b class="k-t">Tu predicción se cumple.</b> ':'<b class="k-c">Ocurre algo distinto.</b> ')+M(e.pr[4]);pr.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===e.pr[2])b.classList.add('on');});}mis();}});
+ const mis=()=>{e.m.forEach((m,j)=>{if(m[1](V.p,V.s))hechas.add(j);});const u=e.m.findIndex((_,j)=>!hechas.has(j));app.querySelector('.mi').innerHTML=e.m.map((m,j)=>hechas.has(j)?`<li class="ok">✓ ${M(m[0])}</li>`:j===u?`<li>${M(m[0])}</li>`:'').join('')+(u<0?'<li><b>¡Todas cumplidas!</b> Prueba el Contrarreloj.</li>':'');};
+ app.querySelector('.mi').innerHTML=`<li>${M(e.m[0][0])}</li>`;
+ pr.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(visto)return;el=+b.dataset.j;pr.querySelectorAll('[data-j]').forEach(x=>x.classList.toggle('on',x===b));const q=e.p.find(q=>q.k===e.pr[3]);ve.hidden=false;ve.innerHTML=q?`Ahora compruébalo: cambia <b>${M(q.l)}</b>.`:'Ahora compruébalo en la escena.';});
+ $('pr').onclick=()=>{const a=document.body.classList.toggle('proy');$('pr').textContent=a?'Salir de proyector':'Modo proyector';};}
+/* ---- Contrarreloj ---- */
+const limpia=s=>M(s).replace(/<[^>]*>/g,'');
+function pregunta(){for(let t=0;t<60;t++){const q=el(SIM.g)();if(q.n!==undefined)return q;const vis=new Set([limpia(q.a)]),w=[];for(const x of q.w){const l=limpia(x[0]);if(!vis.has(l)){vis.add(l);w.push(x);}}if(w.length>=3)return{...q,w:w.slice(0,3)};}throw Error('sin pregunta');}
+function reto(){for(;;){const i=ri(0,SIM.e.length-1),e=SIM.e[i],m=el(e.m);const p=base(e);if(!m[1](p,e.ini?e.ini(p):{}))return{r:i,m};}}
+const RIT=[['Sin reloj',0],['Normal: 60 s',60],['Rápido: 30 s',30]];
+let J=null,tk=0;
+function leeMejor(){try{return+localStorage.getItem('orbita-'+SIM.id)||0;}catch(_){return 0;}}
+function juego(){clearInterval(tk);J=null;app.innerHTML=`<div class="jg"><div class="hd"><h1>Contrarreloj</h1><p>Ocho desafíos: alternativas, valores faltantes y retos en la escena. Acertar vale 100 puntos; la rapidez suma hasta 20.</p></div><div class="row">${RIT.map((r,i)=>`<button data-r="${i}" class="${i===1?'pri':''}">${r[0]}</button>`).join('')}</div><p class="note" style="margin-top:12px">El tiempo es por desafío. ${leeMejor()?'Tu mejor puntaje en este dispositivo: '+leeMejor()+'.':''}</p></div>`;
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{J={s:RIT[b.dataset.r][1],i:0,pt:0,ok:0,lista:[],prev:new Set()};sig();});}
+function sig(){clearInterval(tk);if(J.i>=8)return fin();const esR=J.i===2||J.i===6;let q;for(let t=0;t<25;t++){q=esR?reto():pregunta();const c=esR?q.m[0]:q.q;if(!J.prev.has(c)){J.prev.add(c);break;}}J.q=q;J.fin=false;J.t0=performance.now();
+ app.innerHTML=`<div class="jg"${esR?' style="max-width:1100px"':''}><div class="est"><span>Desafío ${J.i+1} de 8</span><span id="rl"></span><span>${J.pt} puntos</span></div>${J.s?'<div class="ba"><i id="bt" style="width:100%"></i></div>':''}<p class="q">${esR?'<b>Reto en la escena.</b> '+M(q.m[0]):M(q.q)}</p><div id="z"></div><div id="fb" aria-live="polite"></div></div>`;
+ if(esR){V=new Vista($('z'),SIM.e[q.r],{},{al:v=>{if(!J.fin&&q.m[1](v.p,v.s))res(true);}});$('fb').innerHTML='<div class="row"><button id="nose">No me sale, continuar</button></div>';$('nose').onclick=()=>res(false,0);}
+ else if(q.n!==undefined){$('z').innerHTML='<div class="val"><input id="in" type="text" autocomplete="off" aria-label="Tu respuesta" placeholder="Tu respuesta"><button class="pri" id="co">Comprobar</button></div>'+(q.pista?`<p class="note" style="margin-top:6px">${M(q.pista)}</p>`:'');const f=()=>{const v=parseFloat($('in').value.replace(/[\s\u202f]/g,'').replace('−','-').replace(',','.'));if(isFinite(v)&&!J.fin)res(Math.abs(v-q.n)<=(q.tol||1e-6)+1e-9,1);};$('co').onclick=f;$('in').onkeydown=e=>{if(e.key==='Enter')f();};}
+ else{const os=bara([[q.a],...q.w]);$('z').innerHTML='<div class="ops">'+os.map((o,i)=>`<button data-i="${i}">${M(o[0])}</button>`).join('')+'</div>';app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(J.fin)return;const o=os[b.dataset.i];if(o[0]!==q.a)b.classList.add('mal');res(o[0]===q.a,1,o);});J.os=os;}
+ if(J.s){const f=()=>{const r=J.s-(performance.now()-J.t0)/1000;if(!$('bt'))return clearInterval(tk);$('bt').style.width=Math.max(0,r/J.s*100)+'%';$('rl').textContent=Math.max(0,Math.ceil(r))+' s';if(r<=0&&!J.fin)res(false,2);};tk=setInterval(f,200);f();}else $('rl').textContent='Sin reloj';}
+function res(ok,mod,o){J.fin=true;clearInterval(tk);const q=J.q,esR=!!q.m,u=J.s?Math.max(0,1-(performance.now()-J.t0)/1000/J.s):0,g=ok?100+Math.round(20*u):0;J.pt+=g;J.ok+=ok;J.i++;
+ if(J.os&&!esR&&q.a!==undefined)app.querySelectorAll('[data-i]').forEach(b=>{b.disabled=true;if(J.os[b.dataset.i][0]===q.a)b.classList.add('bien');});if($('co'))$('co').disabled=true;
+ const er=!ok&&o&&o[1],see=(!ok&&o&&o[2])||q.see;
+ $('fb').innerHTML=`<div class="fb"><p><b class="k-${ok?'t':'c'}">${ok?'¡Correcto! +'+g:mod===2?'Se acabó el tiempo.':esR?'Queda pendiente.':'Todavía no.'}</b> ${er?M(o[1])+' ':''}${q.ex?M(q.ex):esR&&!ok?'Puedes intentarlo con calma en la pestaña «'+SIM.e[q.r].t+'».':''}</p></div>${see?`<p class="note" style="margin-bottom:6px">${!ok&&o&&o[2]?'Mira lo que ocurre con tu respuesta:':'Míralo en la escena:'}</p><div id="se"></div>`:''}<div class="row" style="margin-top:12px"><button class="pri" id="sg">${J.i<8?'Siguiente desafío':'Ver resultado'}</button></div>`;
+ if(see)new Vista($('se'),SIM.e[see[0]],see[1],{fijo:1});$('sg').onclick=sig;$('sg').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest',behavior:quieto?'auto':'smooth'});}
+function fin(){let b=leeMejor();const rec=J.pt>b;if(rec)try{localStorage.setItem('orbita-'+SIM.id,J.pt);}catch(_){}
+ app.innerHTML=`<div class="jg"><h1>Resultado</h1><p class="big" style="margin:14px 0">${J.pt} puntos</p><p>${J.ok} de 8 desafíos correctos. ${rec&&b?'¡Nuevo mejor puntaje!':b?'Tu mejor puntaje: '+Math.max(b,J.pt)+'.':''}</p><div class="row" style="margin-top:16px"><button class="pri" id="ot">Jugar otra vez</button></div></div>`;$('ot').onclick=juego;}
+
+/* ===== Escenas y preguntas de este tema ===== */
+const lin=(a,b)=>`${a===1?'':a===-1?'−':fm(a)}x${b?(b<0?' − ':' + ')+fm(Math.abs(b)):''}`;
+const f1=p=>x=>p.o?p.a*(x+p.b):p.a*x+p.b,i1=p=>y=>p.o?y/p.a-p.b:(y-p.b)/p.a;
+const f2=p=>x=>p.t?p.m*x*x+p.n:p.m*x+p.n;
+const CT=[{n:['°C','°F'],f:(x)=>1.8*x+32,i:y=>(y-32)/1.8,t:p=>['F = 1,8 · C + 32','C = (F − 32) : 1,8']},{n:['km','miles de pesos'],f:(x,p)=>p.k*x+p.b,i:(y,p)=>(y-p.b)/p.k,t:p=>[`P = ${fm(p.k)} · d + ${fm(p.b)}`,`d = (P − ${fm(p.b)}) : ${fm(p.k)}`]},{n:['cm (lado)','cm² (área)'],f:x=>x*x,i:y=>Math.sqrt(y),t:p=>['A = l^{2}','l = √{A}']}];
+const iv=p=>{const c=CT[p.c],y=p.s?p.x:c.f(p.x,p),x=p.s?c.i(p.x,p):p.x;return{c,x,y,no:p.c===1&&x<0};};
+const SIM={id:'inversa',e:[
+{t:'Máquina reversible',h:'Un número entra, pasa por dos operaciones y sale. Luego la máquina funciona al revés.',
+ p:[O('r','Dirección',['Ida →','← Vuelta']),P('x','Número que entra',-10,30,1,3),P('a','Multiplicar por',1,5,.5,2),P('b','Sumar',-6,6,1,4),O('o','Orden de ida',['× y luego +','+ y luego ×'])],
+ pr:['La máquina multiplica y luego suma. Para volver, ¿qué se deshace primero?',['La multiplicación','La suma','Da lo mismo'],1,'r','Como al sacarse los zapatos y los calcetines: lo último que se hizo se deshace primero.'],
+ calc:p=>{const f=f1(p),i=i1(p),b=`${p.b<0?'−':'+'} ${Math.abs(p.b)}`,c=`${p.b<0?'+':'−'} ${Math.abs(p.b)}`,A=fm(p.a);if(!p.r)return`f(${fm(p.x)}) = ${p.o?`(${fm(p.x)} ${b}) · ${A}`:`${fm(p.x)} · ${A} ${b}`} = [a:${fm(f(p.x))}]<small>f(x) = ${p.o?`${A}(x ${b})`:`${A}x ${b}`}</small>`;const y=i(p.x);return`f^{−1}(${fm(p.x)}) = ${p.o?`${fm(p.x)} : ${A} ${c}`:`(${fm(p.x)} ${c}) : ${A}`} ${ig(y)} [c:${fm(y)}]<small>${f(p.x)?`No es lo mismo que 1 : f(${fm(p.x)}) ≈ ${fm(1/f(p.x),3)}`:'La inversa deshace; no es dividir 1 por f'}</small>`;},val:p=>fm(p.r?i1(p)(p.x):f1(p)(p.x)),
+ d(p){const op=p.o?['+','×']:['×','+'],tx=(o,inv)=>o==='×'?`${inv?':':'×'} ${fm(p.a)}`:`${(p.b<0)!==!!inv?'−':'+'} ${Math.abs(p.b)}`;let r='';const c=p.r?K.c:K.a,x=p.x;let A,B,C0;if(!p.r){A=x;B=p.o?x+p.b:x*p.a;C0=f1(p)(x);}else{C0=x;B=p.o?x/p.a:x-p.b;A=i1(p)(x);}
+  [[96],[218]].forEach(([w],i)=>{const g=c;r+=R(w,84,86,80,p.r?'#fdf0ea':'#e8f1fb',g,3,'rx="14"');for(let k=0;k<8;k++){const a=k*PI/4+(x+i)*.3*(p.r?-1:1);r+=C(w+43+20*Math.cos(a),142+20*Math.sin(a)*.7,3,g+'');}r+=T(w+43,118,tx(op[i],p.r),g,22);});
+  const v=[[44,A],[200,B],[356,C0]];v.forEach(([w,n],i)=>{const e=i===(p.r?2:0),z=i===(p.r?0:2);r+=C(w,215,28,e?'#cfe9df':z?'#dcd9f5':'#fff',e?K.t:z?K.v:K.g,2.2)+T(w,221,fm(n),e?K.t:z?K.v:K.g,fm(n).length>5?14:18)+T(w,262,e?'entra':z?'sale':'intermedio',K.g,12);});
+  const q=[[62,196,94,140],[184,140,196,184],[206,184,216,140],[306,140,338,194]];q.forEach(z=>{r+=p.r?Ar(z[2],z[3],z[0],z[1],c,3):Ar(z[0],z[1],z[2],z[3],c,3);});return r+T(200,40,p.r?'Vuelta: operaciones contrarias, en orden contrario':'Ida: de izquierda a derecha',c,14);},
+ m:[['Arma una máquina donde entre 3 y salga 11.',p=>!p.r&&p.x===3&&f1(p)(3)===11],['En la vuelta, haz que entre 10 y salga 4.',p=>p.r===1&&p.x===10&&Math.abs(i1(p)(10)-4)<1e-9],['Cambia el orden de ida y logra que 2 se convierta en 15.',p=>!p.r&&p.o===1&&p.x===2&&f1(p)(2)===15]]},
+{t:'Espejo en y = x',h:'Dobla el plano por la recta y = x: cada punto (a; b) pasa a (b; a).',an:'w',mv(h,x,y,p){p.x=this.pl().ix(x);},
+ p:[O('t','Función',['Recta mx + n','Parábola mx² + n']),P('w','Doblar el plano',0,100,5,0,'%'),P('m','m',-3,3,.5,2),P('n','n',-4,4,1,1),P('x','Punto x',-5,5,.5,1),O('d','Dominio',['Todos los reales','Solo x ≥ 0'],0,p=>p.t===1)],
+ aj(p,k){if(p.m===0)p.m=k==='m'?.5:p.m||.5;if(p.t&&p.d&&p.x<0)p.x=0;},
+ pr:['Al reflejar una parábola completa, ¿el resultado es una función?',['Sí','No, un x queda con dos y'],1,'t','La parábola acostada da dos valores para un mismo x. Por eso se restringe el dominio.'],
+ pl:()=>Pl({x0:-7,x1:7,y0:-5.25,y1:5.25,px:1,py:1,b:[14,10,372,279]}),
+ calc:p=>{const y=f2(p)(p.x),b=p.n?(p.n<0?' + ':' − ')+Math.abs(p.n):'',inv=p.t?(p.d?`√{${p.n||p.m!==1?`(x${b})${p.m!==1?' : '+(p.m<0?`(${fm(p.m)})`:fm(p.m)):''}`:'x'}}`:'no es función en todo el dominio'):`(x${b}) : ${p.m<0?`(${fm(p.m)})`:fm(p.m)}`;return`[a:(${fm(p.x)}; ${fm(y)})] ↔ [c:(${fm(y)}; ${fm(p.x)})]<small>${M(`[a:f(x) = ${p.t?lin(p.m,p.n).replace('x','x²'):lin(p.m,p.n)}] · [c:f^{−1}(x) = ${inv}]`)}</small>`;},val:p=>`punto (${fm(p.x)}; ${fm(f2(p)(p.x))})`,
+ d(p,s,g){const z=this.pl(),f=f2(p),u=p.w/100,a=p.t&&p.d?0:-7;let q=[],h=[];for(let i=0;i<=240;i++){const x=a+(7-a)*i/240,y=f(x);if(Math.abs(y)<14){q.push([z.X(x),z.Y(y)]);h.push([z.X(x+(y-x)*u),z.Y(y+(x-y)*u)]);}}const y=f(p.x),X=z.X(p.x),Y=z.Y(y),X2=z.X(p.x+(y-p.x)*u),Y2=z.Y(y+(p.x-y)*u),id='k'+nid;
+  return z.s+`<clipPath id="${id}"><rect x="14" y="10" width="372" height="279"/></clipPath><g clip-path="url(#${id})">`+L(z.X(-5.25),z.Y(-5.25),z.X(5.25),z.Y(5.25),K.t,2,'7 5')+T(z.X(4.4),z.Y(4.9),'y = x',K.t,13,'end')+g+Li(q,K.a,3.2)+(u?Li(h,K.c,3.2):'')+(u?L(X,Y,X2,Y2,K.v,1.6,'3 3')+C(X2,Y2,6,K.c,'#fff',2):'')+'</g>'+(Y>10&&Y<289?As(X,Y,'x',7):'');},
+ hu(a){const z=this.pl(),f=f2(a);return z.f(f,K.g,2,'',a.t&&a.d?0:-7);},
+ m:[['Encuentra una recta que quede igual al doblar el plano.',p=>!p.t&&p.w===100&&(p.m===-1||(p.m===1&&p.n===0))],['Refleja una parábola de modo que el resultado sí sea función.',p=>p.t===1&&p.d===1&&p.w===100],['Encuentra un punto de la función que no se mueva al doblar.',p=>p.w===100&&Math.abs(f2(p)(p.x)-p.x)<1e-9]]},
+{t:'Ida y vuelta',h:'La función responde una pregunta; su inversa responde la pregunta contraria.',
+ p:[O('c','Situación',['Temperatura','Taxi','Lado y área']),O('s','Pregunta',['Ida','Vuelta']),P('x','Valor conocido',0,100,1,20),P('b','Tarifa inicial (miles)',.2,2,.1,.5,'',p=>p.c===1),P('k','Por kilómetro (miles)',.5,2,.1,.8,'',p=>p.c===1)],
+ pr:['Para pasar de °F a °C, ¿basta con dividir por 1,8?',['Sí','No, primero se resta 32','No, después se resta 32'],1,'s','La ida multiplica y luego suma 32; la vuelta resta 32 y luego divide.'],
+ calc:p=>{const q=iv(p),r=p.s?q.x:q.y;return`${q.c.t(p)[p.s]} → ${q.no?'sin sentido':`[${p.s?'a':'c'}:${fm(r)} ${q.c.n[1-p.s]}]`}<small>${q.no?'Ese valor es menor que la tarifa inicial':p.s?`¿Qué valor de ${q.c.n[0]} produce ${fm(p.x)} ${q.c.n[1]}?`:`¿Qué ${q.c.n[1]} corresponde a ${fm(p.x)} ${q.c.n[0]}?`}</small>`;},val:p=>{const q=iv(p);return`${fm(q.x)} ${q.c.n[0]} ↔ ${fm(q.y)} ${q.c.n[1]}`;},
+ d(p){const q=iv(p),X1=Math.max(10,q.x*1.3),x0=p.c===0?-20:0,y1=Math.max(p.c===2?100:10,q.c.f(X1,p),q.y*1.1),z=Pl({x0,x1:X1,y0:p.c===0?-10:0,y1,b:[48,16,338,236],xl:q.c.n[0],yl:q.c.n[1]});let r=z.s+z.f(x=>q.c.f(x,p),K.v,3);if(q.no)return r+T(200,150,'No existe un recorrido así',K.c,15);const X=z.X(q.x),Y=z.Y(q.y),a=z.X(0),b=z.Y(0);r+=p.s?Ar(a,Y,X,Y,K.c,3)+Ar(X,Y,X,b,K.a,3):Ar(X,b,X,Y,K.a,3)+Ar(X,Y,a,Y,K.c,3);return r+C(X,Y,6,K.v,'#fff',2)+T(X,b+(p.c===0?28:28),fm(q.x),K.a,14)+T(a+8,Y-7,fm(q.y),K.c,14,'start');},
+ m:[['Averigua a cuántos °C equivalen 86 °F.',p=>p.c===0&&p.s===1&&p.x===86],['Encuentra el lado de un cuadrado de área 49 cm².',p=>p.c===2&&p.s===1&&p.x===49],['Cambia la tarifa para que con 10 mil pesos se recorran exactamente 9 km.',p=>p.c===1&&p.s===1&&p.x===10&&Math.abs(iv(p).x-9)<1e-9]],nota:'La tarifa del taxi es inventada y puedes cambiarla.'}
+],g:[
+()=>{const a=ri(2,5),b=el([-5,-3,-2,2,3,4,6]),o=b<0?'+':'−',B=Math.abs(b);return{q:`¿Cuál es la inversa de f(x) = ${lin(a,b)}?`,a:`f{x ${o} ${B}|${a}}`,w:[[`f{x|${a}} ${o} ${B}`,'Se dividió antes de deshacer la suma: el orden importa.'],[`f{1|${lin(a,b)}}`,'La inversa deshace; no es el recíproco.'],[`f{x ${b<0?'−':'+'} ${B}|${a}}`,'La operación contraria cambia el signo.']],ex:'Primero se deshace lo último que se hizo.',see:[0,{r:1,a,b,o:0,x:clamp(a*3+b,-10,30)}]};},
+()=>{const a=ri(2,4),b=ri(-5,6),x=ri(1,6);return{q:`Si f(x) = ${lin(a,b)}, ¿cuánto vale f^{−1}(${fm(a*x+b)})?`,n:x,ex:`f(${x}) = ${fm(a*x+b)}, así que la inversa devuelve ${x}.`,see:[0,{r:1,a,b,o:0,x:a*x+b}]};},
+()=>{const a=ri(-5,-1),b=ri(1,7),f=(x,y)=>`(${fm(x)}; ${fm(y)})`;return{q:`El punto ${f(a,b)} está en la gráfica de f. ¿Qué punto está en la gráfica de f^{−1}?`,a:f(b,a),w:[[f(-a,-b),'Eso es girar en torno al origen.'],[f(a,-b),'Eso es reflejar en el eje X.'],[f(-a,b),'Eso es reflejar en el eje Y.'],[f(a,b+1),'Las coordenadas se intercambian.']],ex:'Al reflejar en y = x se intercambian las coordenadas.'};},
+()=>{const c=5*ri(1,8);return{q:`¿Cuántos °C son ${fm(1.8*c+32)} °F? (F = 1,8 · C + 32)`,n:c,ex:`(${fm(1.8*c+32)} − 32) : 1,8 = ${c}.`,see:[2,{c:0,s:1,x:Math.min(100,1.8*c+32)}]};},
+()=>({q:'¿Cuál función necesita restringir su dominio para tener inversa?',a:el(['y = x^{2}','y = x^{2} + 3','y = 2x^{2}']),w:bara([['y = 2x + 1','Cada resultado viene de un solo x.'],['y = −x','Cada resultado viene de un solo x.'],['y = 5 − 3x','Cada resultado viene de un solo x.'],['y = f{x|4}','Cada resultado viene de un solo x.']]),ex:'En la parábola, dos valores de x dan el mismo resultado.',see:[1,{t:1,m:1,n:0,w:100,x:2}]})
+]};
+
+/* ---- navegación ---- */
+const tabs=$('tabs');tabs.innerHTML=SIM.e.map((e,i)=>`<a href="#e${i+1}">${e.t}</a>`).join('')+'<a href="#juego">⏱ Contrarreloj</a>';
+function ruta(){clearInterval(tk);V?.para();document.body.classList.remove('proy');const h=location.hash.slice(1),i=h==='juego'?SIM.e.length:clamp((+h.slice(1)||1)-1,0,SIM.e.length-1);[...tabs.children].forEach((a,j)=>{a.classList.toggle('on',i===j);if(i===j){a.setAttribute('aria-current','page');tabs.scrollLeft=a.offsetLeft-tabs.offsetLeft-40;}else a.removeAttribute('aria-current');});if(i===SIM.e.length)juego();else escena(i);}
+addEventListener('hashchange',ruta);ruta();
+}
+</script>
+</body>
+</html>
