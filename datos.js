@@ -390,12 +390,23 @@ const SITIO = {
      SIMULACIONES — herramientas interactivas propias (sección aparte del menú).
      url: archivo dentro de la carpeta "simulaciones" o un enlace externo (https://...).
      dibujo: "cuerpos" (o déjalo fuera y se usa uno genérico).
+     area: dónde aparece. Usa el id de una de las áreas de la lista de abajo:
+           "numeros", "algebra", "geometria", "probabilidad" o "fisica".
+           Si va en dos áreas: ["geometria", "fisica"]
      --------------------------------------------------------------- */
+  areasSimulaciones: [
+    { id: "numeros", nombre: "Números", descripcion: "Enteros, fracciones, raíces, potencias y logaritmos." },
+    { id: "geometria", nombre: "Geometría", descripcion: "Cuerpos, semejanza, transformaciones, trigonometría y vectores." },
+    { id: "algebra", nombre: "Álgebra y funciones", descripcion: "Productos notables, función y ecuación cuadrática, función inversa y cambio porcentual." },
+    { id: "probabilidad", nombre: "Probabilidades y estadística", descripcion: "Azar, conteo, variables aleatorias y decisiones con datos." },
+    { id: "fisica", nombre: "Física", descripcion: "Ondas, sonido, luz, movimiento, fuerzas y energía." }
+  ],
   simulaciones: [
     {
       nombre: "Raíces en la recta",
       descripcion: "Construye raíces con un caracol de triángulos, acércate a un irracional con una lupa y parte cuadrados para descubrir por qué √12 = 2√3. Incluye modo Contrarreloj.",
       temas: ["Números irracionales", "Raíces", "Recta numérica", "Descomposición"],
+      area: "numeros",
       url: "simulaciones/raices-recta.html",
       dibujo: "raices",
       fecha: "2026-12-24"
@@ -404,6 +415,7 @@ const SITIO = {
       nombre: "Potencias, raíces y logaritmos",
       descripcion: "Un cultivo de bacterias, una hoja que se dobla hasta la Luna y dos reglas con escalas distintas: descubre cuándo se usa una potencia, una raíz o un logaritmo. Incluye modo Contrarreloj.",
       temas: ["Potencias", "Raíz enésima", "Logaritmos", "Escala logarítmica"],
+      area: "numeros",
       url: "simulaciones/potencias-logaritmos.html",
       dibujo: "potencias",
       fecha: "2026-12-24"
@@ -412,6 +424,7 @@ const SITIO = {
       nombre: "Volumen y área de la esfera",
       descripcion: "Vierte agua entre un cono, una semiesfera y un cilindro, y descompón la esfera en discos, pirámides y conos truncados para construir sus fórmulas. Incluye modo Contrarreloj.",
       temas: ["Esfera", "Volumen", "Área", "Aproximaciones"],
+      area: "geometria",
       url: "simulaciones/esfera.html",
       dibujo: "esfera",
       fecha: "2026-12-24"
@@ -420,6 +433,7 @@ const SITIO = {
       nombre: "La parábola en acción",
       descripcion: "Apunta un chorro de agua, moldea una parábola hasta calzar con un puente y busca el mejor precio de un kiosco. Incluye modo Contrarreloj.",
       temas: ["Función cuadrática", "Vértice", "Forma canónica", "Inecuación", "Modelación"],
+      area: "algebra",
       url: "simulaciones/parabola-escenas.html",
       dibujo: "chorro",
       fecha: "2026-12-24"
@@ -428,6 +442,7 @@ const SITIO = {
       nombre: "Ecuación cuadrática con sentido",
       descripcion: "Completa el cuadrado con baldosas, ajusta el sendero de un jardín y averigua si una pelota llega a la marca. Incluye modo Contrarreloj.",
       temas: ["Completar el cuadrado", "Soluciones", "Discriminante", "Problemas de áreas"],
+      area: "algebra",
       url: "simulaciones/ecuacion-cuadratica.html",
       dibujo: "baldosas",
       fecha: "2026-12-24"
@@ -436,6 +451,7 @@ const SITIO = {
       nombre: "Función inversa: ida y vuelta",
       descripcion: "Haz funcionar una máquina al revés, dobla el plano por la recta y = x y responde la pregunta contraria en situaciones reales. Incluye modo Contrarreloj.",
       temas: ["Función inversa", "Reflexión en y = x", "Tablas y gráficos", "Contextos"],
+      area: "algebra",
       url: "simulaciones/funcion-inversa.html",
       dibujo: "inversa",
       fecha: "2026-12-24"
@@ -444,6 +460,7 @@ const SITIO = {
       nombre: "Cambio porcentual constante",
       descripcion: "Compara sumar siempre lo mismo con crecer un porcentaje, retira dados al azar y observa cómo se enfría un café. Incluye modo Contrarreloj.",
       temas: ["Porcentaje", "Interés compuesto", "Crecimiento", "Decrecimiento", "Azar"],
+      area: "algebra",
       url: "simulaciones/cambio-porcentual.html",
       dibujo: "porcentaje",
       fecha: "2026-12-24"
@@ -452,6 +469,7 @@ const SITIO = {
       nombre: "Trigonometría en la calle",
       descripcion: "Interpreta la señal de una pendiente, mide un edificio con un clinómetro y sigue una cabina en un cuarto de vuelta. Incluye modo Contrarreloj.",
       temas: ["Pendiente", "Ángulo de elevación", "Seno", "Coseno", "Tangente"],
+      area: "geometria",
       url: "simulaciones/trigonometria-escenas.html",
       dibujo: "clinometro",
       fecha: "2026-12-24"
@@ -460,6 +478,7 @@ const SITIO = {
       nombre: "Vectores y sus componentes",
       descripcion: "Mira las sombras de un vector, suma dos vectores, cruza un río con corriente y reparte el peso en una rampa. Incluye modo Contrarreloj.",
       temas: ["Componentes", "Suma de vectores", "Seno y coseno", "Plano inclinado"],
+      area: ["geometria", "fisica"],
       url: "simulaciones/vectores.html",
       dibujo: "vectores",
       fecha: "2026-12-24"
@@ -468,6 +487,7 @@ const SITIO = {
       nombre: "Variables aleatorias en juego",
       descripcion: "Saca bolitas hasta encontrar la roja, patea penales y responde una prueba al azar para comparar la probabilidad con lo que ocurre. Incluye modo Contrarreloj.",
       temas: ["Variable aleatoria", "Distribución", "Sin reposición", "Frecuencia"],
+      area: "probabilidad",
       url: "simulaciones/variable-aleatoria.html",
       dibujo: "urna",
       fecha: "2026-12-24"
@@ -476,6 +496,7 @@ const SITIO = {
       nombre: "Contar sin perderse",
       descripcion: "Agrega una persona más a la fila y mira cómo nace n!, forma números con o sin devolver bolitas y juega un mini loto. Incluye modo Contrarreloj.",
       temas: ["Factorial", "Permutaciones", "Combinaciones", "Reposición"],
+      area: "probabilidad",
       url: "simulaciones/contar-escenas.html",
       dibujo: "fila",
       fecha: "2026-12-24"
@@ -484,6 +505,7 @@ const SITIO = {
       nombre: "Decidir con probabilidades",
       descripcion: "Conecta componentes en serie o en paralelo, estima una respuesta secreta con una ruleta y descubre cuánto se puede confiar en un examen. Incluye modo Contrarreloj.",
       temas: ["Probabilidad", "Serie y paralelo", "Encuestas", "Falsos positivos"],
+      area: "probabilidad",
       url: "simulaciones/decidir-probabilidad.html",
       dibujo: "circuito",
       fecha: "2026-12-24"
@@ -492,6 +514,7 @@ const SITIO = {
       nombre: "Productos notables con áreas",
       descripcion: "Elige o arma una expresión y descubre con áreas por qué se cumple cada producto notable: divide la figura en secciones, calcula el área de cada una, suma y reduce términos semejantes. La diferencia de cubos incluye bloques 3D.",
       temas: ["Cuadrado de binomio", "Suma por diferencia", "Término común", "Diferencia de cubos", "Modelo de área"],
+      area: "algebra",
       url: "simulaciones/productos-notables.html",
       dibujo: "productos",
       fecha: "2026-12-22"
@@ -500,6 +523,7 @@ const SITIO = {
       nombre: "Operando con fracciones",
       descripcion: "Multiplica fracciones cruzando columnas y filas en el modelo de área, y divide fracciones de dos maneras: contando cuántas veces cabe el divisor o repartiendo en partes iguales. Paso a paso y con modo predecir.",
       temas: ["Multiplicación", "Modelo de área", "División: cubrir", "División: repartir", "Decimales"],
+      area: "numeros",
       url: "simulaciones/fracciones.html",
       dibujo: "fracciones",
       fecha: "2026-11-25"
@@ -508,6 +532,7 @@ const SITIO = {
       nombre: "La recta de los enteros",
       descripcion: "Suma y resta enteros como flechas sobre la recta y distingue el signo del número del signo de la operación. Multiplica y divide con el giro de 180° y descubre la regla de los signos con una secuencia de productos.",
       temas: ["Adición", "Sustracción", "Sumar el opuesto", "Multiplicación", "División", "Regla de los signos"],
+      area: "numeros",
       url: "simulaciones/enteros.html",
       dibujo: "enteros",
       fecha: "2026-11-25"
@@ -516,6 +541,7 @@ const SITIO = {
       nombre: "Cuerpos geométricos 3D",
       descripcion: "Gira prismas, pirámides, cilindros y conos, desármalos en su red y calcula áreas y volumen paso a paso. Incluye cuerpos de revolución: la figura plana que gira y su generatriz.",
       temas: ["Prismas", "Pirámides", "Cilindros", "Conos", "Cuerpos de revolución"],
+      area: "geometria",
       url: "simulaciones/cuerpos-geometricos.html",
       dibujo: "cuerpos",
       fecha: "2026-11-25"
@@ -524,6 +550,7 @@ const SITIO = {
       nombre: "Homotecias",
       descripcion: "Aplica homotecias a una estrella, una vela, un árbol, una casa o a polígonos que tú mueves. Cambia k entre −3 y 3, mira la cámara oscura y comprueba que el área cambia en k². Incluye la homotecia vectorial en el plano cartesiano.",
       temas: ["Razón k", "Directa e inversa", "Cámara oscura", "Perímetro y área", "Vectores", "Coordenadas"],
+      area: "geometria",
       url: "simulaciones/homotecias.html",
       dibujo: "homotecia",
       fecha: "2026-11-25"
@@ -532,6 +559,7 @@ const SITIO = {
       nombre: "Teorema de Tales",
       descripcion: "Rectas paralelas cortadas por secantes, triángulos con una paralela, secantes que se cruzan y un problema de sombras. Mueve las rectas, toca dos vértices para medir un segmento, compara razones y calcula x con el producto cruzado.",
       temas: ["Paralelas y secantes", "Triángulo", "Secantes cruzadas", "Proporciones", "Calcular x", "Sombras"],
+      area: "geometria",
       url: "simulaciones/tales.html",
       dibujo: "tales",
       fecha: "2026-11-25"
@@ -540,6 +568,7 @@ const SITIO = {
       nombre: "Teorema de Euclides",
       descripcion: "Triángulo rectángulo con la altura desde el vértice recto. Cambia cualquier medida con la barra o escribiéndola: el triángulo sigue siendo rectángulo y todas las relaciones de Euclides se muestran con los números para comprobar la igualdad.",
       temas: ["h² = p · q", "a² = p · c", "b² = q · c", "h = a · b / c", "Pitágoras", "Áreas"],
+      area: "geometria",
       url: "simulaciones/euclides.html",
       dibujo: "euclides",
       fecha: "2026-11-25"
@@ -548,6 +577,7 @@ const SITIO = {
       nombre: "El número π",
       descripcion: "Desenrolla una circunferencia y cuenta cuántas veces cabe su diámetro en el borde, o acuesta el diámetro sobre la circunferencia. Con una regla y una lupa mides el trozo que sobra y descubres que siempre es 3,14… veces el diámetro.",
       temas: ["Diámetro", "Perímetro", "Desenrollar", "Acostar el diámetro", "P : d = π"],
+      area: "geometria",
       url: "simulaciones/pi.html",
       dibujo: "pi",
       fecha: "2026-11-25"
@@ -556,6 +586,7 @@ const SITIO = {
       nombre: "Ángulos de los polígonos",
       descripcion: "Recorta las esquinas de un triángulo, cuadrilátero, pentágono, hexágono u octágono y júntalas en la mesa de armado: forman un ángulo extendido, un ángulo completo o varias vueltas. Con los ángulos exteriores, siempre una vuelta: 360°.",
       temas: ["Ángulos interiores", "Ángulos exteriores", "Ángulo extendido", "(n − 2) · 180°", "360°", "Triangulación"],
+      area: "geometria",
       url: "simulaciones/angulos.html",
       dibujo: "angulos",
       fecha: "2026-11-25"
@@ -564,6 +595,7 @@ const SITIO = {
       nombre: "Lanzamiento de monedas",
       descripcion: "Lanza de 1 a 7 monedas a la vez, hasta 500 veces. Cada resultado queda registrado en una matriz, en orden o agrupado por número de caras. Define una variable aleatoria y construye su función de probabilidad y su función de distribución.",
       temas: ["Cara y sello", "Espacio muestral", "Frecuencia relativa", "Variable aleatoria", "f(x) y F(x)"],
+      area: "probabilidad",
       url: "simulaciones/monedas.html",
       dibujo: "monedas",
       fecha: "2026-11-25"
@@ -572,6 +604,7 @@ const SITIO = {
       nombre: "Tabla de Galton",
       descripcion: "Suelta 100, 200, 400, 800 o 1000 bolitas por un tablero de 10 a 14 niveles de clavos y mira cómo se reparten en los casilleros. Compara con la distribución binomial y descubre el triángulo de Pascal en los clavos.",
       temas: ["Azar", "Distribución binomial", "Triángulo de Pascal", "Campana de Gauss"],
+      area: "probabilidad",
       url: "simulaciones/galton.html",
       dibujo: "galton",
       fecha: "2026-11-25"
@@ -580,6 +613,7 @@ const SITIO = {
       nombre: "Diagrama de árbol y paseos aleatorios",
       descripcion: "Lanza una moneda o da pasos a la izquierda, derecha, adelante o atrás con probabilidad p. Construye el árbol, marca una posición final para ver todos los caminos que llegan a ella y calcula probabilidades totales y condicionadas.",
       temas: ["Diagrama de árbol", "Paseo aleatorio", "Probabilidad condicionada", "Distribución binomial"],
+      area: "probabilidad",
       url: "simulaciones/arbol-paseos.html",
       dibujo: "arbol",
       fecha: "2026-11-26"
@@ -588,6 +622,7 @@ const SITIO = {
       nombre: "Contar con diagramas de árbol",
       descripcion: "Menús, ropa, filas para una foto, podios, letras, claves y helados: arma el árbol de todas las posibilidades, recorre sus caminos y descubre por qué basta multiplicar las opciones de cada etapa.",
       temas: ["Principio multiplicativo", "Diagrama de árbol", "Permutaciones", "Combinaciones"],
+      area: "probabilidad",
       url: "simulaciones/combinaciones-arbol.html",
       dibujo: "conteo",
       fecha: "2026-11-26"
@@ -596,6 +631,7 @@ const SITIO = {
       nombre: "Combinatoria",
       descripcion: "Un curso de 20 estudiantes, los libros de una librería o las letras de una palabra: decide si se usan todos los elementos, si se repiten y si importa el orden. Mira los resultados, el cálculo y por qué se usa esa estrategia.",
       temas: ["Permutaciones", "Variaciones", "Combinaciones", "Con repetición"],
+      area: "probabilidad",
       url: "simulaciones/combinatoria.html",
       dibujo: "combinatoria",
       fecha: "2026-11-26"
@@ -604,6 +640,7 @@ const SITIO = {
       nombre: "Transformaciones isométricas",
       descripcion: "Traslada, refleja y rota un punto, un segmento, una figura y un velero en el plano cartesiano. Mueve con el mouse el vector, el eje de reflexión o el centro de rotación y observa las coordenadas, la regla y las propiedades que se conservan.",
       temas: ["Traslación", "Reflexión", "Rotación", "Plano cartesiano"],
+      area: "geometria",
       url: "simulaciones/isometrias.html",
       dibujo: "isometrias",
       fecha: "2026-11-26"
@@ -612,6 +649,7 @@ const SITIO = {
       nombre: "Teselaciones",
       descripcion: "Embaldosa un piso con triángulos, cuadrados, hexágonos, pentágonos, octógonos y otras baldosas. Descubre por qué los ángulos en cada vértice deben sumar 360° y prueba patrones con dos baldosas.",
       temas: ["Teselaciones", "Ángulos interiores", "Polígonos regulares", "360°"],
+      area: "geometria",
       url: "simulaciones/teselaciones.html",
       dibujo: "teselaciones",
       fecha: "2026-11-26"
@@ -620,6 +658,7 @@ const SITIO = {
       nombre: "Figuras semejantes",
       descripcion: "Triángulos, cuadriláteros y polígonos regulares e irregulares: decide si dos figuras son semejantes comparando lados y ángulos, o usa la razón de semejanza para encontrar el valor que falta.",
       temas: ["Semejanza", "Razón de semejanza", "Proporciones", "Ángulos"],
+      area: "geometria",
       url: "simulaciones/semejanza.html",
       dibujo: "semejanza",
       fecha: "2026-11-26"
@@ -628,6 +667,7 @@ const SITIO = {
       nombre: "Trigonometría en el triángulo rectángulo",
       descripcion: "Un triángulo rectángulo con lados enteros: elige un ángulo y mira su seno, coseno y tangente con el cateto opuesto, el cateto adyacente y la hipotenusa. Arrastra los vértices sin perder el ángulo recto y compara las razones en triángulos semejantes.",
       temas: ["Seno, coseno y tangente", "Cateto opuesto y adyacente", "Razones recíprocas", "Semejanza"],
+      area: "geometria",
       url: "simulaciones/trigonometria.html",
       dibujo: "trigonometria",
       fecha: "2026-11-26"
@@ -636,6 +676,7 @@ const SITIO = {
       nombre: "Relaciones métricas en la circunferencia",
       descripcion: "Ángulos y segmentos en la circunferencia: arrastra los puntos sobre la figura y comprueba cada teorema (inscrito y del centro, semiinscrito, interior, exterior, cuerdas, secantes y tangentes). Incluye problemas para encontrar x.",
       temas: ["Ángulo inscrito y del centro", "Cuerdas y secantes", "Tangentes", "Encontrar x"],
+      area: "geometria",
       url: "simulaciones/circunferencia.html",
       dibujo: "circunferencia",
       fecha: "2026-11-26"
@@ -644,6 +685,7 @@ const SITIO = {
       nombre: "Función cuadrática",
       descripcion: "Escribe los valores de a, b y c y grafica la parábola: cortes con los ejes, concavidad, discriminante, vértice y eje de simetría. Si a = 0, se convierte en una función lineal. Después de graficar puedes mostrar la función inversa. El plano se arrastra y tiene zoom.",
       temas: ["Ecuación cuadrática", "Vértice y eje de simetría", "Discriminante", "Función inversa"],
+      area: "algebra",
       url: "simulaciones/cuadratica.html",
       dibujo: "cuadratica",
       fecha: "2026-11-26"
@@ -652,6 +694,7 @@ const SITIO = {
       nombre: "Onda en una cuerda (PhET)",
       descripcion: "Simulación de PhET (Universidad de Colorado). Cambia la amplitud, la frecuencia, la tensión y el amortiguamiento, y compara un extremo fijo con uno suelto. Abre en el sitio de PhET.",
       temas: ["Ondas", "Amplitud y frecuencia", "Reflexión"],
+      area: "fisica",
       url: "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_es.html",
       dibujo: "phetOnda",
       fecha: "2026-11-26"
@@ -660,6 +703,7 @@ const SITIO = {
       nombre: "Ondas sonoras (PhET)",
       descripcion: "Simulación de PhET. Ajusta la frecuencia y la amplitud de un parlante, observa la onda de presión y la interferencia entre dos fuentes. Abre en el sitio de PhET.",
       temas: ["Sonido", "Frecuencia", "Interferencia"],
+      area: "fisica",
       url: "https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_es.html",
       dibujo: "phetSonido",
       fecha: "2026-11-26"
@@ -668,6 +712,7 @@ const SITIO = {
       nombre: "Óptica geométrica (PhET)",
       descripcion: "Simulación de PhET. Mueve un objeto frente a una lente o un espejo y observa cómo cambian el tamaño y la posición de la imagen. Abre en el sitio de PhET.",
       temas: ["Luz", "Lentes y espejos", "Formación de imágenes"],
+      area: "fisica",
       url: "https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics_es.html",
       dibujo: "phetOptica",
       fecha: "2026-11-26"
@@ -676,6 +721,7 @@ const SITIO = {
       nombre: "El hombre móvil (PhET)",
       descripcion: "Simulación de PhET. Mueve al personaje y observa cómo se construyen los gráficos de posición, velocidad y aceleración. Funciona mejor en el computador y puede tardar en cargar. Abre en el sitio de PhET.",
       temas: ["MRU y MRUA", "Gráficos x-t y v-t", "Velocidad y aceleración"],
+      area: "fisica",
       url: "https://phet.colorado.edu/sims/cheerpj/moving-man/latest/moving-man.html?simulation=moving-man&locale=es",
       dibujo: "phetMovil",
       fecha: "2026-11-26"
@@ -684,6 +730,7 @@ const SITIO = {
       nombre: "Fuerzas y movimiento: fundamentos (PhET)",
       descripcion: "Simulación de PhET. Aplica fuerzas a distintos objetos, con y sin roce, y observa la fuerza neta y la aceleración. Abre en el sitio de PhET.",
       temas: ["Fuerza neta", "Leyes de Newton", "Roce"],
+      area: "fisica",
       url: "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html",
       dibujo: "phetFuerza",
       fecha: "2026-11-26"
@@ -692,6 +739,7 @@ const SITIO = {
       nombre: "Energía en la pista de patinaje (PhET)",
       descripcion: "Simulación de PhET. Observa cómo se transforman la energía cinética y la potencial de un patinador, con y sin roce. Abre en el sitio de PhET.",
       temas: ["Energía cinética", "Energía potencial", "Conservación de la energía"],
+      area: "fisica",
       url: "https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_es.html",
       dibujo: "phetEnergia",
       fecha: "2026-11-26"

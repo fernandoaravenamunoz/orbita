@@ -557,12 +557,29 @@
     generico: `<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#2C395C" stroke-width="1.6"><circle cx="160" cy="90" r="46" stroke-dasharray="2 5"/><ellipse cx="160" cy="90" rx="96" ry="26" transform="rotate(-18 160 90)"/></g><circle cx="160" cy="90" r="16" fill="#E2571E"/><circle cx="248" cy="62" r="5" fill="#B9A727"/></svg>`
   };
 
-  function vistaSimulaciones() {
+  /* Láminas de la portada de Simulaciones, una por área (clave = id del área en datos.js) */
+  const DIBUJOS_AREA = {
+    numeros: `<svg viewBox="0 0 320 180" aria-hidden="true"><path d="M30 118 H290 M280 111 L290 118 L280 125 M40 111 L30 118 L40 125" fill="none" stroke="#2C395C" stroke-width="2.4" stroke-linecap="round"/><path d="M70 110 V126 M115 110 V126 M160 107 V129 M205 110 V126 M250 110 V126" stroke="#2C395C" stroke-width="2"/><path d="M160 118 L205 118 L205 73 Z" fill="#B9A727" fill-opacity=".4" stroke="#2C395C" stroke-width="2"/><path d="M205 73 A63.6 63.6 0 0 1 223.6 118" fill="none" stroke="#E2571E" stroke-width="2" stroke-dasharray="4 4"/><circle cx="223.6" cy="118" r="6" fill="#E2571E"/><g font-family="Lexend, sans-serif" font-weight="600" fill="#2C395C" text-anchor="middle" font-size="15"><text x="70" y="148">−2</text><text x="115" y="148">−1</text><text x="160" y="148">0</text><text x="205" y="148">1</text><text x="228" y="148" fill="#E2571E">√2</text></g></svg>`,
+    geometria: `<svg viewBox="0 0 320 180" aria-hidden="true"><path d="M60 146 L104 36 L148 146 Z" fill="#E2571E" fill-opacity=".3" stroke="#2C395C" stroke-width="2.2" stroke-linejoin="round"/><path d="M82 91 H126" stroke="#2C395C" stroke-width="1.6" stroke-dasharray="4 4"/><circle cx="222" cy="92" r="54" fill="#B9A727" fill-opacity=".3" stroke="#2C395C" stroke-width="2.2"/><ellipse cx="222" cy="92" rx="54" ry="15" fill="none" stroke="#2C395C" stroke-width="1.6"/><path d="M222 92 H276" stroke="#E2571E" stroke-width="3"/><circle cx="222" cy="92" r="4" fill="#2C395C"/></svg>`,
+    algebra: `<svg viewBox="0 0 320 180" aria-hidden="true"><path d="M50 138 H276 M96 160 V22" stroke="#2C395C" stroke-width="2" stroke-linecap="round"/><path d="M112 26 Q172 262 232 26" fill="none" stroke="#E2571E" stroke-width="3.6"/><path d="M66 152 L258 40" stroke="#B9A727" stroke-width="3"/><circle cx="172" cy="144" r="5.5" fill="#2C395C"/><text x="268" y="34" font-size="20" font-family="Lexend, sans-serif" font-weight="600" fill="#2C395C" text-anchor="middle">f(x)</text></svg>`,
+    probabilidad: `<svg viewBox="0 0 320 180" aria-hidden="true"><rect x="48" y="58" width="76" height="76" rx="12" fill="#ECE8DC" stroke="#2C395C" stroke-width="2.4"/><g fill="#E2571E"><circle cx="67" cy="77" r="6.5"/><circle cx="105" cy="77" r="6.5"/><circle cx="86" cy="96" r="6.5"/><circle cx="67" cy="115" r="6.5"/><circle cx="105" cy="115" r="6.5"/></g><path d="M156 146 H288" stroke="#2C395C" stroke-width="2.2" stroke-linecap="round"/><g fill="#B9A727" fill-opacity=".55" stroke="#2C395C" stroke-width="1.6"><rect x="164" y="122" width="20" height="24"/><rect x="188" y="86" width="20" height="60"/><rect x="212" y="52" width="20" height="94"/><rect x="236" y="86" width="20" height="60"/><rect x="260" y="122" width="20" height="24"/></g></svg>`,
+    fisica: `<svg viewBox="0 0 320 180" aria-hidden="true"><path d="M30 60 Q56 10 82 60 T134 60 T186 60 T238 60 T290 60" fill="none" stroke="#E2571E" stroke-width="3.4"/><path d="M30 60 H290" stroke="#2C395C" stroke-width="1.2" stroke-dasharray="3 5"/><path d="M40 152 H280" stroke="#2C395C" stroke-width="2.4" stroke-linecap="round"/><rect x="120" y="112" width="54" height="40" rx="3" fill="#B9A727" fill-opacity=".6" stroke="#2C395C" stroke-width="2"/><path d="M174 132 H236" stroke="#2C395C" stroke-width="4"/><path d="M234 122 L252 132 L234 142 Z" fill="#2C395C"/></svg>`
+  };
+
+  /* Áreas con sus simulaciones. Las que no tengan un área válida van a «Otras», para que ninguna se pierda. */
+  function areasSim() {
     const sims = SITIO.simulaciones || [];
-    const lista = sims.length ? `<div class="sims">${sims.map((x, i) => {
-      const externo = /^https?:/.test(x.url || "") ? ` target="_blank" rel="noopener"` : "";
-      const n = String(i + 1).padStart(2, "0");
-      return `
+    const areas = (SITIO.areasSimulaciones || []).map((a) => ({ ...a, sims: sims.filter((x) => [].concat(x.area || []).includes(a.id)) }));
+    const otras = sims.filter((x) => !areas.some((a) => a.sims.includes(x)));
+    if (otras.length) areas.push({ id: "otras", nombre: "Otras simulaciones", descripcion: "Más herramientas para explorar.", sims: otras });
+    return areas.filter((a) => a.sims.length);
+  }
+  const cuentaSim = (n) => `${n} ${n === 1 ? "simulación" : "simulaciones"}`;
+
+  function tarjetaSim(x, i) {
+    const externo = /^https?:/.test(x.url || "") ? ` target="_blank" rel="noopener"` : "";
+    const n = String(i + 1).padStart(2, "0");
+    return `
       <article class="sim">
         <a class="sim__lamina" href="${esc(x.url)}"${externo} aria-hidden="true" tabindex="-1">
           ${DIBUJOS_SIM[x.dibujo] || DIBUJOS_SIM.generico}
@@ -576,11 +593,50 @@
           <div class="item__acciones"><a class="boton" href="${esc(x.url)}"${externo}>Abrir simulación <span aria-hidden="true">→</span></a></div>
         </div>
       </article>`;
-    }).join("")}</div>` : `<div class="vacio">${planetaVacio}<p>Pronto habrá simulaciones.</p></div>`;
+  }
+
+  /* Portada: una tarjeta por área */
+  function vistaSimulaciones() {
+    const areas = areasSim();
+    const lista = areas.length ? `<div class="sims sims--areas">${areas.map((a) => `
+      <a class="sim sim--area" href="#simulaciones-${esc(a.id)}">
+        <span class="sim__lamina">${DIBUJOS_AREA[a.id] || DIBUJOS_SIM.generico}</span>
+        <span class="sim__cuerpo">
+          <span class="item__meta">${cuentaSim(a.sims.length)}</span>
+          <h2 class="sim__titulo">${esc(a.nombre)}</h2>
+          <span class="item__desc">${esc(a.descripcion || "")}</span>
+          <span class="acceso__ir">Ver simulaciones <span aria-hidden="true">→</span></span>
+        </span>
+      </a>`).join("")}</div>` : `<div class="vacio">${planetaVacio}<p>Pronto habrá simulaciones.</p></div>`;
     return `
-      ${cabecera("§ 02", "Laboratorio", "Simulaciones", "Herramientas interactivas para manipular, desarmar y medir. Las propias de Órbita funcionan en el computador y en el celular; al final están las de PhET (Universidad de Colorado), que abren en su sitio.")}
+      ${cabecera("§ 02", "Laboratorio", "Simulaciones", "Herramientas interactivas para manipular, desarmar y medir. Elige un área para comenzar.")}
       <div class="franja-modular" aria-hidden="true"></div>
       <section class="seccion"><div class="contenedor">${lista}</div></section>`;
+  }
+
+  /* Página de un área: #simulaciones-<id> */
+  function vistaAreaSim(id) {
+    const areas = areasSim();
+    const a = areas.find((x) => x.id === id);
+    if (!a) return vistaNoEncontrada();
+    const phet = a.sims.some((x) => /phet\.colorado/.test(x.url || ""));
+    return `
+      ${cabecera("§ 02", "Laboratorio", esc(a.nombre), esc(a.descripcion || "") + (phet ? " Las de PhET (Universidad de Colorado) se abren en su sitio." : ""), `<a href="#simulaciones">← Todas las áreas</a>`)}
+      <div class="franja-modular" aria-hidden="true"></div>
+      <section class="seccion"><div class="contenedor">
+        <nav class="oc-filtros" aria-label="Áreas de simulaciones">${areas.map((x) => `<a class="oc-filtro" href="#simulaciones-${esc(x.id)}"${x === a ? ` aria-current="page"` : ""}>${esc(x.nombre)} <span class="insignia insignia--vacia">${x.sims.length}</span></a>`).join("")}</nav>
+        <div class="sims">${a.sims.map(tarjetaSim).join("")}</div>
+      </div></section>`;
+  }
+
+  /* Al volver desde una simulación con «← Órbita Matemática», se muestra su área y no la portada. */
+  let vueltaRevisada = false;
+  function areaDeVuelta() {
+    if (vueltaRevisada) return "";
+    vueltaRevisada = true;
+    const m = document.referrer.match(/\/(simulaciones\/[^/?#]+\.html)/);
+    const a = m && document.referrer.startsWith(location.origin) && areasSim().find((x) => x.sims.some((s) => s.url === m[1]));
+    return a ? a.id : "";
   }
 
   /* ---------- Órbita Curiosa ---------- */
@@ -954,6 +1010,8 @@
   function navegar() {
     const ruta = decodeURIComponent((location.hash || "").replace(/^#\/?/, ""));
     if (ruta === "contenido") { main.focus(); return; }
+    const vuelta = areaDeVuelta();
+    if (ruta === "simulaciones" && vuelta) { location.replace("#simulaciones-" + vuelta); return; }
     const vista = ruta.startsWith("curso-") ? "curso" : ruta.startsWith("juego-") ? "juego" : (ruta || "inicio");
     if (desmontarJuego) { desmontarJuego(); desmontarJuego = null; }
     let html, activa = "inicio", titulo = SITIO.titulo;
@@ -965,6 +1023,11 @@
       const c = cursoPorId(id);
       html = vistaCurso(id); activa = "cursos";
       if (c) titulo = `${c.asignatura} ${c.nombre} · ${SITIO.titulo}`;
+    }
+    else if (vista.startsWith("simulaciones-")) {
+      const s = areasSim().find((x) => x.id === vista.slice(13));
+      html = vistaAreaSim(vista.slice(13)); activa = "simulaciones";
+      if (s) titulo = `${s.nombre} · Simulaciones · ${SITIO.titulo}`;
     }
     else if (vista === "simulaciones") { html = vistaSimulaciones(); activa = "simulaciones"; titulo = "Simulaciones · " + SITIO.titulo; }
     else if (vista === "juegos") { html = vistaJuegos(); activa = "juegos"; titulo = "Juegos · " + SITIO.titulo; }

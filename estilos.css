@@ -540,3 +540,12 @@ h3 { font-size: 1.22rem; font-weight: 600; }
 .sim__titulo { font-size: 1.45rem; margin: 0; }
 .sim__temas { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 0; padding: 0; }
 .sim .item__acciones { margin-top: auto; padding-top: .8rem; }
+/* Simulaciones por área */
+.sims--areas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.sim--area { color: inherit; text-decoration: none; }
+.sim--area:hover { color: inherit; border-color: var(--oxido); }
+.sim--area:hover .sim__titulo, .sim--area:hover .acceso__ir { color: var(--oxido); }
+.sim--area .acceso__ir { margin-top: auto; padding-top: .8rem; }
+a.oc-filtro { text-decoration: none; }
+.oc-filtro[aria-current="page"] { background: var(--marino); color: var(--crema); }
+.oc-filtro[aria-current="page"] .insignia { color: var(--crema); border-color: rgba(236, 232, 220, .5); }
